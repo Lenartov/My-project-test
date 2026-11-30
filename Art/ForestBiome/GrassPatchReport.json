@@ -1,0 +1,15 @@
+{
+  "source": "F:\\UnityProjects\\My project test\\Art\\ForestBiome\\ForestBiome_Working.blend",
+  "output": "F:\\UnityProjects\\My project test\\Art\\ForestBiome\\ForestBiome_Grass.blend",
+  "mesh": "Ground_Demo_Mesh",
+  "changed_objects": [
+    "Ground_Demo",
+    "platform_001",
+    "platform_001.003",
+    "Platform_Legacy_A"
+  ],
+  "grass_material": "Island_Grass_Edge",
+  "clearing_faces": 90,
+  "shared_geometry_unchanged": true,
+  "unity_imported": false
+}

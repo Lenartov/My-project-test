@@ -1,0 +1,1210 @@
+{
+  "blender_version": "5.3.0",
+  "source": "F:\\UnityProjects\\My project test\\Art\\Island_Source.blend",
+  "scenes": [
+    "Scene"
+  ],
+  "collections": [
+    "Collection",
+    "Island Demo",
+    "Island Prototypes"
+  ],
+  "objects": [
+    {
+      "name": "Bush_001",
+      "type": "MESH",
+      "parent": "Prototype_References",
+      "matrix_local": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -3.799999952316284
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dimensions": [
+        1.6448631286621094,
+        1.2044048309326172,
+        0.9710202217102051
+      ],
+      "location": [
+        0.0,
+        -3.799999952316284,
+        0.0
+      ],
+      "collections": [
+        "Island Prototypes"
+      ],
+      "mesh": "Bush_001_Mesh",
+      "vertices": 276,
+      "polygons": 488,
+      "materials": [
+        "Island_Bark",
+        "Island_Bark_Light",
+        "Island_Bark_Shadow",
+        "Island_Bush",
+        "Island_Bush_Light",
+        "Island_Bush_Sun",
+        "Island_Berry",
+        "Island_Berry_Light"
+      ],
+      "fingerprint": "99ab5ba8c613936f9860168cc2400837e57acd4d3badf9700f0a86b7f0069418"
+    },
+    {
+      "name": "Bush_002",
+      "type": "MESH",
+      "parent": "Prototype_References",
+      "matrix_local": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.9000000953674316
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -3.799999952316284
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dimensions": [
+        1.417819619178772,
+        1.2984943389892578,
+        0.8539999723434448
+      ],
+      "location": [
+        3.9000000953674316,
+        -3.799999952316284,
+        0.0
+      ],
+      "collections": [
+        "Island Prototypes"
+      ],
+      "mesh": "Bush_002_Mesh",
+      "vertices": 204,
+      "polygons": 176,
+      "materials": [
+        "Island_Bark",
+        "Island_Bark_Light",
+        "Island_Bark_Shadow",
+        "Island_Leaf",
+        "Island_Leaf_Light",
+        "Island_Flower",
+        "Island_Flower_Center"
+      ],
+      "fingerprint": "2ea36d78d575536c374866f713e37b9b06d65e20788a569e87cbc96fe231df7c"
+    },
+    {
+      "name": "Bush_003",
+      "type": "MESH",
+      "parent": "Island_Source",
+      "matrix_local": [
+        [
+          0.8987940549850464,
+          -0.4383711516857147,
+          0.0,
+          -2.299999237060547
+        ],
+        [
+          0.4383711516857147,
+          0.8987940549850464,
+          0.0,
+          -0.550000011920929
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dimensions": [
+        1.6448631286621094,
+        1.2044048309326172,
+        0.9710202217102051
+      ],
+      "location": [
+        -2.299999952316284,
+        -0.550000011920929,
+        0.0
+      ],
+      "collections": [
+        "Island Demo"
+      ],
+      "mesh": "Bush_003_Mesh",
+      "vertices": 276,
+      "polygons": 488,
+      "materials": [
+        "Island_Bark",
+        "Island_Bark_Light",
+        "Island_Bark_Shadow",
+        "Island_Bush",
+        "Island_Bush_Light",
+        "Island_Bush_Sun",
+        "Island_Berry",
+        "Island_Berry_Light"
+      ],
+      "fingerprint": "99ab5ba8c613936f9860168cc2400837e57acd4d3badf9700f0a86b7f0069418"
+    },
+    {
+      "name": "Bush_004",
+      "type": "MESH",
+      "parent": "Island_Source",
+      "matrix_local": [
+        [
+          0.7547096014022827,
+          0.6560590267181396,
+          0.0,
+          2.8500003814697266
+        ],
+        [
+          -0.6560590267181396,
+          0.7547096014022827,
+          0.0,
+          -1.649999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dimensions": [
+        1.6448631286621094,
+        1.2044048309326172,
+        0.9710202217102051
+      ],
+      "location": [
+        2.8499999046325684,
+        -1.649999976158142,
+        0.0
+      ],
+      "collections": [
+        "Island Demo"
+      ],
+      "mesh": "Bush_004_Mesh",
+      "vertices": 276,
+      "polygons": 488,
+      "materials": [
+        "Island_Bark",
+        "Island_Bark_Light",
+        "Island_Bark_Shadow",
+        "Island_Bush",
+        "Island_Bush_Light",
+        "Island_Bush_Sun",
+        "Island_Berry",
+        "Island_Berry_Light"
+      ],
+      "fingerprint": "99ab5ba8c613936f9860168cc2400837e57acd4d3badf9700f0a86b7f0069418"
+    },
+    {
+      "name": "Bush_005",
+      "type": "MESH",
+      "parent": "Island_Source",
+      "matrix_local": [
+        [
+          0.7880107760429382,
+          -0.6156615018844604,
+          0.0,
+          0.0
+        ],
+        [
+          0.6156615018844604,
+          0.7880107760429382,
+          0.0,
+          2.200000047683716
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dimensions": [
+        1.417819619178772,
+        1.2984943389892578,
+        0.8539999723434448
+      ],
+      "location": [
+        0.0,
+        2.200000047683716,
+        0.0
+      ],
+      "collections": [
+        "Island Demo"
+      ],
+      "mesh": "Bush_005_Mesh",
+      "vertices": 204,
+      "polygons": 176,
+      "materials": [
+        "Island_Bark",
+        "Island_Bark_Light",
+        "Island_Bark_Shadow",
+        "Island_Leaf",
+        "Island_Leaf_Light",
+        "Island_Flower",
+        "Island_Flower_Center"
+      ],
+      "fingerprint": "2ea36d78d575536c374866f713e37b9b06d65e20788a569e87cbc96fe231df7c"
+    },
+    {
+      "name": "Bush_006",
+      "type": "MESH",
+      "parent": "Island_Source",
+      "matrix_local": [
+        [
+          0.9510565400123596,
+          0.30901700258255005,
+          0.0,
+          -1.2000007629394531
+        ],
+        [
+          -0.30901700258255005,
+          0.9510565400123596,
+          0.0,
+          -2.5999999046325684
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dimensions": [
+        1.417819619178772,
+        1.2984943389892578,
+        0.8539999723434448
+      ],
+      "location": [
+        -1.2000000476837158,
+        -2.5999999046325684,
+        0.0
+      ],
+      "collections": [
+        "Island Demo"
+      ],
+      "mesh": "Bush_006_Mesh",
+      "vertices": 204,
+      "polygons": 176,
+      "materials": [
+        "Island_Bark",
+        "Island_Bark_Light",
+        "Island_Bark_Shadow",
+        "Island_Leaf",
+        "Island_Leaf_Light",
+        "Island_Flower",
+        "Island_Flower_Center"
+      ],
+      "fingerprint": "2ea36d78d575536c374866f713e37b9b06d65e20788a569e87cbc96fe231df7c"
+    },
+    {
+      "name": "Camera",
+      "type": "CAMERA",
+      "parent": null,
+      "matrix_local": [
+        [
+          0.6859206557273865,
+          -0.32401347160339355,
+          0.6515582203865051,
+          7.358891487121582
+        ],
+        [
+          0.7276763319969177,
+          0.305420845746994,
+          -0.6141703724861145,
+          -6.925790786743164
+        ],
+        [
+          0.0,
+          0.8953956365585327,
+          0.44527140259742737,
+          4.958309173583984
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "location": [
+        7.358891487121582,
+        -6.925790786743164,
+        4.958309173583984
+      ],
+      "collections": [
+        "Collection"
+      ]
+    },
+    {
+      "name": "Chest_001",
+      "type": "MESH",
+      "parent": "Prototype_References",
+      "matrix_local": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          7.300000190734863
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -3.799999952316284
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dimensions": [
+        1.2999999523162842,
+        0.9510964155197144,
+        0.9470000267028809
+      ],
+      "location": [
+        7.300000190734863,
+        -3.799999952316284,
+        0.0
+      ],
+      "collections": [
+        "Island Prototypes"
+      ],
+      "mesh": "Chest_001_Mesh",
+      "vertices": 690,
+      "polygons": 757,
+      "materials": [
+        "Island_Chest_Wood",
+        "Island_Chest_Wood_Light",
+        "Island_Chest_Wood_Dark",
+        "Island_Chest_Gold",
+        "Island_Chest_Gold_Light",
+        "Island_Chest_Iron"
+      ],
+      "fingerprint": "fac6866716ecbcb10fd22b805cec395949e2dc95d4f4b72f4b7a064518080008"
+    },
+    {
+      "name": "Chest_002",
+      "type": "MESH",
+      "parent": "Island_Source",
+      "matrix_local": [
+        [
+          0.9848077297210693,
+          0.1736481785774231,
+          0.0,
+          0.5
+        ],
+        [
+          -0.1736481785774231,
+          0.9848077297210693,
+          0.0,
+          -0.699999988079071
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dimensions": [
+        1.2999998331069946,
+        0.9510963559150696,
+        0.9470000267028809
+      ],
+      "location": [
+        0.5,
+        -0.699999988079071,
+        0.0
+      ],
+      "collections": [
+        "Island Demo"
+      ],
+      "mesh": "Chest_002_Mesh",
+      "vertices": 690,
+      "polygons": 757,
+      "materials": [
+        "Island_Chest_Wood",
+        "Island_Chest_Wood_Light",
+        "Island_Chest_Wood_Dark",
+        "Island_Chest_Gold",
+        "Island_Chest_Gold_Light",
+        "Island_Chest_Iron"
+      ],
+      "fingerprint": "fac6866716ecbcb10fd22b805cec395949e2dc95d4f4b72f4b7a064518080008"
+    },
+    {
+      "name": "Ground",
+      "type": "MESH",
+      "parent": "Prototype_References",
+      "matrix_local": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dimensions": [
+        2.799999952316284,
+        2.799999952316284,
+        0.8999999761581421
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "collections": [
+        "Island Prototypes"
+      ],
+      "mesh": "Ground_Mesh",
+      "vertices": 306,
+      "polygons": 483,
+      "materials": [
+        "Island_Grass_Edge",
+        "Island_Grass_Deep",
+        "Island_Grass_Fresh",
+        "Island_Soil_Upper",
+        "Island_Soil_Main",
+        "Island_Soil_Dark",
+        "Island_Grass_Golden"
+      ],
+      "fingerprint": "890b9e341429dcbe777ef2a3664f1731898cee6ad0dc9e80e3b1f071d2495273"
+    },
+    {
+      "name": "Ground_Demo",
+      "type": "MESH",
+      "parent": "Island_Source",
+      "matrix_local": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dimensions": [
+        8.399999618530273,
+        8.399999618530273,
+        0.8999999761581421
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "collections": [
+        "Island Demo"
+      ],
+      "mesh": "Ground_Demo_Mesh",
+      "vertices": 306,
+      "polygons": 483,
+      "materials": [
+        "Island_Grass_Edge",
+        "Island_Grass_Deep",
+        "Island_Grass_Fresh",
+        "Island_Soil_Upper",
+        "Island_Soil_Main",
+        "Island_Soil_Dark",
+        "Island_Clearing_Sand"
+      ],
+      "fingerprint": "a3329892bf77dcd9f777f7cf17208abfe34b1bd5a036ce4a073209bbb08bf6b7"
+    },
+    {
+      "name": "Island_Source",
+      "type": "EMPTY",
+      "parent": null,
+      "matrix_local": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          26.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "location": [
+        26.0,
+        0.0,
+        0.0
+      ],
+      "collections": [
+        "Island Demo"
+      ]
+    },
+    {
+      "name": "Light",
+      "type": "LIGHT",
+      "parent": null,
+      "matrix_local": [
+        [
+          -0.29086464643478394,
+          -0.7711008191108704,
+          0.5663931965827942,
+          4.076245307922363
+        ],
+        [
+          0.9551711678504944,
+          -0.1998833566904068,
+          0.21839119493961334,
+          1.0054539442062378
+        ],
+        [
+          -0.05518905818462372,
+          0.6045247316360474,
+          0.7946722507476807,
+          5.903861999511719
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "location": [
+        4.076245307922363,
+        1.0054539442062378,
+        5.903861999511719
+      ],
+      "collections": [
+        "Collection"
+      ]
+    },
+    {
+      "name": "Prototype_References",
+      "type": "EMPTY",
+      "parent": null,
+      "matrix_local": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "collections": [
+        "Island Prototypes"
+      ]
+    },
+    {
+      "name": "Tree_001",
+      "type": "MESH",
+      "parent": "Prototype_References",
+      "matrix_local": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          3.9000000953674316
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dimensions": [
+        2.496630907058716,
+        1.7561416625976562,
+        2.8806827068328857
+      ],
+      "location": [
+        3.9000000953674316,
+        0.0,
+        0.0
+      ],
+      "collections": [
+        "Island Prototypes"
+      ],
+      "mesh": "Tree_001_Mesh",
+      "vertices": 262,
+      "polygons": 359,
+      "materials": [
+        "Island_Bark",
+        "Island_Bark_Light",
+        "Island_Bark_Shadow",
+        "Island_Oak_Green",
+        "Island_Oak_Light",
+        "Island_Oak_Sun",
+        "Island_Oak_Shadow"
+      ],
+      "fingerprint": "990560dc9833fd831a68c2630c28d7614863e42204fced5cfd01983fb6d4e538"
+    },
+    {
+      "name": "Tree_002",
+      "type": "MESH",
+      "parent": "Prototype_References",
+      "matrix_local": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          7.300000190734863
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dimensions": [
+        1.9484294652938843,
+        1.9224791526794434,
+        2.8499999046325684
+      ],
+      "location": [
+        7.300000190734863,
+        0.0,
+        0.0
+      ],
+      "collections": [
+        "Island Prototypes"
+      ],
+      "mesh": "Tree_002_Mesh",
+      "vertices": 105,
+      "polygons": 100,
+      "materials": [
+        "Island_Bark",
+        "Island_Bark_Light",
+        "Island_Bark_Shadow",
+        "Island_Pine",
+        "Island_Pine_Light",
+        "Island_Pine_Sun",
+        "Island_Pine_Shadow"
+      ],
+      "fingerprint": "0f058d985811de0391d6fa2058ff4cbb0aaadb02b742302c8f66f733ddae9abb"
+    },
+    {
+      "name": "Tree_003",
+      "type": "MESH",
+      "parent": "Island_Source",
+      "matrix_local": [
+        [
+          0.9781476259231567,
+          0.20791170001029968,
+          0.0,
+          -2.3500003814697266
+        ],
+        [
+          -0.20791170001029968,
+          0.9781476259231567,
+          0.0,
+          2.0999999046325684
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dimensions": [
+        2.496630907058716,
+        1.7561416625976562,
+        2.8806827068328857
+      ],
+      "location": [
+        -2.3499999046325684,
+        2.0999999046325684,
+        0.0
+      ],
+      "collections": [
+        "Island Demo"
+      ],
+      "mesh": "Tree_003_Mesh",
+      "vertices": 262,
+      "polygons": 359,
+      "materials": [
+        "Island_Bark",
+        "Island_Bark_Light",
+        "Island_Bark_Shadow",
+        "Island_Oak_Green",
+        "Island_Oak_Light",
+        "Island_Oak_Sun",
+        "Island_Oak_Shadow"
+      ],
+      "fingerprint": "990560dc9833fd831a68c2630c28d7614863e42204fced5cfd01983fb6d4e538"
+    },
+    {
+      "name": "Tree_004",
+      "type": "MESH",
+      "parent": "Island_Source",
+      "matrix_local": [
+        [
+          0.9702957272529602,
+          -0.24192190170288086,
+          0.0,
+          2.299999237060547
+        ],
+        [
+          0.24192190170288086,
+          0.9702957272529602,
+          0.0,
+          2.200000047683716
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "dimensions": [
+        1.9484294652938843,
+        1.9224791526794434,
+        2.8499999046325684
+      ],
+      "location": [
+        2.299999952316284,
+        2.200000047683716,
+        0.0
+      ],
+      "collections": [
+        "Island Demo"
+      ],
+      "mesh": "Tree_004_Mesh",
+      "vertices": 105,
+      "polygons": 100,
+      "materials": [
+        "Island_Bark",
+        "Island_Bark_Light",
+        "Island_Bark_Shadow",
+        "Island_Pine",
+        "Island_Pine_Light",
+        "Island_Pine_Sun",
+        "Island_Pine_Shadow"
+      ],
+      "fingerprint": "0f058d985811de0391d6fa2058ff4cbb0aaadb02b742302c8f66f733ddae9abb"
+    }
+  ],
+  "materials": {
+    "Dots Stroke": [
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929,
+      1.0
+    ],
+    "Island_Bark": [
+      0.27000001072883606,
+      0.10499999672174454,
+      0.03700000047683716,
+      1.0
+    ],
+    "Island_Bark_Light": [
+      0.4000000059604645,
+      0.18000000715255737,
+      0.06499999761581421,
+      1.0
+    ],
+    "Island_Bark_Shadow": [
+      0.1899999976158142,
+      0.05999999865889549,
+      0.024000000208616257,
+      1.0
+    ],
+    "Island_Berry": [
+      0.800000011920929,
+      0.06499999761581421,
+      0.07500000298023224,
+      1.0
+    ],
+    "Island_Berry_Light": [
+      1.0,
+      0.17000000178813934,
+      0.10000000149011612,
+      1.0
+    ],
+    "Island_Bush": [
+      0.08500000089406967,
+      0.4000000059604645,
+      0.11999999731779099,
+      1.0
+    ],
+    "Island_Bush_Light": [
+      0.20000000298023224,
+      0.5600000023841858,
+      0.11999999731779099,
+      1.0
+    ],
+    "Island_Bush_Sun": [
+      0.36000001430511475,
+      0.6800000071525574,
+      0.1599999964237213,
+      1.0
+    ],
+    "Island_Chest_Gold": [
+      0.8199999928474426,
+      0.47999998927116394,
+      0.10000000149011612,
+      1.0
+    ],
+    "Island_Chest_Gold_Light": [
+      1.0,
+      0.699999988079071,
+      0.2199999988079071,
+      1.0
+    ],
+    "Island_Chest_Iron": [
+      0.04500000178813934,
+      0.07500000298023224,
+      0.08500000089406967,
+      1.0
+    ],
+    "Island_Chest_Wood": [
+      0.3799999952316284,
+      0.14000000059604645,
+      0.04500000178813934,
+      1.0
+    ],
+    "Island_Chest_Wood_Dark": [
+      0.2199999988079071,
+      0.06499999761581421,
+      0.024000000208616257,
+      1.0
+    ],
+    "Island_Chest_Wood_Light": [
+      0.5400000214576721,
+      0.25,
+      0.08500000089406967,
+      1.0
+    ],
+    "Island_Clearing_Sand": [
+      0.46000000834465027,
+      0.3050000071525574,
+      0.14000000059604645,
+      1.0
+    ],
+    "Island_Flower": [
+      1.0,
+      0.6100000143051147,
+      0.04500000178813934,
+      1.0
+    ],
+    "Island_Flower_Center": [
+      0.5600000023841858,
+      0.20000000298023224,
+      0.017999999225139618,
+      1.0
+    ],
+    "Island_Grass_Deep": [
+      0.22499999403953552,
+      0.48500001430511475,
+      0.05999999865889549,
+      1.0
+    ],
+    "Island_Grass_Edge": [
+      0.23999999463558197,
+      0.5199999809265137,
+      0.06499999761581421,
+      1.0
+    ],
+    "Island_Grass_Fresh": [
+      0.2849999964237213,
+      0.5699999928474426,
+      0.07800000160932541,
+      1.0
+    ],
+    "Island_Grass_Golden": [
+      0.3499999940395355,
+      0.6000000238418579,
+      0.10000000149011612,
+      1.0
+    ],
+    "Island_Leaf": [
+      0.06499999761581421,
+      0.4000000059604645,
+      0.23999999463558197,
+      1.0
+    ],
+    "Island_Leaf_Light": [
+      0.1899999976158142,
+      0.5899999737739563,
+      0.27000001072883606,
+      1.0
+    ],
+    "Island_Oak_Green": [
+      0.1599999964237213,
+      0.4300000071525574,
+      0.04500000178813934,
+      1.0
+    ],
+    "Island_Oak_Light": [
+      0.3199999928474426,
+      0.6100000143051147,
+      0.06499999761581421,
+      1.0
+    ],
+    "Island_Oak_Shadow": [
+      0.08500000089406967,
+      0.28999999165534973,
+      0.03500000014901161,
+      1.0
+    ],
+    "Island_Oak_Sun": [
+      0.47999998927116394,
+      0.7200000286102295,
+      0.11999999731779099,
+      1.0
+    ],
+    "Island_Pine": [
+      0.03500000014901161,
+      0.3199999928474426,
+      0.18000000715255737,
+      1.0
+    ],
+    "Island_Pine_Light": [
+      0.05999999865889549,
+      0.4699999988079071,
+      0.23999999463558197,
+      1.0
+    ],
+    "Island_Pine_Shadow": [
+      0.019999999552965164,
+      0.2199999988079071,
+      0.11999999731779099,
+      1.0
+    ],
+    "Island_Pine_Sun": [
+      0.1599999964237213,
+      0.5899999737739563,
+      0.27000001072883606,
+      1.0
+    ],
+    "Island_Soil_Dark": [
+      0.17000000178813934,
+      0.052000001072883606,
+      0.02500000037252903,
+      1.0
+    ],
+    "Island_Soil_Main": [
+      0.23000000417232513,
+      0.0820000022649765,
+      0.03999999910593033,
+      1.0
+    ],
+    "Island_Soil_Upper": [
+      0.30000001192092896,
+      0.13500000536441803,
+      0.06499999761581421,
+      1.0
+    ],
+    "Material": [
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929,
+      1.0
+    ]
+  },
+  "engines": [
+    "BLENDER_EEVEE"
+  ]
+}

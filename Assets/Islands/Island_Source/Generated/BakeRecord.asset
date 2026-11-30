@@ -35,6 +35,25 @@ MonoBehaviour:
   - key: 3867186597d34d7d971041da649c0f98:4300000
     mesh: {fileID: 4300000, guid: 0756bd2d69e34df69d9878825499357b, type: 2}
     data: {fileID: 11400000, guid: 54d0d77a340b47b6a3fa9c2c1af56a59, type: 2}
+  sharedGeometry:
+  - key: 432580a8dfec41e2aaa2c0b1f38c08ae:4300000:3eb33333
+    mesh: {fileID: 4300000, guid: 7202fb8cf42e9a941b92b62abd8da6c4, type: 2}
+    data: {fileID: 11400000, guid: 311c58353396b2949bd8dc216f58103c, type: 2}
+  - key: 7526a719a8884ed98e044f113f35b15e:4300000:3eb33333
+    mesh: {fileID: 4300000, guid: c281c359d8c129f46811feef331076d5, type: 2}
+    data: {fileID: 11400000, guid: d5fcb534aa8000f4688a91945543fdc0, type: 2}
+  - key: d35ffe92aa0c4d9892ff8d231231608c:4300000:3eb33333
+    mesh: {fileID: 4300000, guid: a623bd6cc70445e4982b6d6d66e114b0, type: 2}
+    data: {fileID: 11400000, guid: 214831cca9f650c4084cafe2caed73cc, type: 2}
+  - key: 2c78350fd027415599299f4ea18b42b8:4300000:3eb33333
+    mesh: {fileID: 4300000, guid: ab905b98737dfce4fa8cebc0eb168cbf, type: 2}
+    data: {fileID: 11400000, guid: be086a0ded6e259488baf03c6d42035e, type: 2}
+  - key: 5ce77d11ea9345388c48d14fc4fed1ed:4300000:3eb33333
+    mesh: {fileID: 4300000, guid: 4cff4fefa0813064992dd26315efc6f8, type: 2}
+    data: {fileID: 11400000, guid: 90f1e8305fd521d4380e5ec086871a27, type: 2}
+  - key: 3867186597d34d7d971041da649c0f98:4300000:3eb33333
+    mesh: {fileID: 4300000, guid: 3148cc1addbe9b34badd82443f6e6f50, type: 2}
+    data: {fileID: 11400000, guid: 8807d94a27321bb43b8a3a156eac0c4f, type: 2}
   materials:
   - key: 90009d34d069459c91be5afb3cc23306:2100000
     material: {fileID: 2100000, guid: 172c031b53104f99bfb9e20a535a2f4d, type: 2}

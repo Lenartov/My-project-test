@@ -1,0 +1,50 @@
+{
+  "Bush_Berry_Legacy_A": {
+    "legacy_baseline": "ea097778eeab88f66409868fdbbf7e60c3de30ed8ee5a7d7d341221af5cbd8b9"
+  },
+  "Bush_FernFan_A": {
+    "exported_signature": "f7c4a198dd1b2bd7cadcd1bbec9a21c64060eb3cae6db32e2c830d66ebd40299"
+  },
+  "Bush_Flower_Legacy_A": {
+    "legacy_baseline": "b9e201c5b95f22f3ed2644c292d1a97a41b888536c57323850a49e78a982c94b"
+  },
+  "Bush_Spreading_A": {
+    "exported_signature": "5e5fb8f3dbd058cb6929f7bdbc06b929cf1eb666107837d8e2abef31933e2543"
+  },
+  "Chest_Legacy_A": {
+    "legacy_baseline": "6d201bdf86b184dbf53684c38004bbb18d5c4ab8ce6ccfe5bd3f172f92a7bc79"
+  },
+  "Log_Fallen_A": {
+    "exported_signature": "508d0382fb4ee93400c1e71c2f3015d6da70cd4a10e43722e5c0d512240f7b31"
+  },
+  "Platform_Forest_L_A": {
+    "exported_signature": "17def52582fb65467d9c31bcdce0e145ac9eb91d81b78ddb0137be3a63b1aef6"
+  },
+  "Platform_Forest_Pentagon_A": {
+    "exported_signature": "0a176cb4ae9c02aabed9abafa74ac4f3936214213d37702bceea580fd1c125a6"
+  },
+  "Platform_Legacy_A": {
+    "legacy_baseline": "d1039407b6f208c7e097a894635083b7222709c7d0844643929c6d445f8bbbae"
+  },
+  "Rock_Flat_A": {
+    "exported_signature": "ea045a5e42cd6988a6bbb1c22b51852a6f20d897861701a52bd9314570ba754b"
+  },
+  "Rock_Standing_A": {
+    "exported_signature": "c2b5f98be6e2f85eff350feba631e30660c379134ba5dafea771dcf6c5fdcd0a"
+  },
+  "Stump_A": {
+    "exported_signature": "017909dcc24384ab18bbf8717016719ff6d5eeb91c9b3655a3e7c8c96f6a688b"
+  },
+  "Tree_Birch_Slender_A": {
+    "exported_signature": "6bfdc079247f66c211b51feb0043492348dfde1c9f08094d65020fa407a35806"
+  },
+  "Tree_Broadleaf_Bent_A": {
+    "exported_signature": "14e7dce0750d2912450317f91a0e052948e8ca35f0e761961a41e7073e096854"
+  },
+  "Tree_Oak_Legacy_A": {
+    "legacy_baseline": "f43fc5a21e1eb839d8ea658d4278ccaba84df60d89c1b01a043876404dc1fe0a"
+  },
+  "Tree_Pine_Legacy_A": {
+    "legacy_baseline": "ae9d9c184d415e1136152525a42a12cf4bb24b8c5ad08e5d8a734d5028973161"
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "new_assets": [
+    {
+      "asset_id": "Tree_Birch_Slender_A",
+      "mesh": "Tree_Birch_Slender_A_Mesh",
+      "vertices": 354,
+      "polygons": 528,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "volume": 1.7394147061742096
+    },
+    {
+      "asset_id": "Bush_FernFan_A",
+      "mesh": "Bush_FernFan_A_Mesh",
+      "vertices": 405,
+      "polygons": 510,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "volume": 0.020147646110399438
+    },
+    {
+      "asset_id": "Tree_Broadleaf_Bent_A",
+      "mesh": "Tree_Broadleaf_Bent_A_Mesh",
+      "vertices": 314,
+      "polygons": 493,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "volume": 3.422385991188581
+    },
+    {
+      "asset_id": "Bush_Spreading_A",
+      "mesh": "Bush_Spreading_A_Mesh",
+      "vertices": 236,
+      "polygons": 304,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "volume": 0.029688797295381847
+    },
+    {
+      "asset_id": "Rock_Flat_A",
+      "mesh": "Rock_Flat_A_Mesh",
+      "vertices": 42,
+      "polygons": 80,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "volume": 0.5223386346817733
+    },
+    {
+      "asset_id": "Rock_Standing_A",
+      "mesh": "Rock_Standing_A_Mesh",
+      "vertices": 42,
+      "polygons": 80,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "volume": 0.46842302907458566
+    },
+    {
+      "asset_id": "Log_Fallen_A",
+      "mesh": "Log_Fallen_A_Mesh",
+      "vertices": 88,
+      "polygons": 99,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "volume": 0.5523841028481694
+    },
+    {
+      "asset_id": "Stump_A",
+      "mesh": "Stump_A_Mesh",
+      "vertices": 116,
+      "polygons": 138,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "volume": 0.2592962386582979
+    },
+    {
+      "asset_id": "Platform_Forest_Pentagon_A",
+      "mesh": "Platform_Forest_Pentagon_A_Mesh",
+      "vertices": 42,
+      "polygons": 48,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "volume": 67.94999819993973
+    },
+    {
+      "asset_id": "Platform_Forest_L_A",
+      "mesh": "Platform_Forest_L_A_Mesh",
+      "vertices": 52,
+      "polygons": 61,
+      "nonmanifold_edges": 0,
+      "degenerate_faces": 0,
+      "volume": 70.19999814033508
+    }
+  ],
+  "islands": [
+    {
+      "island_id": "Island_Forest_Clearing_Small",
+      "decoration_count": 9,
+      "asset_uses": {
+        "Platform_Legacy_A": 1,
+        "Tree_Pine_Legacy_A": 1,
+        "Tree_Birch_Slender_A": 1,
+        "Bush_FernFan_A": 1,
+        "Bush_Spreading_A": 1,
+        "Rock_Flat_A": 1,
+        "Rock_Standing_A": 1,
+        "Chest_Legacy_A": 1,
+        "Bush_Flower_Legacy_A": 1,
+        "Bush_Berry_Legacy_A": 1
+      },
+      "ports": [
+        "East",
+        "North",
+        "South",
+        "West"
+      ],
+      "footprint": [
+        [
+          -3,
+          -3
+        ],
+        [
+          3,
+          -3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          -3,
+          3
+        ]
+      ]
+    },
+    {
+      "island_id": "Island_Forest_Grove_Pentagon",
+      "decoration_count": 12,
+      "asset_uses": {
+        "Platform_Forest_Pentagon_A": 1,
+        "Tree_Oak_Legacy_A": 1,
+        "Tree_Pine_Legacy_A": 1,
+        "Tree_Birch_Slender_A": 1,
+        "Tree_Broadleaf_Bent_A": 1,
+        "Bush_FernFan_A": 2,
+        "Bush_Spreading_A": 1,
+        "Rock_Flat_A": 1,
+        "Rock_Standing_A": 1,
+        "Stump_A": 1,
+        "Bush_Berry_Legacy_A": 1,
+        "Bush_Flower_Legacy_A": 1
+      },
+      "ports": [
+        "Diagonal",
+        "East",
+        "North",
+        "South",
+        "West"
+      ],
+      "footprint": [
+        [
+          -5,
+          -4
+        ],
+        [
+          5,
+          -4
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          -5,
+          4
+        ]
+      ]
+    },
+    {
+      "island_id": "Island_Forest_Bend_L",
+      "decoration_count": 12,
+      "asset_uses": {
+        "Platform_Forest_L_A": 1,
+        "Tree_Oak_Legacy_A": 1,
+        "Tree_Pine_Legacy_A": 1,
+        "Tree_Birch_Slender_A": 1,
+        "Tree_Broadleaf_Bent_A": 1,
+        "Bush_FernFan_A": 1,
+        "Bush_Spreading_A": 1,
+        "Log_Fallen_A": 1,
+        "Rock_Flat_A": 1,
+        "Rock_Standing_A": 1,
+        "Stump_A": 1,
+        "Bush_Flower_Legacy_A": 1,
+        "Bush_Berry_Legacy_A": 1
+      },
+      "ports": [
+        "East",
+        "North",
+        "SouthEast",
+        "SouthWest",
+        "WestLower",
+        "WestUpper"
+      ],
+      "footprint": [
+        [
+          -6,
+          -5
+        ],
+        [
+          6,
+          -5
+        ],
+        [
+          6,
+          -1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          5
+        ],
+        [
+          -6,
+          5
+        ]
+      ]
+    }
+  ],
+  "legacy_aliases": {
+    "Tree_Oak_Legacy_A": "Tree_003",
+    "Tree_Pine_Legacy_A": "Tree_004",
+    "Bush_Berry_Legacy_A": "Bush_003",
+    "Bush_Flower_Legacy_A": "Bush_005",
+    "Chest_Legacy_A": "Chest_002",
+    "Platform_Legacy_A": "Ground_Demo"
+  },
+  "original_objects_unchanged": true,
+  "unity_imported": false,
+  "fbx_exported": false,
+  "working_file": "F:\\UnityProjects\\My project test\\Art\\ForestBiome\\ForestBiome_Working.blend"
+}

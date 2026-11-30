@@ -220,6 +220,7 @@ namespace SurfaceFragments.Editor
         private static T Persist<T>(T generated, T existing, string path) where T : UnityEngine.Object
         {
             generated.hideFlags = HideFlags.None;
+            generated.name = Path.GetFileNameWithoutExtension(existing != null ? AssetDatabase.GetAssetPath(existing) : path);
             if (existing == null)
             {
                 if (Occupied(path)) throw new IOException("Shared mesh cache path is occupied by an unlinked asset: " + path);

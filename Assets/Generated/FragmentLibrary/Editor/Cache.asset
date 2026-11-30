@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b129ae29032b471aa5261baf4aa79d0f, type: 3}
+  m_Name: Cache
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::SurfaceFragments.Editor.FragmentMeshCacheLibrary
+  entries:
+  - sourceKey: 2c78350fd027415599299f4ea18b42b8:4300000
+    cellSize: 0.35
+    fingerprint: 4C6DD36053CE7D989B3840F2CDAD7DE14F2BB5A4BB6C154DFD38298FBCC4D57C
+    mesh: {fileID: 4300000, guid: ab905b98737dfce4fa8cebc0eb168cbf, type: 2}
+    data: {fileID: 11400000, guid: be086a0ded6e259488baf03c6d42035e, type: 2}
+  - sourceKey: ea2a063cd2420e54a86442310d551440:5399526298473696682
+    cellSize: 0.35
+    fingerprint: 7EDC1D349E2D42540FEDAFA4FC483B4EE82BCC31CFF47AA658D77E7989198CBC
+    mesh: {fileID: 4300000, guid: 4db453000d6b08e4cbac9ab0caf6c627, type: 2}
+    data: {fileID: 11400000, guid: 1c5f9ad9a3180334f9c9f4a12eec4a41, type: 2}
+  - sourceKey: 3867186597d34d7d971041da649c0f98:4300000
+    cellSize: 0.35
+    fingerprint: E773FDA10D8A352A2AFA82C84A56FA361537436EF5CB052AA73FD62673B1906F
+    mesh: {fileID: 4300000, guid: 3148cc1addbe9b34badd82443f6e6f50, type: 2}
+    data: {fileID: 11400000, guid: 8807d94a27321bb43b8a3a156eac0c4f, type: 2}
+  - sourceKey: 06c3f89aff498704f9b963d7762a66a8:9222211450318120864
+    cellSize: 0.35
+    fingerprint: BDD461D3F1C58FC46F4C5ED321DD1840479018BFBD5BA0F36E21B3D1925AD571
+    mesh: {fileID: 4300000, guid: 930c4c02be026e44e822601008ece693, type: 2}
+    data: {fileID: 11400000, guid: 3a2b1389d8ba6124ab0c18bfac879b2f, type: 2}
+  - sourceKey: 5ce77d11ea9345388c48d14fc4fed1ed:4300000
+    cellSize: 0.35
+    fingerprint: A5FE73C223655F345971DF975269E2C9F53F39851C63A1898AC703250FCD4082
+    mesh: {fileID: 4300000, guid: 4cff4fefa0813064992dd26315efc6f8, type: 2}
+    data: {fileID: 11400000, guid: 90f1e8305fd521d4380e5ec086871a27, type: 2}
+  - sourceKey: d35ffe92aa0c4d9892ff8d231231608c:4300000
+    cellSize: 0.35
+    fingerprint: 4BE7A3C56E04E4DAC0C4D3A72E5EB0B31954B191C369966620D2F2D1E2BAE1DD
+    mesh: {fileID: 4300000, guid: a623bd6cc70445e4982b6d6d66e114b0, type: 2}
+    data: {fileID: 11400000, guid: 214831cca9f650c4084cafe2caed73cc, type: 2}
+  - sourceKey: 432580a8dfec41e2aaa2c0b1f38c08ae:4300000
+    cellSize: 0.35
+    fingerprint: 628CC894AB3B4A22161003515BE35A3BFCF7EA6CC2CBDC018D5E9259D5D160E5
+    mesh: {fileID: 4300000, guid: 7202fb8cf42e9a941b92b62abd8da6c4, type: 2}
+    data: {fileID: 11400000, guid: 311c58353396b2949bd8dc216f58103c, type: 2}
+  - sourceKey: 9eab1dbd602542f43a1907d3d478cc25:6377391662282709586
+    cellSize: 0.35
+    fingerprint: 3016C64E0CA4321EAD9BB749CA6EC4FF420F53AC81D9012A545B9E88761F8E73
+    mesh: {fileID: 4300000, guid: 644681e578526a74d81d17bc7bffafff, type: 2}
+    data: {fileID: 11400000, guid: 9cab3f8103a61c4488e704e62a941b0d, type: 2}
+  - sourceKey: c4e0103741114c8419bb74f3758c8b0a:-979175733393949626
+    cellSize: 0.35
+    fingerprint: 1BDAC2955ECF2FD39389728819F5068DD52DB61A47EE7E5C9A0569C0B36FC2AC
+    mesh: {fileID: 4300000, guid: 6addb23c8bd7e814f815449ac3232ad5, type: 2}
+    data: {fileID: 11400000, guid: 7d4397af6580cce41bf177eb948f7f9b, type: 2}
+  - sourceKey: 489e0eb7833171c49b4e85f7553b7736:-1965239089259498435
+    cellSize: 0.35
+    fingerprint: 6DF19C4B6D193CDF0571A0F02167F936C16ABD68748D8A878C3EA3B70B96396F
+    mesh: {fileID: 4300000, guid: c7713e6dd95a7a841a7ea039ee267166, type: 2}
+    data: {fileID: 11400000, guid: d916268e5d01fb248a095fa9b4a471fd, type: 2}
+  - sourceKey: e910cd299ba19ac42810cef845935c49:-81980182027891692
+    cellSize: 0.35
+    fingerprint: 3D485D7204530D94192BA264AC64DBEC1AC361DF042C62D79D53CB571DFE28C4
+    mesh: {fileID: 4300000, guid: 8df7afc66a56382408151c4f748f47ed, type: 2}
+    data: {fileID: 11400000, guid: 1098a7a8b19ac5f44b2af7c841aaf763, type: 2}
+  - sourceKey: 7526a719a8884ed98e044f113f35b15e:4300000
+    cellSize: 0.35
+    fingerprint: 7625202B500198938CB1BB094345155FDA236F7B6C0A0A470E2A31EA880C47DE
+    mesh: {fileID: 4300000, guid: c281c359d8c129f46811feef331076d5, type: 2}
+    data: {fileID: 11400000, guid: d5fcb534aa8000f4688a91945543fdc0, type: 2}
+  - sourceKey: 2f18058631b082d45ac12f35873764f9:-2862327646434401982
+    cellSize: 0.35
+    fingerprint: D7B80F92DB26E4AB66695C1EB9B17D776C3E6F888109D62648610C8D432A6669
+    mesh: {fileID: 4300000, guid: f9ab8b28f0501014ea038a5b2828c82b, type: 2}
+    data: {fileID: 11400000, guid: 309a8c7091ee6f44ba4518eb7ebe164a, type: 2}
+  - sourceKey: 8571abbc390824049baeff617f78fa68:8134516109292685568
+    cellSize: 0.35
+    fingerprint: 80347E9FB8E26C060956CF0D1143A1FDD925ED416A02C762EC323301B1706F60
+    mesh: {fileID: 4300000, guid: 395ef727c9d832c4db5739db70ed3d98, type: 2}
+    data: {fileID: 11400000, guid: e40e895f661fab8448dfb0934fc803e3, type: 2}
+  - sourceKey: 5742808cd8e38e947a28ded50673a8bb:3666960573176201694
+    cellSize: 0.35
+    fingerprint: B71F244C683FB9D7CC81B49525D69908E8F1C3D290097523BD8D9A6494991E98
+    mesh: {fileID: 4300000, guid: 291226976270a6a46b2a72dae1a603e9, type: 2}
+    data: {fileID: 11400000, guid: d4bcfc9d08bcabe40b75f5c5607af63b, type: 2}
+  - sourceKey: 9d8c4e944df258b46a2959f8e56f7d43:-5302144814772154425
+    cellSize: 0.35
+    fingerprint: 7F5C44B980AA97B6C947E1AB707537BF13A6A28FE3F01B7509486F566BCB8F62
+    mesh: {fileID: 4300000, guid: 910e7425bde0c5941bf7f8aaaa2d41f6, type: 2}
+    data: {fileID: 11400000, guid: b75c75fff7b17774fa0d2064b11d9f05, type: 2}

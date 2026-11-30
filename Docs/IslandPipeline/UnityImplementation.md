@@ -1,6 +1,6 @@
 # Unity: імпорт, кеш та збереження
 
-Спільний кеш Mesh/FragmentMeshData вже реалізовано; registry `asset_id`, JSON importer, Blender exporter та shared material cache лишаються планом під [контракт передачі](TransferFormat.md). Поточне використання й перевірки: [SharedMeshCache.md](../../Assets/SurfaceFragments/SharedMeshCache.md). Базова конфігурація проєкту: Unity 6000.3.10f1, URP 17.3.0. Нові dependencies для цього пайплайна не передбачені.
+Спільний кеш Mesh/FragmentMeshData, editor registry та JSON update+bake реалізовані. Поточний UI, exporter Forest scenes і фактичні перевірки описані в [BlenderUpdates.md](BlenderUpdates.md). Shared generated-material cache та автоматичний exporter довільних Blender scenes залишаються планом. Нижче збережено архітектурні домовленості, включно з майбутніми напрямками; поточний стан визначає BlenderUpdates.md. Базова конфігурація — Unity 6000.3.10f1, URP 17.3.0, нових dependencies немає.
 
 ## Наявні точки інтеграції
 

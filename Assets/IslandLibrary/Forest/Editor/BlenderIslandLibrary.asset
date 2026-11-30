@@ -1,0 +1,174 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8789f43a7cc7b94e95959c17b4be523, type: 3}
+  m_Name: BlenderIslandLibrary
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::SurfaceFragments.Editor.BlenderIslandLibrary
+  libraryFolder: Assets/IslandLibrary/Forest
+  islandsFolder: Assets/Islands/ForestBiome
+  assets:
+  - assetId: Bush_Berry_Legacy_A
+    prefab: {fileID: 9075991158508281741, guid: 882bd3ff26b105b4f885fa483dac4fb8, type: 3}
+    model: {fileID: 0}
+    exportSignature: ea097778eeab88f66409868fdbbf7e60c3de30ed8ee5a7d7d341221af5cbd8b9
+  - assetId: Bush_FernFan_A
+    prefab: {fileID: 5262886536486671183, guid: 935b99d0ca57ef447924975d2800820b, type: 3}
+    model: {fileID: 919132149155446097, guid: 06c3f89aff498704f9b963d7762a66a8, type: 3}
+    exportSignature: f7c4a198dd1b2bd7cadcd1bbec9a21c64060eb3cae6db32e2c830d66ebd40299
+  - assetId: Bush_Flower_Legacy_A
+    prefab: {fileID: 5542527532833337659, guid: 462c30b0e38d6ef419ac7d774a92ef55, type: 3}
+    model: {fileID: 0}
+    exportSignature: b9e201c5b95f22f3ed2644c292d1a97a41b888536c57323850a49e78a982c94b
+  - assetId: Bush_Spreading_A
+    prefab: {fileID: 1743282672246706192, guid: a1cd06c9abe3a9d4d982ee50b2332a77, type: 3}
+    model: {fileID: 919132149155446097, guid: 489e0eb7833171c49b4e85f7553b7736, type: 3}
+    exportSignature: 5e5fb8f3dbd058cb6929f7bdbc06b929cf1eb666107837d8e2abef31933e2543
+  - assetId: Chest_Legacy_A
+    prefab: {fileID: 3243222557657969817, guid: 4d0276e732316244eb5ce8ce591aa3a1, type: 3}
+    model: {fileID: 0}
+    exportSignature: 6d201bdf86b184dbf53684c38004bbb18d5c4ab8ce6ccfe5bd3f172f92a7bc79
+  - assetId: Log_Fallen_A
+    prefab: {fileID: 3844027179501365484, guid: cd27eea062a5fcd4692289480d082c24, type: 3}
+    model: {fileID: 919132149155446097, guid: 5742808cd8e38e947a28ded50673a8bb, type: 3}
+    exportSignature: 508d0382fb4ee93400c1e71c2f3015d6da70cd4a10e43722e5c0d512240f7b31
+  - assetId: Platform_Forest_L_A
+    prefab: {fileID: 7521198619060761700, guid: 4dfc8ff2b61fe2741a23935de58b1904, type: 3}
+    model: {fileID: 919132149155446097, guid: 9d8c4e944df258b46a2959f8e56f7d43, type: 3}
+    exportSignature: 17def52582fb65467d9c31bcdce0e145ac9eb91d81b78ddb0137be3a63b1aef6
+  - assetId: Platform_Forest_Pentagon_A
+    prefab: {fileID: 1505913407014617708, guid: 0d3dccf19a93dd143824bdd8cc2a4975, type: 3}
+    model: {fileID: 919132149155446097, guid: 2f18058631b082d45ac12f35873764f9, type: 3}
+    exportSignature: 0a176cb4ae9c02aabed9abafa74ac4f3936214213d37702bceea580fd1c125a6
+  - assetId: Platform_Legacy_A
+    prefab: {fileID: 3960079156818669501, guid: db8ef44456570174bae30af7254f09c4, type: 3}
+    model: {fileID: 0}
+    exportSignature: d1039407b6f208c7e097a894635083b7222709c7d0844643929c6d445f8bbbae
+  - assetId: Rock_Flat_A
+    prefab: {fileID: 8956633901327813230, guid: a097eaaf35b6dbd46b73a1bde4eb2db2, type: 3}
+    model: {fileID: 919132149155446097, guid: 9eab1dbd602542f43a1907d3d478cc25, type: 3}
+    exportSignature: ea045a5e42cd6988a6bbb1c22b51852a6f20d897861701a52bd9314570ba754b
+  - assetId: Rock_Standing_A
+    prefab: {fileID: 9184307625558959738, guid: c16fff669f951294495270f27be4c3d3, type: 3}
+    model: {fileID: 919132149155446097, guid: c4e0103741114c8419bb74f3758c8b0a, type: 3}
+    exportSignature: c2b5f98be6e2f85eff350feba631e30660c379134ba5dafea771dcf6c5fdcd0a
+  - assetId: Stump_A
+    prefab: {fileID: 3934025475187156989, guid: 8765bee0552c7e44c8fb22759f1ae5f9, type: 3}
+    model: {fileID: 919132149155446097, guid: 8571abbc390824049baeff617f78fa68, type: 3}
+    exportSignature: 017909dcc24384ab18bbf8717016719ff6d5eeb91c9b3655a3e7c8c96f6a688b
+  - assetId: Tree_Birch_Slender_A
+    prefab: {fileID: 467780599127931551, guid: 3748f5da7b823894cb46c0c26de07810, type: 3}
+    model: {fileID: 919132149155446097, guid: ea2a063cd2420e54a86442310d551440, type: 3}
+    exportSignature: 6bfdc079247f66c211b51feb0043492348dfde1c9f08094d65020fa407a35806
+  - assetId: Tree_Broadleaf_Bent_A
+    prefab: {fileID: 2110931284425648798, guid: edc0394873118db4fb0876c96762690f, type: 3}
+    model: {fileID: 919132149155446097, guid: e910cd299ba19ac42810cef845935c49, type: 3}
+    exportSignature: 14e7dce0750d2912450317f91a0e052948e8ca35f0e761961a41e7073e096854
+  - assetId: Tree_Oak_Legacy_A
+    prefab: {fileID: 3001754872764654152, guid: 5dc93d4df562a2248bd4ab89a59bf2b8, type: 3}
+    model: {fileID: 0}
+    exportSignature: f43fc5a21e1eb839d8ea658d4278ccaba84df60d89c1b01a043876404dc1fe0a
+  - assetId: Tree_Pine_Legacy_A
+    prefab: {fileID: 7725548633296997360, guid: b5545d0b85744524aaf876f19a4cd84a, type: 3}
+    model: {fileID: 0}
+    exportSignature: ae9d9c184d415e1136152525a42a12cf4bb24b8c5ad08e5d8a734d5028973161
+  materials:
+  - name: Island_Bark
+    material: {fileID: 2100000, guid: 2e6037b4928d4b1f962ba325a712b9ea, type: 2}
+  - name: Island_Bark_Light
+    material: {fileID: 2100000, guid: 8cdda61413a644f6bb35e9082b4bb342, type: 2}
+  - name: Island_Bark_Shadow
+    material: {fileID: 2100000, guid: 893882ac7afa4d0f8cabdd3c2c076dbe, type: 2}
+  - name: Island_Berry
+    material: {fileID: 2100000, guid: e9b2fc9d3cc846cba7e08f167cadc5e5, type: 2}
+  - name: Island_Berry_Light
+    material: {fileID: 2100000, guid: a53419092d9e4a5cb9b1a1b5858c82c3, type: 2}
+  - name: Island_Bush
+    material: {fileID: 2100000, guid: 4a91affdb06249d59334a75bbe0d9e38, type: 2}
+  - name: Island_Bush_Light
+    material: {fileID: 2100000, guid: 05d9236d56234077b838ccc43c65280e, type: 2}
+  - name: Island_Bush_Sun
+    material: {fileID: 2100000, guid: 318bd5dc664b476695c1e855cbeac480, type: 2}
+  - name: Island_Chest_Gold
+    material: {fileID: 2100000, guid: 3256fd4f0e4e40eb8a75b4c03c28acf4, type: 2}
+  - name: Island_Chest_Gold_Light
+    material: {fileID: 2100000, guid: f18cc674daa84c1b92aef79a506a71b5, type: 2}
+  - name: Island_Chest_Iron
+    material: {fileID: 2100000, guid: 501a026cf6a0467b9204e479d1828403, type: 2}
+  - name: Island_Chest_Wood
+    material: {fileID: 2100000, guid: 91736483afe2464d9e9a2ae37f5ad78e, type: 2}
+  - name: Island_Chest_Wood_Dark
+    material: {fileID: 2100000, guid: f31acec7fa5042448284abb5882838ca, type: 2}
+  - name: Island_Chest_Wood_Light
+    material: {fileID: 2100000, guid: 1766e59343a14b9fb0247d0701edf5f8, type: 2}
+  - name: Island_Clearing_Sand
+    material: {fileID: 2100000, guid: 9de9dcb026dd45a8b74098e92b6b02ea, type: 2}
+  - name: Island_Flower
+    material: {fileID: 2100000, guid: 36c3e7b8d48343a9bf65bb7773879a15, type: 2}
+  - name: Island_Flower_Center
+    material: {fileID: 2100000, guid: ff28174d73c347208d976845e76cee56, type: 2}
+  - name: Island_Grass_Deep
+    material: {fileID: 2100000, guid: 603d9474ba274e779c98a68a2238e034, type: 2}
+  - name: Island_Grass_Edge
+    material: {fileID: 2100000, guid: 90009d34d069459c91be5afb3cc23306, type: 2}
+  - name: Island_Grass_Fresh
+    material: {fileID: 2100000, guid: a05db99f53474b01a0d0abf415b09726, type: 2}
+  - name: Island_Leaf
+    material: {fileID: 2100000, guid: 10b43afa84134cb792d68743011e6584, type: 2}
+  - name: Island_Leaf_Light
+    material: {fileID: 2100000, guid: 0c47643425854b159dfaed0b00e10898, type: 2}
+  - name: Island_Oak_Green
+    material: {fileID: 2100000, guid: 0a85f6d0b8d441cfacd6ed2d29db8e69, type: 2}
+  - name: Island_Oak_Light
+    material: {fileID: 2100000, guid: fd5f1e7575074d0caf3ad49fc3f38ef1, type: 2}
+  - name: Island_Oak_Shadow
+    material: {fileID: 2100000, guid: 9a3a824da9f04246aff7335de750f519, type: 2}
+  - name: Island_Oak_Sun
+    material: {fileID: 2100000, guid: e019e6de97d847b688aec8d83f06c8db, type: 2}
+  - name: Island_Pine
+    material: {fileID: 2100000, guid: 1415512936eb4078a40671ce9a83fa41, type: 2}
+  - name: Island_Pine_Light
+    material: {fileID: 2100000, guid: ab642a651ef64df298adf1ae61f26ea0, type: 2}
+  - name: Island_Pine_Shadow
+    material: {fileID: 2100000, guid: 2e672704ad6247b59103033b5950f77a, type: 2}
+  - name: Island_Pine_Sun
+    material: {fileID: 2100000, guid: 74b00a0a160e45e7ab6d4444ada5184d, type: 2}
+  - name: Island_Soil_Dark
+    material: {fileID: 2100000, guid: 317e74d25be1432290e31cd0e2439731, type: 2}
+  - name: Island_Soil_Main
+    material: {fileID: 2100000, guid: d4311d2d4dfb48c1838e42d1b399f310, type: 2}
+  - name: Island_Soil_Upper
+    material: {fileID: 2100000, guid: 7b602f0ed2184f188121bb464959ad79, type: 2}
+  - name: Forest_Birch_Bark
+    material: {fileID: 2100000, guid: 6c31d979b47b01142b6b8097c15f3cc1, type: 2}
+  - name: Forest_Birch_Bark_Light
+    material: {fileID: 2100000, guid: 676623b58542f8d40a707a1195ce8fbc, type: 2}
+  - name: Forest_Birch_Bark_Shadow
+    material: {fileID: 2100000, guid: 877a7a2619a9a70449a31810d97fd1b5, type: 2}
+  - name: Forest_Stone
+    material: {fileID: 2100000, guid: d2de77edb309db74ca2e188044c52248, type: 2}
+  - name: Forest_Stone_Light
+    material: {fileID: 2100000, guid: b1d6ba1d48db9a54c972acdbc2b5f20a, type: 2}
+  - name: Forest_Stone_Shadow
+    material: {fileID: 2100000, guid: c5b9042076a60e648994a642aeafbbec, type: 2}
+  - name: Forest_Wood_Cut
+    material: {fileID: 2100000, guid: 7d10643cc37864f41a51276ce7ba3d8c, type: 2}
+  - name: Forest_Wood_Cut_Light
+    material: {fileID: 2100000, guid: 13a7a8f411e397e4cbc7a89e85c711af, type: 2}
+  islands:
+  - islandId: Island_Forest_Bend_L
+    jsonPath: Art/ForestBiome/Export/Island_Forest_Bend_L.island.json
+    sourcePrefab: {fileID: 2761758097663038108, guid: 1322efba51fc2f44581508f9153b8fd8, type: 3}
+  - islandId: Island_Forest_Clearing_Small
+    jsonPath: Art/ForestBiome/Export/Island_Forest_Clearing_Small.island.json
+    sourcePrefab: {fileID: 2355161790013252766, guid: c759e7cb74cd9b64b8eb16b2e962e84c, type: 3}
+  - islandId: Island_Forest_Grove_Pentagon
+    jsonPath: Art/ForestBiome/Export/Island_Forest_Grove_Pentagon.island.json
+    sourcePrefab: {fileID: 96215550705777991, guid: 0459c01831391524fbcccce53d1f17ae, type: 3}

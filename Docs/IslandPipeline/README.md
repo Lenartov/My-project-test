@@ -2,7 +2,7 @@
 
 Цей документ — точка входу для автора островів, Blender/MCP-агента та Unity-агента. Мета: користувач описує бажаний острів, агент знаходить або створює потрібні моделі, збирає композицію, передає її в Unity, а Unity перевикористовує вже нарізану геометрію й запікає лише нову або змінену.
 
-**Статус: спільний кеш Mesh/FragmentMeshData реалізовано в baker; JSON importer, Blender exporter та logical asset registry ще треба реалізувати.** Наявність прикладів JSON не означає, що імпортер уже працює. Ручна перевірка нового кешу в Unity ще потрібна.
+**Статус: shared Mesh/FragmentMeshData cache, editor-бібліотека IDs та linked JSON update + bake реалізовані.** Є кнопка Unity **Update From Blender & Bake**; [інструкція](BlenderUpdates.md). Blender exporter працює з поточними Forest authoring scenes, а не довільними `.blend`. Спільний generated-material cache лишається планом. Запуск карти й результати первинної інтеграції: [UnityIntegration.md](../../Art/ForestBiome/UnityIntegration.md).
 
 ## Що прочитати
 
@@ -11,7 +11,9 @@
 | Створити або відредагувати острів через Blender/MCP | [BlenderAuthoring.md](BlenderAuthoring.md) |
 | Передати моделі, композицію, контур і порти | [TransferFormat.md](TransferFormat.md) |
 | Реалізувати імпорт, спільний кеш і регенерацію | [UnityImplementation.md](UnityImplementation.md) |
+| Оновити острів із Blender однією кнопкою | [BlenderUpdates.md](BlenderUpdates.md) |
 | Дати іншому чату готову інструкцію | [AgentPrompt.md](AgentPrompt.md) |
+| Підготувати перший набір доповнень лісового біому | [ForestBiomePlan.md](ForestBiomePlan.md) |
 | Подивитися пов’язані приклади даних | [library.assets.json](Examples/library.assets.json), [Island_Forest_A.island.json](Examples/Island_Forest_A.island.json) |
 
 Документація самодостатня як папка: її можна передати іншому чату разом із прикладами. Приклади не містять FBX і не є готовим імпортованим островом. Якщо чат не має доступу до файлової системи проєкту, передай йому цю папку або текст потрібних документів. Кореневий `AGENTS.md` спрямовує агентів цього репозиторію до цих правил.
@@ -27,11 +29,11 @@
 | Синхронний reveal усіх моделей острова, сусідні межі, Open/Close | Є: `FragmentRevealGroup`, `FragmentIslandMap` |
 | Різні розміри, XZ footprint, довільні docking ports, Gap 0 | Є: `FragmentIslandMapGenerator` |
 | Загальний автоматичний кеш нарізки між різними островами | Є для Mesh/FragmentMeshData: однаковий source Mesh asset + Cell Size; матеріали поки локальні для острова |
-| Бібліотека зіставлення `asset_id` → Unity asset | Треба реалізувати |
-| Blender exporter та Unity importer описаного JSON | Треба реалізувати |
+| Бібліотека зіставлення `asset_id` → Unity asset | Є: editor-only `BlenderIslandLibrary`, включно зі зв’язками island/source |
+| Blender exporter та Unity importer описаного JSON | Є: v1 importer із кнопкою update+bake; exporter поточних Forest scenes. Див. BlenderUpdates.md |
 | Автоматичне додавання нового prefab до вибраного каталогу генератора | Треба реалізувати; зараз додавати до Templates вручну |
 
-Видовжений тестовий `Island_Long` вручну використовує старі запечені ресурси квадратного острова. Регенерація source обох островів через оновлений baker переведе їх на спільний кеш. Готові assets цим оновленням коду автоматично не мігруються.
+Квадратний `Island_Source` і видовжений `Island_Long` регенеровано через shared cache під час інтеграції Forest Biome. Старі локальні baked meshes збережено; поточні renderers використовують спільні ресурси. Автоматичної міграції всіх інших islands немає.
 
 ## Кінцевий робочий процес
 

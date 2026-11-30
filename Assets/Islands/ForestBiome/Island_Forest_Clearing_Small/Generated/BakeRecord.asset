@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4a77fd529c968a4ea5afbf8c9a858cd, type: 3}
+  m_Name: BakeRecord
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceFragments.FragmentIslandBakeRecord
+  sourceKey: GlobalObjectId_V1-1-c759e7cb74cd9b64b8eb16b2e962e84c-2355161790013252766-0
+  sourceGuid: c759e7cb74cd9b64b8eb16b2e962e84c
+  outputFolder: Assets/Islands/ForestBiome/Island_Forest_Clearing_Small/Generated
+  generatedPrefab: {fileID: 2338414247917603014, guid: 180e061557a90c54fa74154aabf83b27, type: 3}
+  geometry: []
+  sharedGeometry:
+  - key: 2c78350fd027415599299f4ea18b42b8:4300000:3eb33333
+    mesh: {fileID: 4300000, guid: ab905b98737dfce4fa8cebc0eb168cbf, type: 2}
+    data: {fileID: 11400000, guid: be086a0ded6e259488baf03c6d42035e, type: 2}
+  - key: ea2a063cd2420e54a86442310d551440:5399526298473696682:3eb33333
+    mesh: {fileID: 4300000, guid: 4db453000d6b08e4cbac9ab0caf6c627, type: 2}
+    data: {fileID: 11400000, guid: 1c5f9ad9a3180334f9c9f4a12eec4a41, type: 2}
+  - key: 3867186597d34d7d971041da649c0f98:4300000:3eb33333
+    mesh: {fileID: 4300000, guid: 3148cc1addbe9b34badd82443f6e6f50, type: 2}
+    data: {fileID: 11400000, guid: 8807d94a27321bb43b8a3a156eac0c4f, type: 2}
+  - key: 06c3f89aff498704f9b963d7762a66a8:9222211450318120864:3eb33333
+    mesh: {fileID: 4300000, guid: 930c4c02be026e44e822601008ece693, type: 2}
+    data: {fileID: 11400000, guid: 3a2b1389d8ba6124ab0c18bfac879b2f, type: 2}
+  - key: 5ce77d11ea9345388c48d14fc4fed1ed:4300000:3eb33333
+    mesh: {fileID: 4300000, guid: 4cff4fefa0813064992dd26315efc6f8, type: 2}
+    data: {fileID: 11400000, guid: 90f1e8305fd521d4380e5ec086871a27, type: 2}
+  - key: d35ffe92aa0c4d9892ff8d231231608c:4300000:3eb33333
+    mesh: {fileID: 4300000, guid: a623bd6cc70445e4982b6d6d66e114b0, type: 2}
+    data: {fileID: 11400000, guid: 214831cca9f650c4084cafe2caed73cc, type: 2}
+  - key: 432580a8dfec41e2aaa2c0b1f38c08ae:4300000:3eb33333
+    mesh: {fileID: 4300000, guid: 7202fb8cf42e9a941b92b62abd8da6c4, type: 2}
+    data: {fileID: 11400000, guid: 311c58353396b2949bd8dc216f58103c, type: 2}
+  - key: 9eab1dbd602542f43a1907d3d478cc25:6377391662282709586:3eb33333
+    mesh: {fileID: 4300000, guid: 644681e578526a74d81d17bc7bffafff, type: 2}
+    data: {fileID: 11400000, guid: 9cab3f8103a61c4488e704e62a941b0d, type: 2}
+  - key: c4e0103741114c8419bb74f3758c8b0a:-979175733393949626:3eb33333
+    mesh: {fileID: 4300000, guid: 6addb23c8bd7e814f815449ac3232ad5, type: 2}
+    data: {fileID: 11400000, guid: 7d4397af6580cce41bf177eb948f7f9b, type: 2}
+  - key: 489e0eb7833171c49b4e85f7553b7736:-1965239089259498435:3eb33333
+    mesh: {fileID: 4300000, guid: c7713e6dd95a7a841a7ea039ee267166, type: 2}
+    data: {fileID: 11400000, guid: d916268e5d01fb248a095fa9b4a471fd, type: 2}
+  materials:
+  - key: 2e6037b4928d4b1f962ba325a712b9ea:2100000
+    material: {fileID: 2100000, guid: dc890bb6b37129748ab25387dfe9b9cb, type: 2}
+  - key: 8cdda61413a644f6bb35e9082b4bb342:2100000
+    material: {fileID: 2100000, guid: 3d2c121e2efe8a04b9e7b1b4ba4bc46b, type: 2}
+  - key: 893882ac7afa4d0f8cabdd3c2c076dbe:2100000
+    material: {fileID: 2100000, guid: 1f5ecc29fce8acd4fa7c8a2b556f53ba, type: 2}
+  - key: 4a91affdb06249d59334a75bbe0d9e38:2100000
+    material: {fileID: 2100000, guid: 4daf03a59e621b04da5af7dcbc028d64, type: 2}
+  - key: 05d9236d56234077b838ccc43c65280e:2100000
+    material: {fileID: 2100000, guid: b746d6741b9da1149b0aea85b6d6c92b, type: 2}
+  - key: 318bd5dc664b476695c1e855cbeac480:2100000
+    material: {fileID: 2100000, guid: 134fbeabea7e0c04eb089edf5e2ede45, type: 2}
+  - key: e9b2fc9d3cc846cba7e08f167cadc5e5:2100000
+    material: {fileID: 2100000, guid: 1b3459bd41680fc4cb50026e5694fdbf, type: 2}
+  - key: a53419092d9e4a5cb9b1a1b5858c82c3:2100000
+    material: {fileID: 2100000, guid: affdce1a3ef38f84489c2f84856f838b, type: 2}
+  - key: 6c31d979b47b01142b6b8097c15f3cc1:2100000
+    material: {fileID: 2100000, guid: 3f05906b688724d4781946f2c301019f, type: 2}
+  - key: 676623b58542f8d40a707a1195ce8fbc:2100000
+    material: {fileID: 2100000, guid: ad218008528503243ae946e0041f0e69, type: 2}
+  - key: 877a7a2619a9a70449a31810d97fd1b5:2100000
+    material: {fileID: 2100000, guid: 1116043623e0e7c4291a08150265f6a3, type: 2}
+  - key: 9a3a824da9f04246aff7335de750f519:2100000
+    material: {fileID: 2100000, guid: fb5a7078dd3144c4d9a82e720166eca7, type: 2}
+  - key: fd5f1e7575074d0caf3ad49fc3f38ef1:2100000
+    material: {fileID: 2100000, guid: 46dd30a497c208641ae4bb628d5f3401, type: 2}
+  - key: 0a85f6d0b8d441cfacd6ed2d29db8e69:2100000
+    material: {fileID: 2100000, guid: 03a53721af2ddb74088368d4be2b9b42, type: 2}
+  - key: 91736483afe2464d9e9a2ae37f5ad78e:2100000
+    material: {fileID: 2100000, guid: d3d286d10dee41a49a8f9734c04893e1, type: 2}
+  - key: 1766e59343a14b9fb0247d0701edf5f8:2100000
+    material: {fileID: 2100000, guid: fd64571aa43889a48a6cb93208b210f7, type: 2}
+  - key: f31acec7fa5042448284abb5882838ca:2100000
+    material: {fileID: 2100000, guid: eb8d0b089eccdf441bb27e4a115df99c, type: 2}
+  - key: 3256fd4f0e4e40eb8a75b4c03c28acf4:2100000
+    material: {fileID: 2100000, guid: 8c9fbdaedc2749c499349d521019a80d, type: 2}
+  - key: f18cc674daa84c1b92aef79a506a71b5:2100000
+    material: {fileID: 2100000, guid: 447b07b948a31664ba48e20830538545, type: 2}
+  - key: 501a026cf6a0467b9204e479d1828403:2100000
+    material: {fileID: 2100000, guid: d141ab734eb2fd24c8803c7efe8f8d7b, type: 2}
+  - key: 10b43afa84134cb792d68743011e6584:2100000
+    material: {fileID: 2100000, guid: c62de0632304c4b48812280160b0ad0f, type: 2}
+  - key: 0c47643425854b159dfaed0b00e10898:2100000
+    material: {fileID: 2100000, guid: 26f31a7cac79b2342a27f64f92f78f32, type: 2}
+  - key: 36c3e7b8d48343a9bf65bb7773879a15:2100000
+    material: {fileID: 2100000, guid: a9cf2feadff76814e9b49efa32e7a0d8, type: 2}
+  - key: ff28174d73c347208d976845e76cee56:2100000
+    material: {fileID: 2100000, guid: 85ad7251f584e9f45906136f03369cc7, type: 2}
+  - key: 1415512936eb4078a40671ce9a83fa41:2100000
+    material: {fileID: 2100000, guid: c9c25883572c98d4c93f4d0082d1d234, type: 2}
+  - key: ab642a651ef64df298adf1ae61f26ea0:2100000
+    material: {fileID: 2100000, guid: cb212b3c6b9b83547a55517a66c57868, type: 2}
+  - key: 74b00a0a160e45e7ab6d4444ada5184d:2100000
+    material: {fileID: 2100000, guid: 20a1d88f5f6ee064fb4385dbfa902979, type: 2}
+  - key: 2e672704ad6247b59103033b5950f77a:2100000
+    material: {fileID: 2100000, guid: b8d0ba1735c63e44ba2caa0f98f40ccf, type: 2}
+  - key: 90009d34d069459c91be5afb3cc23306:2100000
+    material: {fileID: 2100000, guid: ed230d695ab886941b39dd285b40041f, type: 2}
+  - key: 603d9474ba274e779c98a68a2238e034:2100000
+    material: {fileID: 2100000, guid: 14b7f70c4572b694ea6663298bf6fdcf, type: 2}
+  - key: a05db99f53474b01a0d0abf415b09726:2100000
+    material: {fileID: 2100000, guid: 28d756a13080f7940aff878698ce9b34, type: 2}
+  - key: 7b602f0ed2184f188121bb464959ad79:2100000
+    material: {fileID: 2100000, guid: ee2dbb9318b076e46bbd7d56fcfc9ddc, type: 2}
+  - key: d4311d2d4dfb48c1838e42d1b399f310:2100000
+    material: {fileID: 2100000, guid: f078ade6b8eaea3469a3581ccaedf7bb, type: 2}
+  - key: 317e74d25be1432290e31cd0e2439731:2100000
+    material: {fileID: 2100000, guid: 7dbfe70c2f8aa8442ab782acce4e968e, type: 2}
+  - key: d2de77edb309db74ca2e188044c52248:2100000
+    material: {fileID: 2100000, guid: a4b2d1666ab5cd34a8aca0ae9172729e, type: 2}
+  - key: c5b9042076a60e648994a642aeafbbec:2100000
+    material: {fileID: 2100000, guid: d10ff60f063f22b44b4cddd89881610e, type: 2}
+  - key: b1d6ba1d48db9a54c972acdbc2b5f20a:2100000
+    material: {fileID: 2100000, guid: 8cf99f8a65b9a3b4abe34945990154cc, type: 2}

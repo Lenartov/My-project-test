@@ -1,0 +1,328 @@
+{
+  "format": "island_asset_library",
+  "version": 1,
+  "assets": [
+    {
+      "asset_id": "Bush_Berry_Legacy_A",
+      "model_path": "Legacy/Bush_Berry_Legacy_A.fbx",
+      "content_hash": "ea097778eeab88f66409868fdbbf7e60c3de30ed8ee5a7d7d341221af5cbd8b9"
+    },
+    {
+      "asset_id": "Bush_FernFan_A",
+      "model_path": "Models/Bush_FernFan_A.fbx",
+      "content_hash": "f7c4a198dd1b2bd7cadcd1bbec9a21c64060eb3cae6db32e2c830d66ebd40299"
+    },
+    {
+      "asset_id": "Bush_Flower_Legacy_A",
+      "model_path": "Legacy/Bush_Flower_Legacy_A.fbx",
+      "content_hash": "b9e201c5b95f22f3ed2644c292d1a97a41b888536c57323850a49e78a982c94b"
+    },
+    {
+      "asset_id": "Bush_Spreading_A",
+      "model_path": "Models/Bush_Spreading_A.fbx",
+      "content_hash": "5e5fb8f3dbd058cb6929f7bdbc06b929cf1eb666107837d8e2abef31933e2543"
+    },
+    {
+      "asset_id": "Chest_Legacy_A",
+      "model_path": "Legacy/Chest_Legacy_A.fbx",
+      "content_hash": "6d201bdf86b184dbf53684c38004bbb18d5c4ab8ce6ccfe5bd3f172f92a7bc79"
+    },
+    {
+      "asset_id": "Log_Fallen_A",
+      "model_path": "Models/Log_Fallen_A.fbx",
+      "content_hash": "508d0382fb4ee93400c1e71c2f3015d6da70cd4a10e43722e5c0d512240f7b31"
+    },
+    {
+      "asset_id": "Platform_Forest_L_A",
+      "model_path": "Models/Platform_Forest_L_A.fbx",
+      "content_hash": "17def52582fb65467d9c31bcdce0e145ac9eb91d81b78ddb0137be3a63b1aef6"
+    },
+    {
+      "asset_id": "Platform_Forest_Pentagon_A",
+      "model_path": "Models/Platform_Forest_Pentagon_A.fbx",
+      "content_hash": "0a176cb4ae9c02aabed9abafa74ac4f3936214213d37702bceea580fd1c125a6"
+    },
+    {
+      "asset_id": "Platform_Legacy_A",
+      "model_path": "Legacy/Platform_Legacy_A.fbx",
+      "content_hash": "d1039407b6f208c7e097a894635083b7222709c7d0844643929c6d445f8bbbae"
+    },
+    {
+      "asset_id": "Rock_Flat_A",
+      "model_path": "Models/Rock_Flat_A.fbx",
+      "content_hash": "ea045a5e42cd6988a6bbb1c22b51852a6f20d897861701a52bd9314570ba754b"
+    },
+    {
+      "asset_id": "Rock_Standing_A",
+      "model_path": "Models/Rock_Standing_A.fbx",
+      "content_hash": "c2b5f98be6e2f85eff350feba631e30660c379134ba5dafea771dcf6c5fdcd0a"
+    },
+    {
+      "asset_id": "Stump_A",
+      "model_path": "Models/Stump_A.fbx",
+      "content_hash": "017909dcc24384ab18bbf8717016719ff6d5eeb91c9b3655a3e7c8c96f6a688b"
+    },
+    {
+      "asset_id": "Tree_Birch_Slender_A",
+      "model_path": "Models/Tree_Birch_Slender_A.fbx",
+      "content_hash": "6bfdc079247f66c211b51feb0043492348dfde1c9f08094d65020fa407a35806"
+    },
+    {
+      "asset_id": "Tree_Broadleaf_Bent_A",
+      "model_path": "Models/Tree_Broadleaf_Bent_A.fbx",
+      "content_hash": "14e7dce0750d2912450317f91a0e052948e8ca35f0e761961a41e7073e096854"
+    },
+    {
+      "asset_id": "Tree_Oak_Legacy_A",
+      "model_path": "Legacy/Tree_Oak_Legacy_A.fbx",
+      "content_hash": "f43fc5a21e1eb839d8ea658d4278ccaba84df60d89c1b01a043876404dc1fe0a"
+    },
+    {
+      "asset_id": "Tree_Pine_Legacy_A",
+      "model_path": "Legacy/Tree_Pine_Legacy_A.fbx",
+      "content_hash": "ae9d9c184d415e1136152525a42a12cf4bb24b8c5ad08e5d8a734d5028973161"
+    }
+  ],
+  "materials": {
+    "Island_Bark": [
+      0.27000001072883606,
+      0.10499999672174454,
+      0.03700000047683716,
+      1.0
+    ],
+    "Island_Bark_Light": [
+      0.4000000059604645,
+      0.18000000715255737,
+      0.06499999761581421,
+      1.0
+    ],
+    "Island_Bark_Shadow": [
+      0.1899999976158142,
+      0.05999999865889549,
+      0.024000000208616257,
+      1.0
+    ],
+    "Island_Bush": [
+      0.08500000089406967,
+      0.4000000059604645,
+      0.11999999731779099,
+      1.0
+    ],
+    "Island_Bush_Light": [
+      0.20000000298023224,
+      0.5600000023841858,
+      0.11999999731779099,
+      1.0
+    ],
+    "Island_Bush_Sun": [
+      0.36000001430511475,
+      0.6800000071525574,
+      0.1599999964237213,
+      1.0
+    ],
+    "Island_Berry": [
+      0.800000011920929,
+      0.06499999761581421,
+      0.07500000298023224,
+      1.0
+    ],
+    "Island_Berry_Light": [
+      1.0,
+      0.17000000178813934,
+      0.10000000149011612,
+      1.0
+    ],
+    "Island_Leaf": [
+      0.06499999761581421,
+      0.4000000059604645,
+      0.23999999463558197,
+      1.0
+    ],
+    "Island_Leaf_Light": [
+      0.1899999976158142,
+      0.5899999737739563,
+      0.27000001072883606,
+      1.0
+    ],
+    "Island_Flower": [
+      1.0,
+      0.6100000143051147,
+      0.04500000178813934,
+      1.0
+    ],
+    "Island_Flower_Center": [
+      0.5600000023841858,
+      0.20000000298023224,
+      0.017999999225139618,
+      1.0
+    ],
+    "Island_Pine_Light": [
+      0.05999999865889549,
+      0.4699999988079071,
+      0.23999999463558197,
+      1.0
+    ],
+    "Island_Chest_Wood": [
+      0.3799999952316284,
+      0.14000000059604645,
+      0.04500000178813934,
+      1.0
+    ],
+    "Island_Chest_Wood_Light": [
+      0.5400000214576721,
+      0.25,
+      0.08500000089406967,
+      1.0
+    ],
+    "Island_Chest_Wood_Dark": [
+      0.2199999988079071,
+      0.06499999761581421,
+      0.024000000208616257,
+      1.0
+    ],
+    "Island_Chest_Gold": [
+      0.8199999928474426,
+      0.47999998927116394,
+      0.10000000149011612,
+      1.0
+    ],
+    "Island_Chest_Gold_Light": [
+      1.0,
+      0.699999988079071,
+      0.2199999988079071,
+      1.0
+    ],
+    "Island_Chest_Iron": [
+      0.04500000178813934,
+      0.07500000298023224,
+      0.08500000089406967,
+      1.0
+    ],
+    "Forest_Wood_Cut": [
+      0.6299999952316284,
+      0.3700000047683716,
+      0.12999999523162842,
+      1.0
+    ],
+    "Forest_Wood_Cut_Light": [
+      0.7799999713897705,
+      0.5,
+      0.2199999988079071,
+      1.0
+    ],
+    "Island_Grass_Edge": [
+      0.23999999463558197,
+      0.5199999809265137,
+      0.06499999761581421,
+      1.0
+    ],
+    "Island_Soil_Dark": [
+      0.17000000178813934,
+      0.052000001072883606,
+      0.02500000037252903,
+      1.0
+    ],
+    "Island_Soil_Upper": [
+      0.30000001192092896,
+      0.13500000536441803,
+      0.06499999761581421,
+      1.0
+    ],
+    "Island_Soil_Main": [
+      0.23000000417232513,
+      0.0820000022649765,
+      0.03999999910593033,
+      1.0
+    ],
+    "Island_Grass_Fresh": [
+      0.2849999964237213,
+      0.5699999928474426,
+      0.07800000160932541,
+      1.0
+    ],
+    "Island_Grass_Deep": [
+      0.22499999403953552,
+      0.48500001430511475,
+      0.05999999865889549,
+      1.0
+    ],
+    "Forest_Stone": [
+      0.23999999463558197,
+      0.28999999165534973,
+      0.27000001072883606,
+      1.0
+    ],
+    "Forest_Stone_Shadow": [
+      0.15000000596046448,
+      0.1899999976158142,
+      0.18000000715255737,
+      1.0
+    ],
+    "Forest_Stone_Light": [
+      0.36000001430511475,
+      0.4099999964237213,
+      0.3499999940395355,
+      1.0
+    ],
+    "Forest_Birch_Bark": [
+      0.7200000286102295,
+      0.7599999904632568,
+      0.6499999761581421,
+      1.0
+    ],
+    "Forest_Birch_Bark_Light": [
+      0.8799999952316284,
+      0.8799999952316284,
+      0.7400000095367432,
+      1.0
+    ],
+    "Forest_Birch_Bark_Shadow": [
+      0.47999998927116394,
+      0.5299999713897705,
+      0.44999998807907104,
+      1.0
+    ],
+    "Island_Oak_Shadow": [
+      0.08500000089406967,
+      0.28999999165534973,
+      0.03500000014901161,
+      1.0
+    ],
+    "Island_Oak_Light": [
+      0.3199999928474426,
+      0.6100000143051147,
+      0.06499999761581421,
+      1.0
+    ],
+    "Island_Oak_Green": [
+      0.1599999964237213,
+      0.4300000071525574,
+      0.04500000178813934,
+      1.0
+    ],
+    "Island_Oak_Sun": [
+      0.47999998927116394,
+      0.7200000286102295,
+      0.11999999731779099,
+      1.0
+    ],
+    "Island_Pine": [
+      0.03500000014901161,
+      0.3199999928474426,
+      0.18000000715255737,
+      1.0
+    ],
+    "Island_Pine_Sun": [
+      0.1599999964237213,
+      0.5899999737739563,
+      0.27000001072883606,
+      1.0
+    ],
+    "Island_Pine_Shadow": [
+      0.019999999552965164,
+      0.2199999988079071,
+      0.11999999731779099,
+      1.0
+    ]
+  }
+}

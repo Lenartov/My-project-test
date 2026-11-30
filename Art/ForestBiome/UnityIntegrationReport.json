@@ -1,0 +1,173 @@
+{
+  "unity_version": "6000.3.10f1",
+  "scene": "Assets/RealtimeCardPrototype/Scenes/RealtimeCardPrototype.unity",
+  "islands": [
+    {
+      "source": "Assets/Islands/Island_Source/Island_Source.prefab",
+      "generated": "Assets/Islands/Island_Source/Generated/Island.prefab",
+      "generated_guid": "3cc2590c837a4cd3a085cdd57b59f177",
+      "cell_size": 0.35,
+      "ports": 4,
+      "renderers": 8,
+      "shared_meshes": 6
+    },
+    {
+      "source": "Assets/Islands/Island_Long/Island_Long_Source.prefab",
+      "generated": "Assets/Islands/Island_Long/Generated/Island_Long.prefab",
+      "generated_guid": "602be0c7c33b46508c4e02f4deecef72",
+      "cell_size": 0.35,
+      "ports": 6,
+      "renderers": 8,
+      "shared_meshes": 6
+    },
+    {
+      "source": "Assets/Islands/ForestBiome/Island_Forest_Clearing_Small/Source.prefab",
+      "generated": "Assets/Islands/ForestBiome/Island_Forest_Clearing_Small/Generated/Island.prefab",
+      "generated_guid": "180e061557a90c54fa74154aabf83b27",
+      "cell_size": 0.35,
+      "ports": 4,
+      "renderers": 10,
+      "shared_meshes": 10
+    },
+    {
+      "source": "Assets/Islands/ForestBiome/Island_Forest_Grove_Pentagon/Source.prefab",
+      "generated": "Assets/Islands/ForestBiome/Island_Forest_Grove_Pentagon/Generated/Island.prefab",
+      "generated_guid": "adc15e3c9a541b8409c07f1f5ff4f244",
+      "cell_size": 0.35,
+      "ports": 5,
+      "renderers": 13,
+      "shared_meshes": 12
+    },
+    {
+      "source": "Assets/Islands/ForestBiome/Island_Forest_Bend_L/Source.prefab",
+      "generated": "Assets/Islands/ForestBiome/Island_Forest_Bend_L/Generated/Island.prefab",
+      "generated_guid": "f14a843059cb7264a869302033bda1cf",
+      "cell_size": 0.35,
+      "ports": 6,
+      "renderers": 13,
+      "shared_meshes": 13
+    }
+  ],
+  "shared_geometry_count": 16,
+  "shared_geometry": [
+    {
+      "key": "432580a8dfec41e2aaa2c0b1f38c08ae:4300000:3eb33333",
+      "mesh": "Assets/Generated/FragmentLibrary/25f38989e44c6efa49947f4a4701e030/Mesh.asset",
+      "data": "Assets/Generated/FragmentLibrary/25f38989e44c6efa49947f4a4701e030/Data.asset",
+      "fragments": 1728,
+      "vertices": 136922
+    },
+    {
+      "key": "7526a719a8884ed98e044f113f35b15e:4300000:3eb33333",
+      "mesh": "Assets/Generated/FragmentLibrary/333db255755146b43b83268848e189a2/Mesh.asset",
+      "data": "Assets/Generated/FragmentLibrary/333db255755146b43b83268848e189a2/Data.asset",
+      "fragments": 161,
+      "vertices": 98498
+    },
+    {
+      "key": "d35ffe92aa0c4d9892ff8d231231608c:4300000:3eb33333",
+      "mesh": "Assets/Generated/FragmentLibrary/3cc06c07057f0e26fc9ad9ed02313c1c/Mesh.asset",
+      "data": "Assets/Generated/FragmentLibrary/3cc06c07057f0e26fc9ad9ed02313c1c/Data.asset",
+      "fragments": 138,
+      "vertices": 47748
+    },
+    {
+      "key": "2c78350fd027415599299f4ea18b42b8:4300000:3eb33333",
+      "mesh": "Assets/Generated/FragmentLibrary/c2f64fbbbe10ee6cbe067313bf06c91c/Mesh.asset",
+      "data": "Assets/Generated/FragmentLibrary/c2f64fbbbe10ee6cbe067313bf06c91c/Data.asset",
+      "fragments": 49,
+      "vertices": 57884
+    },
+    {
+      "key": "5ce77d11ea9345388c48d14fc4fed1ed:4300000:3eb33333",
+      "mesh": "Assets/Generated/FragmentLibrary/8b840dc7d198d26e238553e1612b60a6/Mesh.asset",
+      "data": "Assets/Generated/FragmentLibrary/8b840dc7d198d26e238553e1612b60a6/Data.asset",
+      "fragments": 35,
+      "vertices": 10284
+    },
+    {
+      "key": "3867186597d34d7d971041da649c0f98:4300000:3eb33333",
+      "mesh": "Assets/Generated/FragmentLibrary/5faf52f2f8db25a222cb6bb476807b02/Mesh.asset",
+      "data": "Assets/Generated/FragmentLibrary/5faf52f2f8db25a222cb6bb476807b02/Data.asset",
+      "fragments": 36,
+      "vertices": 66740
+    },
+    {
+      "key": "ea2a063cd2420e54a86442310d551440:5399526298473696682:3eb33333",
+      "mesh": "Assets/Generated/FragmentLibrary/fe966c267948b3d9038d4cc3eaf9f207/Mesh.asset",
+      "data": "Assets/Generated/FragmentLibrary/fe966c267948b3d9038d4cc3eaf9f207/Data.asset",
+      "fragments": 120,
+      "vertices": 51060
+    },
+    {
+      "key": "06c3f89aff498704f9b963d7762a66a8:9222211450318120864:3eb33333",
+      "mesh": "Assets/Generated/FragmentLibrary/fd2987b481a86b3b4fed4e348c1f9dc3/Mesh.asset",
+      "data": "Assets/Generated/FragmentLibrary/fd2987b481a86b3b4fed4e348c1f9dc3/Data.asset",
+      "fragments": 44,
+      "vertices": 14040
+    },
+    {
+      "key": "9eab1dbd602542f43a1907d3d478cc25:6377391662282709586:3eb33333",
+      "mesh": "Assets/Generated/FragmentLibrary/5aa485d86f4b7bed8d968a8674d57acf/Mesh.asset",
+      "data": "Assets/Generated/FragmentLibrary/5aa485d86f4b7bed8d968a8674d57acf/Data.asset",
+      "fragments": 33,
+      "vertices": 4912
+    },
+    {
+      "key": "c4e0103741114c8419bb74f3758c8b0a:-979175733393949626:3eb33333",
+      "mesh": "Assets/Generated/FragmentLibrary/6b2776e803d1a19bccb722cf64bf5a5b/Mesh.asset",
+      "data": "Assets/Generated/FragmentLibrary/6b2776e803d1a19bccb722cf64bf5a5b/Data.asset",
+      "fragments": 34,
+      "vertices": 4288
+    },
+    {
+      "key": "489e0eb7833171c49b4e85f7553b7736:-1965239089259498435:3eb33333",
+      "mesh": "Assets/Generated/FragmentLibrary/277bc3524ed8c1fcbd234a9ce23e73ac/Mesh.asset",
+      "data": "Assets/Generated/FragmentLibrary/277bc3524ed8c1fcbd234a9ce23e73ac/Data.asset",
+      "fragments": 39,
+      "vertices": 15646
+    },
+    {
+      "key": "e910cd299ba19ac42810cef845935c49:-81980182027891692:3eb33333",
+      "mesh": "Assets/Generated/FragmentLibrary/681f86578653c0c13fba80a09952bdc3/Mesh.asset",
+      "data": "Assets/Generated/FragmentLibrary/681f86578653c0c13fba80a09952bdc3/Data.asset",
+      "fragments": 204,
+      "vertices": 81508
+    },
+    {
+      "key": "2f18058631b082d45ac12f35873764f9:-2862327646434401982:3eb33333",
+      "mesh": "Assets/Generated/FragmentLibrary/eae1c0179c328f9df887556605864313/Mesh.asset",
+      "data": "Assets/Generated/FragmentLibrary/eae1c0179c328f9df887556605864313/Data.asset",
+      "fragments": 1362,
+      "vertices": 142718
+    },
+    {
+      "key": "8571abbc390824049baeff617f78fa68:8134516109292685568:3eb33333",
+      "mesh": "Assets/Generated/FragmentLibrary/acccdaebcfd13246023ecfebd3610bc7/Mesh.asset",
+      "data": "Assets/Generated/FragmentLibrary/acccdaebcfd13246023ecfebd3610bc7/Data.asset",
+      "fragments": 25,
+      "vertices": 16054
+    },
+    {
+      "key": "5742808cd8e38e947a28ded50673a8bb:3666960573176201694:3eb33333",
+      "mesh": "Assets/Generated/FragmentLibrary/c8d98b3635d165ffcacb968a971ea43a/Mesh.asset",
+      "data": "Assets/Generated/FragmentLibrary/c8d98b3635d165ffcacb968a971ea43a/Data.asset",
+      "fragments": 33,
+      "vertices": 7426
+    },
+    {
+      "key": "9d8c4e944df258b46a2959f8e56f7d43:-5302144814772154425:3eb33333",
+      "mesh": "Assets/Generated/FragmentLibrary/07573cb913dfba3f7a9f11feccc083d3/Mesh.asset",
+      "data": "Assets/Generated/FragmentLibrary/07573cb913dfba3f7a9f11feccc083d3/Data.asset",
+      "fragments": 1474,
+      "vertices": 162405
+    }
+  ],
+  "layout": {
+    "requested": 9,
+    "placed": 9,
+    "connections": 8,
+    "complete": true,
+    "distinct_templates": 5
+  }
+}

@@ -249,6 +249,14 @@ namespace SurfaceFragments.Editor
     [CustomEditor(typeof(FragmentIslandAuthoring))]
     public sealed class FragmentIslandAuthoringEditor : UnityEditor.Editor
     {
+        private BlenderIslandLibrary importLibrary;
+        private string importJson;
+
+        private void OnEnable()
+        {
+            BlenderIslandImportWindow.FindSourceLink(((FragmentIslandAuthoring)target).gameObject, out importLibrary, out importJson);
+        }
+
         public override void OnInspectorGUI()
         {
             serializedObject.Update();
@@ -291,6 +299,8 @@ namespace SurfaceFragments.Editor
                 "Green handles edit the footprint; yellow handles edit ports. Multiple ports can share a long side.", MessageType.Info);
             using (new EditorGUI.DisabledScope(Application.isPlaying))
             {
+                if (importLibrary != null && GUILayout.Button("Update From Blender & Bake"))
+                    BlenderIslandImportWindow.QueueImport(importLibrary, importJson);
                 if (GUILayout.Button(authoring.BakeRecord != null ? "Regenerate Linked Island" : "Bake Island Prefab"))
                 {
                     FragmentIslandBaker.Bake(authoring);

@@ -10,6 +10,13 @@ namespace SurfaceFragments.Editor
 {
     internal static class FragmentIslandBaker
     {
+        internal sealed class BakeResult
+        {
+            public GameObject prefab;
+            public int reusedMeshes;
+            public int rebuiltMeshes;
+        }
+
         private sealed class Visual
         {
             public MeshRenderer source;
@@ -17,7 +24,7 @@ namespace SurfaceFragments.Editor
             public GameObject target;
         }
 
-        public static void Bake(FragmentIslandAuthoring authoring, FragmentIslandBakeRecord linked = null,
+        public static BakeResult Bake(FragmentIslandAuthoring authoring, FragmentIslandBakeRecord linked = null,
             string savedSourcePath = null, Transform sourceContentsRoot = null)
         {
             if (Application.isPlaying)
@@ -322,10 +329,12 @@ namespace SurfaceFragments.Editor
                 Debug.Log("Saved fragment island: " + prefabPath + ". " + visuals.Count + " renderers, " + generated.Count +
                     " unique source meshes. Shared meshes reused: " + cache.ReusedCount + ", new/rebuilt: " + cache.RebuiltCount +
                     ". Save/apply the source's bake link if prompted.", authoring);
+                return new BakeResult { prefab = prefab, reusedMeshes = cache.ReusedCount, rebuiltMeshes = cache.RebuiltCount };
             }
             catch (OperationCanceledException)
             {
                 Debug.Log("Island generation canceled before saving. Existing output assets were not changed.", authoring);
+                return null;
             }
             finally
             {
@@ -504,6 +513,7 @@ namespace SurfaceFragments.Editor
         private static T Persist<T>(T generated, T existing, string path) where T : UnityEngine.Object
         {
             generated.hideFlags = HideFlags.None;
+            generated.name = Path.GetFileNameWithoutExtension(existing != null ? AssetDatabase.GetAssetPath(existing) : path);
             if (existing == null)
             {
                 if (File.Exists(path) || AssetDatabase.LoadMainAssetAtPath(path) != null)

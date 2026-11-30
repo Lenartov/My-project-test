@@ -20,11 +20,11 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
-  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
-  m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  m_AmbientSkyColor: {r: 0.65, g: 0.73, b: 0.78, a: 1}
+  m_AmbientEquatorColor: {r: 0.43, g: 0.5, b: 0.39, a: 1}
+  m_AmbientGroundColor: {r: 0.2, g: 0.25, b: 0.18, a: 1}
   m_AmbientIntensity: 1
-  m_AmbientMode: 0
+  m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
   m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
   m_HaloStrength: 0.5
@@ -247,8 +247,8 @@ Camera:
   m_GameObject: {fileID: 554350030}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0.7, g: 0.77, b: 0.69, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -269,11 +269,11 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.3
-  far clip plane: 1000
+  near clip plane: 0.1
+  far clip plane: 500
   field of view: 60
-  orthographic: 0
-  orthographic size: 5
+  orthographic: 1
+  orthographic size: 22.802816
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -297,8 +297,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 554350030}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.23234215, y: 0, z: 0, w: 0.97263414}
-  m_LocalPosition: {x: 0, y: 3.37, z: -8.8}
+  m_LocalRotation: {x: 0.42798, y: -0.19453466, z: 0.09488089, w: 0.8774891}
+  m_LocalPosition: {x: 15.669015, y: 51.87806, z: -40.817917}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -361,14 +361,14 @@ Light:
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 1
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1.64
+  m_Color: {r: 1, g: 0.96, b: 0.88, a: 1}
+  m_Intensity: 1.4
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -424,7 +424,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1223334519}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.4610914, y: -0.09518264, z: 0.37759745, w: 0.7973426}
+  m_LocalRotation: {x: 0.40305823, y: -0.27253202, z: 0.12708378, w: 0.8643611}
   m_LocalPosition: {x: -247.71513, y: 0, z: 231.01822}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -441,6 +441,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1752656807}
   - component: {fileID: 1752656806}
+  - component: {fileID: 1752656808}
   m_Layer: 0
   m_Name: Fragment Island Map Generator
   m_TagString: Untagged
@@ -460,18 +461,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: caa07d91699c4081970330fe92c3af0f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SurfaceFragments.FragmentIslandMapGenerator
-  seed: 12345
-  islandCount: 7
+  seed: 12348
+  islandCount: 9
   extraConnectionChance: 0.35
   islandGap: 0
   openFirstIsland: 1
   generateOnStart: 1
   templates:
   - prefab: {fileID: 11400000, guid: 3cc2590c837a4cd3a085cdd57b59f177, type: 3}
-    westPort: West
-    eastPort: East
-    northPort: North
-    southPort: South
+  - prefab: {fileID: 11400000, guid: 602be0c7c33b46508c4e02f4deecef72, type: 3}
+  - prefab: {fileID: 2145513218242349289, guid: 180e061557a90c54fa74154aabf83b27, type: 3}
+  - prefab: {fileID: 7687239881564931518, guid: adc15e3c9a541b8409c07f1f5ff4f244, type: 3}
+  - prefab: {fileID: 3051560001147767015, guid: f14a843059cb7264a869302033bda1cf, type: 3}
 --- !u!4 &1752656807
 Transform:
   m_ObjectHideFlags: 0
@@ -487,67 +488,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1792008634
-PrefabInstance:
+--- !u!114 &1752656808
+MonoBehaviour:
   m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 100000, guid: 3cc2590c837a4cd3a085cdd57b59f177, type: 3}
-      propertyPath: m_Name
-      value: Island
-      objectReference: {fileID: 0}
-    - target: {fileID: 100000, guid: 3cc2590c837a4cd3a085cdd57b59f177, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 3cc2590c837a4cd3a085cdd57b59f177, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 3cc2590c837a4cd3a085cdd57b59f177, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 3cc2590c837a4cd3a085cdd57b59f177, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 3cc2590c837a4cd3a085cdd57b59f177, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: -0.25881898
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 3cc2590c837a4cd3a085cdd57b59f177, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 3cc2590c837a4cd3a085cdd57b59f177, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.9659259
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 3cc2590c837a4cd3a085cdd57b59f177, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 3cc2590c837a4cd3a085cdd57b59f177, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 3cc2590c837a4cd3a085cdd57b59f177, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 210
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 3cc2590c837a4cd3a085cdd57b59f177, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 3cc2590c837a4cd3a085cdd57b59f177, type: 3}
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1752656805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da5eb7909ef137640ab1852d79f45102, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceFragments.FragmentIslandMapShowcase
+  generator: {fileID: 1752656806}
+  viewCamera: {fileID: 554350033}
+  revealAllOnGeneration: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -555,5 +510,4 @@ SceneRoots:
   - {fileID: 100001}
   - {fileID: 554350034}
   - {fileID: 1223334522}
-  - {fileID: 1792008634}
   - {fileID: 1752656807}

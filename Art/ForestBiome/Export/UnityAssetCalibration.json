@@ -1,0 +1,210 @@
+[
+  {
+    "asset_id": "Bush_Berry_Legacy_A",
+    "prefab": "Assets/IslandLibrary/Forest/Prefabs/Bush_Berry_Legacy_A.prefab",
+    "rotation": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "sourceMeshSizes": [
+      "(1.64, 0.97, 1.20)"
+    ]
+  },
+  {
+    "asset_id": "Bush_FernFan_A",
+    "prefab": "Assets/IslandLibrary/Forest/Prefabs/Bush_FernFan_A.prefab",
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "sourceMeshSizes": [
+      "(1.89, 1.22, 1.84)"
+    ]
+  },
+  {
+    "asset_id": "Bush_Flower_Legacy_A",
+    "prefab": "Assets/IslandLibrary/Forest/Prefabs/Bush_Flower_Legacy_A.prefab",
+    "rotation": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "sourceMeshSizes": [
+      "(1.42, 0.85, 1.30)"
+    ]
+  },
+  {
+    "asset_id": "Bush_Spreading_A",
+    "prefab": "Assets/IslandLibrary/Forest/Prefabs/Bush_Spreading_A.prefab",
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "sourceMeshSizes": [
+      "(2.13, 0.39, 2.14)"
+    ]
+  },
+  {
+    "asset_id": "Chest_Legacy_A",
+    "prefab": "Assets/IslandLibrary/Forest/Prefabs/Chest_Legacy_A.prefab",
+    "rotation": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "sourceMeshSizes": [
+      "(1.30, 0.95, 0.95)"
+    ]
+  },
+  {
+    "asset_id": "Log_Fallen_A",
+    "prefab": "Assets/IslandLibrary/Forest/Prefabs/Log_Fallen_A.prefab",
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "sourceMeshSizes": [
+      "(2.46, 0.84, 0.68)"
+    ]
+  },
+  {
+    "asset_id": "Platform_Forest_L_A",
+    "prefab": "Assets/IslandLibrary/Forest/Prefabs/Platform_Forest_L_A.prefab",
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "sourceMeshSizes": [
+      "(12.00, 0.90, 10.00)"
+    ]
+  },
+  {
+    "asset_id": "Platform_Forest_Pentagon_A",
+    "prefab": "Assets/IslandLibrary/Forest/Prefabs/Platform_Forest_Pentagon_A.prefab",
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "sourceMeshSizes": [
+      "(10.00, 0.90, 8.00)"
+    ]
+  },
+  {
+    "asset_id": "Platform_Legacy_A",
+    "prefab": "Assets/IslandLibrary/Forest/Prefabs/Platform_Legacy_A.prefab",
+    "rotation": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "sourceMeshSizes": [
+      "(8.40, 0.90, 8.40)"
+    ]
+  },
+  {
+    "asset_id": "Rock_Flat_A",
+    "prefab": "Assets/IslandLibrary/Forest/Prefabs/Rock_Flat_A.prefab",
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "sourceMeshSizes": [
+      "(1.50, 0.61, 1.10)"
+    ]
+  },
+  {
+    "asset_id": "Rock_Standing_A",
+    "prefab": "Assets/IslandLibrary/Forest/Prefabs/Rock_Standing_A.prefab",
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "sourceMeshSizes": [
+      "(0.96, 1.50, 0.78)"
+    ]
+  },
+  {
+    "asset_id": "Stump_A",
+    "prefab": "Assets/IslandLibrary/Forest/Prefabs/Stump_A.prefab",
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "sourceMeshSizes": [
+      "(1.21, 0.76, 1.17)"
+    ]
+  },
+  {
+    "asset_id": "Tree_Birch_Slender_A",
+    "prefab": "Assets/IslandLibrary/Forest/Prefabs/Tree_Birch_Slender_A.prefab",
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "sourceMeshSizes": [
+      "(2.10, 4.09, 1.31)"
+    ]
+  },
+  {
+    "asset_id": "Tree_Broadleaf_Bent_A",
+    "prefab": "Assets/IslandLibrary/Forest/Prefabs/Tree_Broadleaf_Bent_A.prefab",
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "sourceMeshSizes": [
+      "(3.99, 3.30, 1.92)"
+    ]
+  },
+  {
+    "asset_id": "Tree_Oak_Legacy_A",
+    "prefab": "Assets/IslandLibrary/Forest/Prefabs/Tree_Oak_Legacy_A.prefab",
+    "rotation": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "sourceMeshSizes": [
+      "(2.50, 2.88, 1.76)"
+    ]
+  },
+  {
+    "asset_id": "Tree_Pine_Legacy_A",
+    "prefab": "Assets/IslandLibrary/Forest/Prefabs/Tree_Pine_Legacy_A.prefab",
+    "rotation": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "sourceMeshSizes": [
+      "(1.95, 2.85, 1.92)"
+    ]
+  }
+]

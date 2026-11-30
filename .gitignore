@@ -42,6 +42,8 @@ desktop.ini
 /local.properties
 
 # Temporary files
+__pycache__/
+*.pyc
 *.tmp
 *.temp
 *.bak
