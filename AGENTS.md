@@ -2,6 +2,12 @@
 
 Keep communicating with the user in Ukrainian. Write code, identifiers, code comments, and technical names in English. Preserve the user's other working and safety instructions.
 
+## Main game and cleanup
+
+The card game in `Assets/RealtimeCardPrototype` is the primary project. Its combat, campaign, boss and overworld content must be preserved. The island/reveal/Blender pipeline is retained as related world-authoring work. `Docs/ProjectCleanup.md` and its manifest describe stage 1 cleanup and deliberately retained external dependencies. Do not remove resources merely because their folder or class name includes Prototype. Future asset moves must preserve Unity GUIDs and Resources keys.
+
+`Assets/Prototypes/TextMorpher` is explicitly retained by the user for future use. Keep its scene, scripts, shaders, material and dependencies during further cleanup.
+
 ## Island modeling and fragment pipeline
 
 For island modeling, Blender/MCP export, reusable art assets, fragment baking, or island import tasks:
