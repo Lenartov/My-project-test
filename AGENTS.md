@@ -4,9 +4,13 @@ Keep communicating with the user in Ukrainian. Write code, identifiers, code com
 
 ## Main game and cleanup
 
-The card game in `Assets/RealtimeCardPrototype` is the primary project. Its combat, campaign, boss and overworld content must be preserved. The island/reveal/Blender pipeline is retained as related world-authoring work. `Docs/ProjectCleanup.md` and its manifest describe stage 1 cleanup and deliberately retained external dependencies. Do not remove resources merely because their folder or class name includes Prototype. Future asset moves must preserve Unity GUIDs and Resources keys.
+The card game is the primary project. Its former `Assets/RealtimeCardPrototype` content is organized under `Assets/Scenes`, `Assets/Scripts`, `Assets/Art` and `Assets/Resources`; see `Docs/CardGameLayout.md` and its asset mapping. Preserve combat, campaign, boss and overworld content. The island/reveal/Blender pipeline is retained as related world-authoring work. `Docs/ProjectCleanup.md` and its manifest describe stage 1 cleanup and deliberately retained external dependencies. Do not remove resources merely because their folder or class name includes Prototype. Future asset moves must preserve Unity GUIDs and Resources keys. The `RealtimeCardPrototype` namespace and scene filenames are intentionally unchanged.
 
 `Assets/Prototypes/TextMorpher` is explicitly retained by the user for future use. Keep its scene, scripts, shaders, material and dependencies during further cleanup.
+
+For file-only reorganization, prefer filesystem moves with Unity closed and always move each asset with its `.meta` file. Do not launch Unity just to move files; leave final compilation/runtime validation for a separately requested Editor run.
+
+The user's follow-up cleanup explicitly removed FSM, Skyden_Games, SaveObjectPosition, and Unity Visual Scripting, including the disabled legacy Enemy, SaveSystem, and remaining learning arena objects in the boss scene. Earlier retained-dependency lists are historical; do not restore these systems from them. Reveal tools now live under `Assets/Fragmentation`: `SurfaceFragments` is the persistent island workflow; `Voxelization` is the separate cube effect. The unused standalone SurfaceFragmentPrototype preview was removed; its shared CellFragmentBuilder is retained in `SurfaceFragments/Editor` with the same geometry algorithm and cache version. Preserve existing MonoScript/shader GUIDs, namespaces and Resources keys when reorganizing these tools.
 
 ## Island modeling and fragment pipeline
 

@@ -26,9 +26,41 @@
 
 Для вибіркового відновлення копіювати конкретний asset разом із його `.meta` назад на початковий шлях або брати потрібні файли з checkpoint. Глобальний reset проєкту для цього не потрібен.
 
+## Уточнене очищення після перегляду користувачем
+
+За прямим уточненням користувача додатково видалено `Assets/FSM`, `Assets/Skyden_Games`, `Assets/SaveObjectPosition.cs`, пакет `com.unity.visualscripting`, його generated data та `ProjectSettings/VisualScriptingSettings.asset`. Цей етап скасовує попереднє рішення залишити їх, описане вище.
+
+Причина попереднього збереження — serialized-зв’язки boss-сцени зі старим вимкненим `Enemy` prefab та debug-об’єктом `SaveSystem`. Їх тепер теж видалено з `Assets/Scenes/Combat/BossRealtimeCardPrototype.unity`, не змінюючи інших об’єктів сцени. Текстові serialized assets перевірено на залишкові GUID-посилання на видалені ресурси. Поточний відкритий Unity завершив компіляцію без помилок; нового Editor або Play Mode не запускали.
+
+Окрема копія перед цим етапом: `ProjectBackups/RemoveLegacySystems-2026-12-02/`. Вона містить вихідну boss-сцену, видалені ресурси, package manifest/lock та Visual Scripting settings. `ProjectCleanupManifest.json` описує початковий етап 1, а не поточну наявність цих додатково видалених ресурсів.
+
+До наступного погодженого етапу папки ефектів зберігалися окремо:
+
+- `Voxelization` — поверхнева вокселізація у кубики та її GPU reveal. `Resources/VoxelModels/1_Voxel` використовує його renderer і shader; overworld-сцена також має `VoxelRevealRenderer`.
+- `SurfaceFragmentPrototype` — початковий standalone preview ефекту нарізаних фрагментів, який зберігає оригінальну зовнішню поверхню. Тут історично залишився спільний `CellFragmentBuilder` у файлі `ConvexCellFragmentBuilder.cs`.
+- `SurfaceFragments` — основний persistent workflow: authoring, bake, shared cache, reveal groups, island graph і Blender update. `Editor/FragmentMeshCache.cs` прямо викликає builder із prototype-папки. Тому її не можна видалити цілком без перенесення цього спільного коду.
+
+Окремої `SurfacePrototype` на диску не було: йшлося про `SurfaceFragmentPrototype` та `SurfaceFragments`. Їхній актуальний стан описано нижче.
+
+## Об’єднання ефектів та очищення навчальної сцени
+
+За наступним прямим дозволом користувача інструменти перенесено до однієї папки `Assets/Fragmentation`:
+
+- `SurfaceFragments/Runtime`, `SurfaceFragments/Editor`, `SurfaceFragments/Shaders`: основний збережений ефект, острови, карта й Blender pipeline.
+- `Voxelization/Runtime`, `Voxelization/Editor`: окремий кубічний ефект та його інструменти.
+- `SurfaceFragmentPrototype` видалено разом із standalone preview-компонентом, його custom inspector, shader і README. Посилань на ці assets у сценах, prefabs та інших serialized assets не знайдено. Спільний `CellFragmentBuilder` збережено в `SurfaceFragments/Editor/CellFragmentBuilder.cs`; алгоритм та AlgorithmVersion кешу не змінювалися.
+
+Усі перенесені assets зберігають свої `.meta` та GUID. Runtime namespaces, component names, shader names, Resources keys, source/готові острови та shared cache не змінено. Нове розташування не потребує повторного bake. Огляд: [Fragmentation](../Assets/Fragmentation/README.md).
+
+Із `BossRealtimeCardPrototype.unity` прибрано решту 19 вимкнених об’єктів навчального FSM-тесту: `Player`, чотири патрульні точки, стару арену з Ground/Cube/Sphere/Cylinder, її Camera, Directional Light та NavMeshSurface. Картковий bootstrap збережено без змін: він створює власні камеру, світло, стіл, боса й руку; код карткової гри не використовує NavMesh. Два baked NavMesh assets видалено після перевірки, що вони не мають інших serialized-посилань. Інші чотири сцени не змінено, включно зі сценою генератора островів.
+
+Резервна копія до цього етапу: `ProjectBackups/ConsolidateEffects-2026-12-02/` (ефекти, сцени з `.meta`, Docs та AGENTS.md), поза Assets і Git. Перевірено hashes перенесених assets, GUID, локальні scene references та залежності prototype; Unity не запускали. Компіляція й візуальна перевірка залишаються для наступного запуску Editor.
+
+Окремо виявлено вже наявні посилання `OverworldPrototype.unity` на 12 відсутніх prefab GUID (20 екземплярів). Їх не видалено й сцену не переписано: це потребує окремого з’ясування походження та відновлення ресурсів. Ця проблема існувала до об’єднання ефектів.
+
 ## Наступні етапи
 
-2. Перенести вміст `RealtimeCardPrototype` до основної структури через Unity `AssetDatabase.MoveAsset`, зберігаючи `.meta`/GUID. Орієнтир: `Assets/Scenes` (Combat, Campaign, Overworld), `Assets/Scripts` (Cards, Combat, Player, World), `Assets/Art`, `Assets/Prefabs`, `Assets/Data`, `Assets/Editor`, `Assets/Generated`, `Assets/Settings`, `Assets/ThirdParty`. Зберегти логічні `Resources.Load` keys і назви сцен, оновити hardcoded editor paths та документацію.
+2. **Виконано:** вміст `RealtimeCardPrototype` перенесено до основних `Assets/Scenes`, `Assets/Scripts`, `Assets/Art` і спільної `Assets/Resources`. GUID, логічні `Resources.Load` keys та назви сцен збережено. Поточна структура й mapping: [CardGameLayout.md](CardGameLayout.md). Шляхи вище та в manifest належать історичному snapshot етапу 1.
 3. Визначити стартову сцену, узгодити нову назву гри/Unity-проєкту та репозиторію. Перейменування папки проєкту робити при закритому Unity, repository name — окремою погодженою дією. Namespace `RealtimeCardPrototype` не перейменовувати разом із файловим перенесенням.
 
 На етапі 1 архітектура карткової гри, поведінка gameplay, назви проєкту та репозиторію не змінюються.

@@ -16,7 +16,7 @@ public static class ForestBiomeSetup
     private const string Package = "Art/ForestBiome/Export";
     private const string Library = "Assets/IslandLibrary/Forest";
     private const string Islands = "Assets/Islands/ForestBiome";
-    private const string DemoScene = "Assets/RealtimeCardPrototype/Scenes/RealtimeCardPrototype.unity";
+    private const string DemoScene = "Assets/Scenes/Combat/RealtimeCardPrototype.unity";
 
     private static readonly Dictionary<string, string> LegacyMeshes = new Dictionary<string, string>
     {

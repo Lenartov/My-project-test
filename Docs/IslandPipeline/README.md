@@ -58,6 +58,6 @@
 
 ## Як працювати до появи автоматизації
 
-Уже зараз можна створювати моделі як спільні assets, вручну збирати source prefab із їхніх екземплярів, задавати footprint/порти й користуватися baker зі спільним кешем геометрії. Blender-агент може підготувати JSON за цим контрактом для майбутнього імпорту або ручного відтворення Unity-агентом у межах дозволених дій. Правила кешу та ручна перевірка: [SharedMeshCache.md](../../Assets/SurfaceFragments/SharedMeshCache.md).
+Уже зараз можна створювати моделі як спільні assets, вручну збирати source prefab із їхніх екземплярів, задавати footprint/порти й користуватися baker зі спільним кешем геометрії. Blender-агент може підготувати JSON за цим контрактом для майбутнього імпорту або ручного відтворення Unity-агентом у межах дозволених дій. Правила кешу та ручна перевірка: [SharedMeshCache.md](../../Assets/Fragmentation/SurfaceFragments/SharedMeshCache.md).
 
-Наявні інструкції: [запікання острова](../../Assets/SurfaceFragments/README.md), [генератор](../../Assets/SurfaceFragments/GeneratedMap.md), [ручний граф](../../Assets/SurfaceFragments/ManualMap.md).
+Наявні інструкції: [запікання острова](../../Assets/Fragmentation/SurfaceFragments/README.md), [генератор](../../Assets/Fragmentation/SurfaceFragments/GeneratedMap.md), [ручний граф](../../Assets/Fragmentation/SurfaceFragments/ManualMap.md).

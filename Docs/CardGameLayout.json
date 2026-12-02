@@ -1,0 +1,716 @@
+{
+  "sourceRoot": "Assets/RealtimeCardPrototype",
+  "backup": "ProjectBackups/CardGameLayout-2026-12-02",
+  "assets": {
+    "Assets/RealtimeCardPrototype/Models": {
+      "path": "Assets/Art/Models",
+      "guid": "cf0797cda09b4965bfbd4857825c7866",
+      "sha256": null
+    },
+    "Assets/RealtimeCardPrototype/Models/Cards": {
+      "path": "Assets/Art/Models/Cards",
+      "guid": "1500d09371a84d69a9e979c5169d7254",
+      "sha256": null
+    },
+    "Assets/RealtimeCardPrototype/Models/Cards/Blast.fbx": {
+      "path": "Assets/Art/Models/Cards/Blast.fbx",
+      "guid": "6c3fbf1696ac406693caae2c4ca62e65",
+      "sha256": "DGsALzTshd5gvbDVHnY8I8qQaNlX/mF1QJTx215z9Zk="
+    },
+    "Assets/RealtimeCardPrototype/Models/Cards/Block.fbx": {
+      "path": "Assets/Art/Models/Cards/Block.fbx",
+      "guid": "65dfd1dd335349898096c48ed1c7420a",
+      "sha256": "iVve671JlpUatNck/P6SAYYSXQ/54Pcqnpv9NGZR7hs="
+    },
+    "Assets/RealtimeCardPrototype/Models/Cards/Focus.fbx": {
+      "path": "Assets/Art/Models/Cards/Focus.fbx",
+      "guid": "e8b5888412e346b79a3927a2f6a9adf5",
+      "sha256": "VueIbeV7cuO/GyEtIzbO8No20Mvq15APoVetv1J6L7c="
+    },
+    "Assets/RealtimeCardPrototype/Models/Cards/Grav.fbx": {
+      "path": "Assets/Art/Models/Cards/Grav.fbx",
+      "guid": "e6d6b1cbb7574b349f3a564b460190d3",
+      "sha256": "qR/xziQtswco3oIPwJj3eSOi6dwUg+DZPIkFOFowGzE="
+    },
+    "Assets/RealtimeCardPrototype/Models/Cards/Heavy.fbx": {
+      "path": "Assets/Art/Models/Cards/Heavy.fbx",
+      "guid": "4aa18ea65e044de8bebc517acbdf9139",
+      "sha256": "ePMt+LvtzkHLhGWCWbljOsiB6dPvdyrmBDX74E3Zfuc="
+    },
+    "Assets/RealtimeCardPrototype/Models/Cards/Pierce.fbx": {
+      "path": "Assets/Art/Models/Cards/Pierce.fbx",
+      "guid": "5589494358424b3fbc9f5cc87c823436",
+      "sha256": "CJyhvZJAU2IdN6YxJXzYrIsLL/TiYXReJXZTPFDVy74="
+    },
+    "Assets/RealtimeCardPrototype/Models/Cards/Poison.fbx": {
+      "path": "Assets/Art/Models/Cards/Poison.fbx",
+      "guid": "5aebe311d986429eb92baa6e74c226a4",
+      "sha256": "fGIr7kmqGTXAv64moM4Vwmo8XrSMLEmfrwZa7juyqnM="
+    },
+    "Assets/RealtimeCardPrototype/Models/Cards/Power.fbx": {
+      "path": "Assets/Art/Models/Cards/Power.fbx",
+      "guid": "9886ba1053974b8fb0cd3aafe8a4f874",
+      "sha256": "j1FzTlAy9SfTJGIdOHHcVgc4kd8atVfVLSW098vC3tU="
+    },
+    "Assets/RealtimeCardPrototype/Models/Cards/Shock.fbx": {
+      "path": "Assets/Art/Models/Cards/Shock.fbx",
+      "guid": "193319ad9a064223b8c296aa1d09e31c",
+      "sha256": "hJuqbWBBrmiW5ucOuA3fHnwCClEXANw6SeZNwUe5TSE="
+    },
+    "Assets/RealtimeCardPrototype/Models/Cards/Strike.fbx": {
+      "path": "Assets/Art/Models/Cards/Strike.fbx",
+      "guid": "b361a071e5d942baba52d05d1e311d3c",
+      "sha256": "XG9mMjQDBl0OtLeuEfFPcVSquVUJ04Sw2PJ8Lw6GME8="
+    },
+    "Assets/RealtimeCardPrototype/Models/Cards/Turret.fbx": {
+      "path": "Assets/Art/Models/Cards/Turret.fbx",
+      "guid": "d14b58c77bf980c428575e2a9444a6be",
+      "sha256": "0JoqcH/q0aqC2S/SBZKbivWSKlD064dPUwyqsXv+eqs="
+    },
+    "Assets/RealtimeCardPrototype/Models/Cards/Well.fbx": {
+      "path": "Assets/Art/Models/Cards/Well.fbx",
+      "guid": "de95c7dd618a4752bcba30e9ac9599ca",
+      "sha256": "rUg0BZ3fDPOUzPlgiF1L6nw9xvclJE/oKrFeN0X4p4Q="
+    },
+    "Assets/RealtimeCardPrototype/Resources/CardAudio": {
+      "path": "Assets/Resources/CardAudio",
+      "guid": "39a31576d6264f798d4db9c35aaec56b",
+      "sha256": null
+    },
+    "Assets/RealtimeCardPrototype/Resources/CardAudio/BattleMusic.wav": {
+      "path": "Assets/Resources/CardAudio/BattleMusic.wav",
+      "guid": "42bb3d04b61e4d77989d310341197451",
+      "sha256": "zD4XxtpiEwbFhUyHVF4MaqCyGeCkFBq1vIMHIL/yRek="
+    },
+    "Assets/RealtimeCardPrototype/Resources/CardAudio/Blast.wav": {
+      "path": "Assets/Resources/CardAudio/Blast.wav",
+      "guid": "e1b41b464d99490b9297a74731e8c389",
+      "sha256": "06MLBTAp+AqpH433MbHZi3OAylPrSQbMzAlz3wX3kMo="
+    },
+    "Assets/RealtimeCardPrototype/Resources/CardAudio/Block.wav": {
+      "path": "Assets/Resources/CardAudio/Block.wav",
+      "guid": "8d97d557ac5b4b92baeb5278946095d2",
+      "sha256": "b/VVocQzTEmNh/oXQiul0Z5KvyeLy+TEvaXEHWwW0gs="
+    },
+    "Assets/RealtimeCardPrototype/Resources/CardAudio/FocusBubble.wav": {
+      "path": "Assets/Resources/CardAudio/FocusBubble.wav",
+      "guid": "5baff303f735492399ccaf949b25f4cb",
+      "sha256": "uh4Aec3FAkVxu/NNDQomsmTQJ91gF7Ik8B+x8RcHYSA="
+    },
+    "Assets/RealtimeCardPrototype/Resources/CardAudio/Heavy.wav": {
+      "path": "Assets/Resources/CardAudio/Heavy.wav",
+      "guid": "fccfc8922f3c468d89848432083482a1",
+      "sha256": "B1xZGN+7/BDCAPkX4XOZ1xXdjPmcKgmTeFFDSUO4jRo="
+    },
+    "Assets/RealtimeCardPrototype/Resources/CardAudio/Pierce.wav": {
+      "path": "Assets/Resources/CardAudio/Pierce.wav",
+      "guid": "9c9b09724c0e4414a5d5a08bd5491be8",
+      "sha256": "ZhinuwUllqZ5pdkelueTLKi/xWCbo3XpeyuImkiDCrQ="
+    },
+    "Assets/RealtimeCardPrototype/Resources/CardAudio/Placeholder.wav": {
+      "path": "Assets/Resources/CardAudio/Placeholder.wav",
+      "guid": "fbfafd83e26f4e8685d5f61adb90a177",
+      "sha256": "9DKtlNJhG4/fWTUw20EHpJJW166msyKJfzAor0YVLXw="
+    },
+    "Assets/RealtimeCardPrototype/Resources/CardAudio/Poison.wav": {
+      "path": "Assets/Resources/CardAudio/Poison.wav",
+      "guid": "1ba22f85e950418093e1cab8f2b88267",
+      "sha256": "2w8NareHXIpPOfM/rg1ipOVbNz9y3m7NFmXhSujXyKo="
+    },
+    "Assets/RealtimeCardPrototype/Resources/CardAudio/PowerCharge.wav": {
+      "path": "Assets/Resources/CardAudio/PowerCharge.wav",
+      "guid": "b230db61fc3542c398aaa7c6b79b8e0d",
+      "sha256": "pK1iDnSpYaIwD9NCrUusw8/0JGcCCbBAn7IhvVOKy08="
+    },
+    "Assets/RealtimeCardPrototype/Resources/CardAudio/PowerPlacement.wav": {
+      "path": "Assets/Resources/CardAudio/PowerPlacement.wav",
+      "guid": "6009a766f10d4fc2b42b8470b1b891b3",
+      "sha256": "AJgUb7i1RMfD2fHQxbxYTHeum7atF52QtV6XI0ZkV3U="
+    },
+    "Assets/RealtimeCardPrototype/Resources/CardAudio/Shock.wav": {
+      "path": "Assets/Resources/CardAudio/Shock.wav",
+      "guid": "81bb1d5cb7a7413faf348cb66331a17f",
+      "sha256": "are4omD3UIthH9U5IP8Ruj2FGT13KfhK6GJTUqvT/qw="
+    },
+    "Assets/RealtimeCardPrototype/Resources/CardAudio/ShockChain.wav": {
+      "path": "Assets/Resources/CardAudio/ShockChain.wav",
+      "guid": "416e6f51af474974a92414be86cc5c5f",
+      "sha256": "CYE0HjHa9ShXjAGoo9oLLUcEAdt8GN8qT9YpQxDMX7o="
+    },
+    "Assets/RealtimeCardPrototype/Resources/CardAudio/Strike.wav": {
+      "path": "Assets/Resources/CardAudio/Strike.wav",
+      "guid": "243639d3fd60481cab917479f8466b96",
+      "sha256": "Y+FXi26RBKIKvtZVqUjvD0hpqZAgXbjyWqOfCW2gJUE="
+    },
+    "Assets/RealtimeCardPrototype/Resources/CardAudio/TurretShot.wav": {
+      "path": "Assets/Resources/CardAudio/TurretShot.wav",
+      "guid": "56268f0a421c4fa5b1b93f469c464b5c",
+      "sha256": "Tnge2GM4Uj+3yRTYzjqGOyapVArR3M6XDbU4kw6wkLA="
+    },
+    "Assets/RealtimeCardPrototype/Resources/CardEffects.shader": {
+      "path": "Assets/Resources/CardEffects.shader",
+      "guid": "4846a647c7f6433393315d58ca5bf5f0",
+      "sha256": "/MNFi9jYICr7SfqsigAiGhhmBoePFZWls7gyNhID3OY="
+    },
+    "Assets/RealtimeCardPrototype/Resources/Cards": {
+      "path": "Assets/Resources/Cards",
+      "guid": "e957673fd188431b986571c602580a99",
+      "sha256": null
+    },
+    "Assets/RealtimeCardPrototype/Resources/Cards/Blast.prefab": {
+      "path": "Assets/Resources/Cards/Blast.prefab",
+      "guid": "36a4c6c7eff54920b3e9a085271b7f5c",
+      "sha256": "rdv56TsEIJqLu13uAZi0tzq/n9aJudZl2omok1Nr6QQ="
+    },
+    "Assets/RealtimeCardPrototype/Resources/Cards/Block.prefab": {
+      "path": "Assets/Resources/Cards/Block.prefab",
+      "guid": "6593241346a84779ade8a9cfb3555691",
+      "sha256": "JOJvb0/vg5H8qCn/oGYBu98uW5/f6j8d5DVpd55+pF4="
+    },
+    "Assets/RealtimeCardPrototype/Resources/Cards/Focus.prefab": {
+      "path": "Assets/Resources/Cards/Focus.prefab",
+      "guid": "cda8e38a0c444a7f91b4ec1cd6197131",
+      "sha256": "qL6SulsiS/87Fq9DirnFs9FwqaH1t0P+yuinafT6taM="
+    },
+    "Assets/RealtimeCardPrototype/Resources/Cards/Grav.prefab": {
+      "path": "Assets/Resources/Cards/Grav.prefab",
+      "guid": "37ed2495f43842e9b38a757062f12a55",
+      "sha256": "BaLPgYUrEwUAwt8/UfwSQVGZmPsuCJa380me5aWLlaM="
+    },
+    "Assets/RealtimeCardPrototype/Resources/Cards/Heavy.prefab": {
+      "path": "Assets/Resources/Cards/Heavy.prefab",
+      "guid": "0d31a057ba03477bbd7b2b8eb84b5337",
+      "sha256": "2YW6vUOAzufNKxC+GL3+GwCo2R7UtQ5xKUXjou2ODN4="
+    },
+    "Assets/RealtimeCardPrototype/Resources/Cards/Pierce.prefab": {
+      "path": "Assets/Resources/Cards/Pierce.prefab",
+      "guid": "c13de4c9a86e4cb7bceee8cda97760ea",
+      "sha256": "6Ue88xhTcQ2Qo24fQwNG0zA1Fk2b4Mi8/PC+9Z1KUfo="
+    },
+    "Assets/RealtimeCardPrototype/Resources/Cards/PlayerCardCatalog.asset": {
+      "path": "Assets/Resources/Cards/PlayerCardCatalog.asset",
+      "guid": "bec376dd48b74e1eb39784d2322f6800",
+      "sha256": "GEvZrtixhgz36DxYpHsnTlup6SNoLCw1A91902VWgj8="
+    },
+    "Assets/RealtimeCardPrototype/Resources/Cards/Poison.prefab": {
+      "path": "Assets/Resources/Cards/Poison.prefab",
+      "guid": "71cc534808714fcb85835b3b56c67ebb",
+      "sha256": "jbKVfyEf7s6fFVqMjad+p/4qvPhLPeyvhVD5KSsuf7s="
+    },
+    "Assets/RealtimeCardPrototype/Resources/Cards/Power.prefab": {
+      "path": "Assets/Resources/Cards/Power.prefab",
+      "guid": "cd264c0f676847cd87902a1c115e70d8",
+      "sha256": "22m4Vhjvj5QQVVLM4J5uaEslyJ9o0JckAVn7GzIexu0="
+    },
+    "Assets/RealtimeCardPrototype/Resources/Cards/Shock.prefab": {
+      "path": "Assets/Resources/Cards/Shock.prefab",
+      "guid": "e11bc1de56eb43d7909ba3ae8bf7779a",
+      "sha256": "lcN9DJEiQOlbHILZVOnU8hqp0vTqVd7I8eQ9wlOSIAI="
+    },
+    "Assets/RealtimeCardPrototype/Resources/Cards/Strike.prefab": {
+      "path": "Assets/Resources/Cards/Strike.prefab",
+      "guid": "86ed17a6029f4d9189a461568f64aaf3",
+      "sha256": "RyZM1GJI5Xqm9yWoJ+m1ufb0nnZc3GBNJYTCUras0Y8="
+    },
+    "Assets/RealtimeCardPrototype/Resources/Cards/Turret.prefab": {
+      "path": "Assets/Resources/Cards/Turret.prefab",
+      "guid": "f810b24d0cd647dab8ad100094ed9b0e",
+      "sha256": "aD9XJv+k4hATkQuoqY96DWoU+emRPWdmhG84OqBCOOI="
+    },
+    "Assets/RealtimeCardPrototype/Resources/Cards/Well.prefab": {
+      "path": "Assets/Resources/Cards/Well.prefab",
+      "guid": "932bf8cb0cad437fbd5635c2bb31112e",
+      "sha256": "IThCYRXMaj9NX/ocE15AlC3+i6YLA1b/Mw6nuedSu/8="
+    },
+    "Assets/RealtimeCardPrototype/Resources/EnemyActionIcons": {
+      "path": "Assets/Resources/EnemyActionIcons",
+      "guid": "be006d1018327b641958b75afc47b1e5",
+      "sha256": null
+    },
+    "Assets/RealtimeCardPrototype/Resources/EnemyActionIcons/attack_sword.png": {
+      "path": "Assets/Resources/EnemyActionIcons/attack_sword.png",
+      "guid": "d4f3a3e280e014d46b9edc5cb95405f1",
+      "sha256": "mWEigYYfTVckaiT1/zzio6E2D/tle2vEydi7vKs3c7o="
+    },
+    "Assets/RealtimeCardPrototype/Resources/EnemyActionIcons/heal_cross.png": {
+      "path": "Assets/Resources/EnemyActionIcons/heal_cross.png",
+      "guid": "e1b2941bab78432790bb205350b85941",
+      "sha256": "dZEF3CSYV7trpgu2g3pmgNIcLlR1VjyNv7ezj04B0Dc="
+    },
+    "Assets/RealtimeCardPrototype/Resources/EnemyActionIcons/sleep_zzz.png": {
+      "path": "Assets/Resources/EnemyActionIcons/sleep_zzz.png",
+      "guid": "80aef32244cb77744a7127ac21ee01bd",
+      "sha256": "EpDG0o+IHR69HolGqusRIhR6Trx2XvD1XSaY0DyffmU="
+    },
+    "Assets/RealtimeCardPrototype/Resources/EnemyActionIcons/wait_pause.png": {
+      "path": "Assets/Resources/EnemyActionIcons/wait_pause.png",
+      "guid": "f478218a152ad9349aba7ae0ae0c0b13",
+      "sha256": "mjTs819ogHjjWp8lud/wCAH6VgjNf8ue2vc8UpE27jU="
+    },
+    "Assets/RealtimeCardPrototype/Resources/Overworld": {
+      "path": "Assets/Resources/Overworld",
+      "guid": "10a7ff83ea2c12b49ac67de59340dd19",
+      "sha256": null
+    },
+    "Assets/RealtimeCardPrototype/Resources/Overworld/ValemereMap.png": {
+      "path": "Assets/Resources/Overworld/ValemereMap.png",
+      "guid": "27d43d269ac246d78c7c58c2b1571d45",
+      "sha256": "Znmdz+tCNA2FuTGpwqTb6LZJdjie+Dnre72ImkrrjZk="
+    },
+    "Assets/RealtimeCardPrototype/Resources/ShockRadius.shader": {
+      "path": "Assets/Resources/ShockRadius.shader",
+      "guid": "6a9a8a0551a64907ae07deee0479889d",
+      "sha256": "jJ11Zez4ywLIQwpVcrKkP8nQ0oo/YOqjUtAPhhf9Fas="
+    },
+    "Assets/RealtimeCardPrototype/Resources/VoxelModels": {
+      "path": "Assets/Resources/VoxelModels",
+      "guid": "eea5473370acb0442b4f32708fa6f1d3",
+      "sha256": null
+    },
+    "Assets/RealtimeCardPrototype/Resources/VoxelModels/1_Voxel": {
+      "path": "Assets/Resources/VoxelModels/1_Voxel",
+      "guid": "aefd3b5069b80df40a8f9868d5dbfbc5",
+      "sha256": null
+    },
+    "Assets/RealtimeCardPrototype/Resources/VoxelModels/1_Voxel/1_Voxel.prefab": {
+      "path": "Assets/Resources/VoxelModels/1_Voxel/1_Voxel.prefab",
+      "guid": "8c024435a0d47314b8190cebb2b48427",
+      "sha256": "7vtUX97Ee2r4UjPex+MlY4eaFsFUAcVZQZtCNAqMOaY="
+    },
+    "Assets/RealtimeCardPrototype/Resources/VoxelModels/1_Voxel/Meshes": {
+      "path": "Assets/Resources/VoxelModels/1_Voxel/Meshes",
+      "guid": "fc8ef40847680d04bb9c8f8e68472ced",
+      "sha256": null
+    },
+    "Assets/RealtimeCardPrototype/Resources/VoxelModels/1_Voxel/Meshes/0000_Cliff 2 (19)_VoxelMesh.asset": {
+      "path": "Assets/Resources/VoxelModels/1_Voxel/Meshes/0000_Cliff 2 (19)_VoxelMesh.asset",
+      "guid": "5e3d544940b04fd43a141c4de4dbd43d",
+      "sha256": "XTS4OEFi2I4hoUWYP/Qch9ODomLQedyMlhRTjPXVDow="
+    },
+    "Assets/RealtimeCardPrototype/Resources/VoxelModels/1_Voxel/Meshes/0001_Tree 1  (93)_VoxelMesh.asset": {
+      "path": "Assets/Resources/VoxelModels/1_Voxel/Meshes/0001_Tree 1  (93)_VoxelMesh.asset",
+      "guid": "c4847e99cb3891542ba654f315913f62",
+      "sha256": "u/QSlN2dbXPLZvAPtG9pLeRikOnM95aJYs5TURT4YlI="
+    },
+    "Assets/RealtimeCardPrototype/Resources/VoxelModels/1_Voxel/Meshes/0002_Tree 1  (111)_VoxelMesh.asset": {
+      "path": "Assets/Resources/VoxelModels/1_Voxel/Meshes/0002_Tree 1  (111)_VoxelMesh.asset",
+      "guid": "69248f70c9b0a5443982b55c11335668",
+      "sha256": "F6KuTb3Nls6Q5MsLezizl3t4blt5ved4wE38vmlPA20="
+    },
+    "Assets/RealtimeCardPrototype/Resources/VoxelModels/1_Voxel/Meshes/0003_Tree 1  (88)_VoxelMesh.asset": {
+      "path": "Assets/Resources/VoxelModels/1_Voxel/Meshes/0003_Tree 1  (88)_VoxelMesh.asset",
+      "guid": "57ad93ab7cbcdff41bd319731ebe9c19",
+      "sha256": "d2+pmVR4osNKe9Pi+bzGEpBNw6CsypnZrRySjWlI2JE="
+    },
+    "Assets/RealtimeCardPrototype/Resources/VoxelModels/1_Voxel/Meshes/0004_Tree 1  (91)_VoxelMesh.asset": {
+      "path": "Assets/Resources/VoxelModels/1_Voxel/Meshes/0004_Tree 1  (91)_VoxelMesh.asset",
+      "guid": "5f34852bb15a55c45859afb2c671fa2e",
+      "sha256": "20rXR43vcZQ2HPS5v/9A205P4qLMKqrQ1DIlMmAwNLY="
+    },
+    "Assets/RealtimeCardPrototype/Resources/VoxelModels/1_Voxel/Meshes/0005_Tree 2  (76)_VoxelMesh.asset": {
+      "path": "Assets/Resources/VoxelModels/1_Voxel/Meshes/0005_Tree 2  (76)_VoxelMesh.asset",
+      "guid": "b696172b476cea74c934f55e9cb724b6",
+      "sha256": "Tky9C6/13pfnNfc08ENNLOwWhk8UHmClrr/7fwLbSDk="
+    },
+    "Assets/RealtimeCardPrototype/Resources/VoxelModels/1_Voxel/Meshes/0006_Tree 1  (87)_VoxelMesh.asset": {
+      "path": "Assets/Resources/VoxelModels/1_Voxel/Meshes/0006_Tree 1  (87)_VoxelMesh.asset",
+      "guid": "97db131feaa9c1641a4b95b7a90d3552",
+      "sha256": "w68ebdJnZyocRVWQ4eNXQenJfGCDHkbXOiacPE0j+hs="
+    },
+    "Assets/RealtimeCardPrototype/Resources/VoxelModels/1_Voxel/Meshes/0007_Tree 1  (90)_VoxelMesh.asset": {
+      "path": "Assets/Resources/VoxelModels/1_Voxel/Meshes/0007_Tree 1  (90)_VoxelMesh.asset",
+      "guid": "d4ee818a39e63cc4fb4afbc41d9f198f",
+      "sha256": "rw1w62Lb5OvZzPaaEj5Cyf5bBPYgEgBxiJHrGZdAuQY="
+    },
+    "Assets/RealtimeCardPrototype/Resources/VoxelModels/1_Voxel/Meshes/0008_Tree 1  (89)_VoxelMesh.asset": {
+      "path": "Assets/Resources/VoxelModels/1_Voxel/Meshes/0008_Tree 1  (89)_VoxelMesh.asset",
+      "guid": "e975857601d47e5428028e2667c31a0a",
+      "sha256": "gj1DrnzTfxzw+MJX1wfckqu0WpKqlVzJp1ppw/xwYao="
+    },
+    "Assets/RealtimeCardPrototype/Resources/VoxelModels/1_Voxel/Meshes/0009_Tree 2  (90)_VoxelMesh.asset": {
+      "path": "Assets/Resources/VoxelModels/1_Voxel/Meshes/0009_Tree 2  (90)_VoxelMesh.asset",
+      "guid": "141d679892eacf342ab8080db8db74a9",
+      "sha256": "ncGlpWs6lxVc9aDFJgJzFLigmtPyHhsfxSm4qV//4ts="
+    },
+    "Assets/RealtimeCardPrototype/Resources/VoxelModels/1_Voxel/Meshes/0010_Rock 5  (3)_VoxelMesh.asset": {
+      "path": "Assets/Resources/VoxelModels/1_Voxel/Meshes/0010_Rock 5  (3)_VoxelMesh.asset",
+      "guid": "1664ae9801f32624ab6a5bac43988632",
+      "sha256": "opXnlqJndWpLSO17cOrZ9+FOPOd1Rr8wzrALO7WUwhU="
+    },
+    "Assets/RealtimeCardPrototype/Resources/VoxelModels/1_Voxel/Meshes/0011_Road 1  (7)_VoxelMesh.asset": {
+      "path": "Assets/Resources/VoxelModels/1_Voxel/Meshes/0011_Road 1  (7)_VoxelMesh.asset",
+      "guid": "c0631b0bfca0cb44abc5162e501b1b3b",
+      "sha256": "yWmKAur+4GmYfzjJEM5HpI+qdJ8tDFtaCTrpk1DbsFY="
+    },
+    "Assets/RealtimeCardPrototype/Resources/VoxelModels/1_Voxel/Meshes/0012_Cliff 2 (13)_VoxelMesh.asset": {
+      "path": "Assets/Resources/VoxelModels/1_Voxel/Meshes/0012_Cliff 2 (13)_VoxelMesh.asset",
+      "guid": "ddd28c60e8c471448b057a4d013fd8b2",
+      "sha256": "bsGt3YpmpRks6zE/qG4evYIFkMt734CJpIEJcwoCKP8="
+    },
+    "Assets/RealtimeCardPrototype/Resources/VoxelModels/1_Voxel/Meshes/0013_Tree 2  (77)_VoxelMesh.asset": {
+      "path": "Assets/Resources/VoxelModels/1_Voxel/Meshes/0013_Tree 2  (77)_VoxelMesh.asset",
+      "guid": "825ff1ca886e3064486f6eca9e096c50",
+      "sha256": "tAzXdfUNHApsIYDZP248ICtjIbJNVqGwRUHZ3iLFJyU="
+    },
+    "Assets/RealtimeCardPrototype/Resources/VoxelModels/1_Voxel/Meshes/0014_Tree 1  (110)_VoxelMesh.asset": {
+      "path": "Assets/Resources/VoxelModels/1_Voxel/Meshes/0014_Tree 1  (110)_VoxelMesh.asset",
+      "guid": "38d75931d09606141a0b294a4b127d16",
+      "sha256": "QRLKJemrXOsw/VNa84UG3UIlCXQYOMKQKXJso/klQFs="
+    },
+    "Assets/RealtimeCardPrototype/Resources/VoxelModels/1_Voxel/VoxelMaterial.mat": {
+      "path": "Assets/Resources/VoxelModels/1_Voxel/VoxelMaterial.mat",
+      "guid": "56606fcca70381a448d54fa7edd84a82",
+      "sha256": "n0dvYdcmHrdq9+LA7tlEZgCQjbHqAzUYO7D8HEOwdhg="
+    },
+    "Assets/RealtimeCardPrototype/Scenes": {
+      "path": "Assets/Scenes",
+      "guid": "2e09fd12f4de43bd8a621486166f0e43",
+      "sha256": null
+    },
+    "Assets/RealtimeCardPrototype/Scenes/BossRealtimeCardPrototype": {
+      "path": "Assets/Scenes/Combat/BossRealtimeCardPrototype",
+      "guid": "fea493da7dcdef346a47b921d645afb6",
+      "sha256": null
+    },
+    "Assets/RealtimeCardPrototype/Scenes/BossRealtimeCardPrototype.unity": {
+      "path": "Assets/Scenes/Combat/BossRealtimeCardPrototype.unity",
+      "guid": "0eb13742a005484fb92af3763cf7d021",
+      "sha256": "eeAhqxvZ0yQW6z0T2uTmSd1aPsubtI0QpffK8zhLtFg="
+    },
+    "Assets/RealtimeCardPrototype/Scenes/BossRealtimeCardPrototype/NavMesh-NavMeshSurface.asset": {
+      "path": "Assets/Scenes/Combat/BossRealtimeCardPrototype/NavMesh-NavMeshSurface.asset",
+      "guid": "6359ad4829e221144b0d5409373cadc4",
+      "sha256": "S/MrU/5sn7QTOg3xlzmu9pE33PkdUKANbvwn9Or9dso="
+    },
+    "Assets/RealtimeCardPrototype/Scenes/BossRealtimeCardPrototype/NavMesh-Surface.asset": {
+      "path": "Assets/Scenes/Combat/BossRealtimeCardPrototype/NavMesh-Surface.asset",
+      "guid": "bbfa1ba9306a71945ab18247855b2879",
+      "sha256": "k6FPIpz9Dtd9gkZFMrCz5/sVbPEwx36BXetYK2oNapI="
+    },
+    "Assets/RealtimeCardPrototype/Scenes/CampaignRealtimeCardPrototype.unity": {
+      "path": "Assets/Scenes/Campaign/CampaignRealtimeCardPrototype.unity",
+      "guid": "c4b7a0d1e6cf4fd2994848e22706e31f",
+      "sha256": "0uJbXKMhN/sQJziEdNoB5XXGV7FTviwoPjm7qqelmTc="
+    },
+    "Assets/RealtimeCardPrototype/Scenes/OverworldPrototype.unity": {
+      "path": "Assets/Scenes/Overworld/OverworldPrototype.unity",
+      "guid": "5a31d3f48e7c467985e8cebfdd9db10e",
+      "sha256": "0+oNp5auKCFN4XCRYToCB6Swu74BJOtd6a7NVouW8nw="
+    },
+    "Assets/RealtimeCardPrototype/Scenes/OverworldTrainingBattle.unity": {
+      "path": "Assets/Scenes/Combat/OverworldTrainingBattle.unity",
+      "guid": "8a275c3b474b4b659e420adc4ea58e51",
+      "sha256": "qO7uJSjnvfbrUJMgEf7lJ2EWHUeM5As+XbY1MITzmAc="
+    },
+    "Assets/RealtimeCardPrototype/Scenes/RealtimeCardPrototype.unity": {
+      "path": "Assets/Scenes/Combat/RealtimeCardPrototype.unity",
+      "guid": "d66024ca36cb4a72bf61a3ac8c2b47ed",
+      "sha256": "Snb7l1tWSv3RM/lylQgdZKm4jEnSrvTdJu3a/zZJYF8="
+    },
+    "Assets/RealtimeCardPrototype/Scripts": {
+      "path": "Assets/Scripts",
+      "guid": "93fdf5bb80ef4ecb8d343d72d675f72f",
+      "sha256": null
+    },
+    "Assets/RealtimeCardPrototype/Scripts/AttackCard.cs": {
+      "path": "Assets/Scripts/Cards/Abilities/AttackCard.cs",
+      "guid": "421adfed39c843cdbd56bcd11fec9c20",
+      "sha256": "+0nXi462mQyzhjK4MN92RWaGASnyzpuy/TzDBQB5n9Y="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/BossPrototypeGameBootstrap.cs": {
+      "path": "Assets/Scripts/Bootstrap/BossPrototypeGameBootstrap.cs",
+      "guid": "3110d44d688f4f89b081d6ebe9b3a869",
+      "sha256": "QuQ1B2K/ni2dsTOEecsQmgDKgVbUAGCooW8NlP36V2I="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/CampaignPrototypeBootstrap.cs": {
+      "path": "Assets/Scripts/Bootstrap/CampaignPrototypeBootstrap.cs",
+      "guid": "87d2e7b92c674cc3a6c070e7c4af1b20",
+      "sha256": "CH/ATeLqnKEEQ7sEueIYe4QpxT1LmaKo58I2A8J6A9Y="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/CardActivityReporter.cs": {
+      "path": "Assets/Scripts/Cards/CardActivityReporter.cs",
+      "guid": "328fb11fcb9742dd8058aa8a85b960f8",
+      "sha256": "takpHTUftmR2dpVhL2MAlYDk35kw4rg5JqqplmXOj6I="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/CardCombatAudio.cs": {
+      "path": "Assets/Scripts/Combat/Effects/CardCombatAudio.cs",
+      "guid": "23744227595f49f0bda07497ada582fe",
+      "sha256": "Sa58Z63+U251FkKFIEIfWPkPNwKwFbBAFWV1aNLTu0c="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/CardCombatEffects.cs": {
+      "path": "Assets/Scripts/Combat/Effects/CardCombatEffects.cs",
+      "guid": "65ea609656cb4ccf953d0ad4e5313987",
+      "sha256": "UoVDsAt65/zxleZ1XpAvbkGnDswrKc9d+yW1SYCrRtg="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/CardCombatEffects.PiercePower.cs": {
+      "path": "Assets/Scripts/Combat/Effects/CardCombatEffects.PiercePower.cs",
+      "guid": "a6dfb7fef45f42b8b0658291f046da06",
+      "sha256": "vHE75yBx9mu+9Z7g0CSukgXHzSCUgn8KKolhAPW1lfs="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/CardCombatEffects.Status.cs": {
+      "path": "Assets/Scripts/Combat/Effects/CardCombatEffects.Status.cs",
+      "guid": "14973e388f80478ba00882d26882de39",
+      "sha256": "SETHaycSyPEOczyA9t5CU6C7B8nkqF9udt8m20JBonE="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/CardCombatEffects.Structures.cs": {
+      "path": "Assets/Scripts/Combat/Effects/CardCombatEffects.Structures.cs",
+      "guid": "0ca86b3e82664dbf9402fd17468a88fa",
+      "sha256": "rOqa8IaXNuDoyrTPAHWI74QpuB3HA/qqT5sRg6M+SqM="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/CardDeckRuntime.cs": {
+      "path": "Assets/Scripts/Cards/CardDeckRuntime.cs",
+      "guid": "e6252377e6bc47bdb25251f1b7a0125a",
+      "sha256": "tU108LjWET7t25o1e5dhzxqe5fQcjWrImceq85Mr4R0="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/CardFaceLabels.cs": {
+      "path": "Assets/Scripts/UI/CardFaceLabels.cs",
+      "guid": "3e53a82464784ccc921ad03f3477b59b",
+      "sha256": "I+cWzUadv3IkcrvL6SzKTzwsnq1uouV5e68sRzLGnBI="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/CardHitProfile.cs": {
+      "path": "Assets/Scripts/Cards/CardHitProfile.cs",
+      "guid": "1e22f021590b4609bfa035f004cd2343",
+      "sha256": "cDDKRbv5V9cOq03rbcAk2eW7SjWoBw48GtUih1VQQgE="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/CardMotionEffects.cs": {
+      "path": "Assets/Scripts/Combat/Effects/CardMotionEffects.cs",
+      "guid": "88ac719d9b9045b6a8e26e0137a9d307",
+      "sha256": "p0Kio1AdKx39CIfDpNsh2McdE8aqV55jE35K7eZtEOE="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/CardTeam.cs": {
+      "path": "Assets/Scripts/Cards/CardTeam.cs",
+      "guid": "42f9515087554b54adcdccfcb5eb45c7",
+      "sha256": "rX3evFl4ZD9wQHoUcVUXmlpuD9i4UF0eh2iY+/c1OtE="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/CardView.cs": {
+      "path": "Assets/Scripts/Cards/CardView.cs",
+      "guid": "c014979ec09c4f7eaa80c6e29bf43d9a",
+      "sha256": "nchhLyAuzHZq+Ce/00Od8Uaabd7B7eTQqCDGnhRGqH0="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/CombatDamage.cs": {
+      "path": "Assets/Scripts/Combat/CombatDamage.cs",
+      "guid": "fab2b29444e049d59451bcdaf1cfb004",
+      "sha256": "cmiM4/CN7RbWxcmP1jBtDxVcvDLaBpSJ6DIK8hZIxtA="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/CombatTargeting.cs": {
+      "path": "Assets/Scripts/Combat/CombatTargeting.cs",
+      "guid": "682add2fb7a74edf98ec0c4495c2e559",
+      "sha256": "/Q+3GooUh4RCIbWQG4lSPdlDlAWfuJgKTEfduAeSPJ8="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/DamageFeedback.cs": {
+      "path": "Assets/Scripts/Combat/DamageFeedback.cs",
+      "guid": "5ed0761d46f74d95841a551d0cb6d095",
+      "sha256": "7u9nwyGJXPpU1K6EFiRI6wvBqu4vPwWg6L//Pr3R574="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/EnemyActionController.cs": {
+      "path": "Assets/Scripts/Combat/Enemies/EnemyActionController.cs",
+      "guid": "25b3bcd0f4f143ba8cf6cdf1d929cacd",
+      "sha256": "iDb6M9IneVdGVPP17JNuO4JZ8G/WUiezprlR7aWKOVI="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/EnemyActionPresentation.cs": {
+      "path": "Assets/Scripts/UI/EnemyActionPresentation.cs",
+      "guid": "0fc71496c25a4d87a0d97ca619c3371a",
+      "sha256": "J6XR+udYWWuAg/FXKGhfoIpHRnr5M9P1S9yHIc7f33k="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/EnemyActions.cs": {
+      "path": "Assets/Scripts/Combat/Enemies/EnemyActions.cs",
+      "guid": "c17d53698e8d463b946ac3a3353bda0e",
+      "sha256": "IpefFc8iS/VRpaekWfdNYaK94x+c3dvuHNKQaDuKpco="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/EnemyAttackExecutor.cs": {
+      "path": "Assets/Scripts/Combat/Enemies/EnemyAttackExecutor.cs",
+      "guid": "569143f014ed482a940a8f0f227be084",
+      "sha256": "X4A+hEbN3uRHpctss63Fou2L8a21vc1uYXea89Jvbl4="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/EnemyAttackSequence.cs": {
+      "path": "Assets/Scripts/Combat/Enemies/EnemyAttackSequence.cs",
+      "guid": "b15c7f7625b04c6a8ee74d0a5f2c9671",
+      "sha256": "kx5qRaaAh5LLsq1gbFVINl4XgdBfWKFbciWiOmBZqU8="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/EnemyCardFactory.cs": {
+      "path": "Assets/Scripts/Combat/Enemies/EnemyCardFactory.cs",
+      "guid": "6f9222c0b08e494d9ef5201fb5da6e19",
+      "sha256": "hB23B9VcKhxCEO6hwiqKBH9PuUmfPPcQE/Eqv3WluCA="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/EnemyCardStatusView.cs": {
+      "path": "Assets/Scripts/UI/EnemyCardStatusView.cs",
+      "guid": "1b2f0866a11b4b4caf8a60d35b61f32b",
+      "sha256": "P5y4RW9aWKvpPmV+K+odfL+Z55lexSaTYFXRYhG/fxM="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/EnemyConfiguration.cs": {
+      "path": "Assets/Scripts/Combat/Enemies/EnemyConfiguration.cs",
+      "guid": "3845616e275b48779ff2c081cfbf9211",
+      "sha256": "JQnmU2E1C2xYwHIGq0EZUxS/cKvHsdkaQ+KMLVp92kg="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/EnemyDamageEvent.cs": {
+      "path": "Assets/Scripts/Combat/Enemies/EnemyDamageEvent.cs",
+      "guid": "942666cbdfda45bba9a0ba6073ef378e",
+      "sha256": "VYKQoq5K3di+ep0JlXHJeuUSiJNEs6hRRO77vU65I0Q="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/EnemyDomainState.cs": {
+      "path": "Assets/Scripts/Combat/Enemies/EnemyDomainState.cs",
+      "guid": "1d89a47efc0e4bc3a7cef881450cd8d6",
+      "sha256": "jOn7r15eEEHTxCZbV77S1q5p3yBoGGZI0eW77/kuNNM="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/EnemyDummyCard.cs": {
+      "path": "Assets/Scripts/Combat/Enemies/EnemyDummyCard.cs",
+      "guid": "9f8b2470d6c7470ba9d48ce973e41341",
+      "sha256": "8l0QjcZYyEc87R7WWK85smlIpm5nL10ssCPwOns3dNA="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/EnemyMovementController.cs": {
+      "path": "Assets/Scripts/Combat/Enemies/EnemyMovementController.cs",
+      "guid": "fc4090a391124045ac2f4854d94625f4",
+      "sha256": "DU+xKzvGkqkV29JkxFgnHZn+uSlSXRzYHVo/Vjo0ZWk="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/EnemyStatusEffects.cs": {
+      "path": "Assets/Scripts/Combat/Enemies/EnemyStatusEffects.cs",
+      "guid": "0c87b06b7c29480997f71a4d7e6af182",
+      "sha256": "8U8MuKJtMQUDS/LrOJ9TjBbhd4x0+Q3RHma0a76g/jU="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/FieldPlacementBody.cs": {
+      "path": "Assets/Scripts/Cards/FieldPlacementBody.cs",
+      "guid": "9bb111f7eb5f49f38d13c6724bbdce5d",
+      "sha256": "h1+qerAE/erancCpaO7njXuilAQosedi7cCIGxl5maw="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/FieldStructureCard.cs": {
+      "path": "Assets/Scripts/Cards/FieldStructureCard.cs",
+      "guid": "83a98cfe721e407d91c519bb7ed03f75",
+      "sha256": "dbrj4av8q8w9R07nER+RThJLRYXOiKSqoQtLrl5OUvE="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/GravitonCard.cs": {
+      "path": "Assets/Scripts/Cards/Abilities/GravitonCard.cs",
+      "guid": "4c0a0bba111a4734be0f5c7d85450e39",
+      "sha256": "Qx7dSlBw5TNMCGuTTz9nlYnY/DfmPIM5ttOy77hwNY4="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/IHandCard.cs": {
+      "path": "Assets/Scripts/Cards/IHandCard.cs",
+      "guid": "0b8090c71b0c4a078295d4b0c14a7aee",
+      "sha256": "deHRNhYtKJdVRGXFld0nuO/ry+rlAjveiz+m2i7oUCY="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/ManaCapacityCard.cs": {
+      "path": "Assets/Scripts/Cards/Abilities/ManaCapacityCard.cs",
+      "guid": "51e18725a0bb430a8c5ec675b2593e9b",
+      "sha256": "YGtXt8eajhFV5ja3Y4ZF7GiqMWME735cwTlSKZsdNOs="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/ManaGeneratorCard.cs": {
+      "path": "Assets/Scripts/Cards/Abilities/ManaGeneratorCard.cs",
+      "guid": "f9d395df24aa453cb98295f509062562",
+      "sha256": "GKnWKLSknSFML6e0vIxIYXmrstVhtky1XHwCXKNQJOU="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/OverworldDeckPanel.cs": {
+      "path": "Assets/Scripts/UI/OverworldDeckPanel.cs",
+      "guid": "7838c0a6e75b46e2a5c4701206f7bd68",
+      "sha256": "Yo0FWj3bPic1Zey1HfpjFqD80lvnXmiqTR6ZSH4ulno="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/OverworldDeckState.cs": {
+      "path": "Assets/Scripts/World/OverworldDeckState.cs",
+      "guid": "b6b6422cdd8e4748abf0cab7c1d0e150",
+      "sha256": "Hvu1hVNw6qSrRXiX8dtk6YJIJT7LkYIdWR3gkSGrmYw="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/OverworldProgress.cs": {
+      "path": "Assets/Scripts/World/OverworldProgress.cs",
+      "guid": "61e8ad94a0e2468e9d79feac7d0472ee",
+      "sha256": "z1nSy9TFLkDcN8xydFQ0imEMFqEgqhD61CFje9rLkgc="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/OverworldPrototypeBootstrap.cs": {
+      "path": "Assets/Scripts/Bootstrap/OverworldPrototypeBootstrap.cs",
+      "guid": "a83a6bb0a99c471f82b183eca74b9d12",
+      "sha256": "iY/VaXvgOBa8cu3u/ajeWgZQfHe5d97+6fzZMRhhBu8="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/OverworldTrainingBattleBootstrap.cs": {
+      "path": "Assets/Scripts/Bootstrap/OverworldTrainingBattleBootstrap.cs",
+      "guid": "2f6d8846908043eea73696cd1c50e905",
+      "sha256": "MbcyZy7vSKTeUnMdML8pf/rgxfEvpqSLh5ueCtg3p5w="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/PierceAttackCard.cs": {
+      "path": "Assets/Scripts/Cards/Abilities/PierceAttackCard.cs",
+      "guid": "d85b596c71cc4de5a8c42690639120d7",
+      "sha256": "4/hyiDQTnBIe/zXEG2WewGkAlPezhImItmAEIZcHT8U="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/PlayerActivityTimeController.cs": {
+      "path": "Assets/Scripts/Player/PlayerActivityTimeController.cs",
+      "guid": "5cff0b36a235f6a469e90cac4f6cf20f",
+      "sha256": "cPYIT/ASNJuG7DxoLQ/9sRNeienC6ptnfPYgJb+C6go="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/PlayerCardCatalog.cs": {
+      "path": "Assets/Scripts/Cards/PlayerCardCatalog.cs",
+      "guid": "191e675d342a43378875fdb065477dcb",
+      "sha256": "kzl1grzMG8mNcOEomplN6U/Wqjzbqmx6cs3jY/R9qK4="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/PlayerCardFactory.cs": {
+      "path": "Assets/Scripts/Cards/PlayerCardFactory.cs",
+      "guid": "b81541a2656b4b15844d24445caa5d0d",
+      "sha256": "mt7WxsCI78Ov7Wpk4tp0tyY+0HAG/fDtgZckOYSuKw4="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/PlayerHandController.cs": {
+      "path": "Assets/Scripts/Player/PlayerHandController.cs",
+      "guid": "ac81f94fe6cd47eb8cb48f90433015c8",
+      "sha256": "VB6kJKS+k7vjB+akf2vydyHQ2bhxamNuDMN98XflbdM="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/PlayerHudView.cs": {
+      "path": "Assets/Scripts/UI/PlayerHudView.cs",
+      "guid": "93c362b7487f45fb9324f64166b8cd2b",
+      "sha256": "S4hjl0G1pxtyxyY13GoQ/O1ZHpLA13qiQI9jKoRgMrk="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/PlayerRuntimeState.cs": {
+      "path": "Assets/Scripts/Player/PlayerRuntimeState.cs",
+      "guid": "0cb7086342064c0896a7d8c9db259c31",
+      "sha256": "3zFRNd8pFLzaYS5myrsvgx660uHEVBDTF4sIJSMu+T8="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/PoisonHoverCard.cs": {
+      "path": "Assets/Scripts/Cards/Abilities/PoisonHoverCard.cs",
+      "guid": "9d3fe2bb56f64a5caa0fb6437e2d9a3c",
+      "sha256": "ldx/8uskArYgBGzHXcC0Fr+/hj8aV3v5910EilbpzJg="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/PowerBoostCard.cs": {
+      "path": "Assets/Scripts/Cards/Abilities/PowerBoostCard.cs",
+      "guid": "c6b7d5be8f7241db96e2349878f72869",
+      "sha256": "zECmxhDPg3I9C32+1Zc7xPic5EQWpwUuCWCGxemyCMk="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/PrototypeDeckBuilder.cs": {
+      "path": "Assets/Scripts/Bootstrap/PrototypeDeckBuilder.cs",
+      "guid": "66515a3aa23e4cc49b373046ef03110d",
+      "sha256": "2i6qaN+eGnWyLgKbr5gSN5GFY569wn+WY7TDfdlrKMs="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/PrototypeGameBootstrap.cs": {
+      "path": "Assets/Scripts/Bootstrap/PrototypeGameBootstrap.cs",
+      "guid": "d11e34fb9b5d4d7baa79db3b69fb3778",
+      "sha256": "AAtSo0FZkSqCxJzDzBXt1K/ubMzSadiRAwzLLLLrZ5s="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/PrototypeMaterials.cs": {
+      "path": "Assets/Scripts/Bootstrap/PrototypeMaterials.cs",
+      "guid": "8fd28d1cf2e94f42a31b68ccb828fd15",
+      "sha256": "ck6424JgvPDyO0rj5OcYv41Ha60cRdl+b492e4vs/Sg="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/PrototypeSceneFactory.cs": {
+      "path": "Assets/Scripts/Bootstrap/PrototypeSceneFactory.cs",
+      "guid": "9519f4d1640a45ecad99dfad608e1d4f",
+      "sha256": "DbcVokJjEy0xkjipNIxuKSuV5xfClRr4TcJQj1B5lC8="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/ShieldBlockerCard.cs": {
+      "path": "Assets/Scripts/Cards/Abilities/ShieldBlockerCard.cs",
+      "guid": "75bf9a96934d486aa7a9c20ad801e578",
+      "sha256": "2XHfyNglm/cuTT1trtpPTv3xt3gDfNjTKdwtZSBlG6g="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/ShockMarkCard.cs": {
+      "path": "Assets/Scripts/Cards/Abilities/ShockMarkCard.cs",
+      "guid": "1c8f48d3b0914ed8b8bd9c10fd60c4bb",
+      "sha256": "7qixCW9NUmXme1icRcLEcO9bFAxT5b8+NU6BIsbx3Tk="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/SplashAttackCard.cs": {
+      "path": "Assets/Scripts/Cards/Abilities/SplashAttackCard.cs",
+      "guid": "cd0e656d6939411aa81a73d446a502d7",
+      "sha256": "ZpHXSQcaEY7g3B3EjiX4MyEB3jWfVCJ9dfeSDW5RjBo="
+    },
+    "Assets/RealtimeCardPrototype/Scripts/TurretCard.cs": {
+      "path": "Assets/Scripts/Cards/Abilities/TurretCard.cs",
+      "guid": "7e229dc2cc084faf89d8474150a2bde2",
+      "sha256": "NVnOC4l/EogY1WrWf+4s1xz+qSIUMuIJg6KD+jwJVGc="
+    },
+    "Assets/RealtimeCardPrototype/Water.mat": {
+      "path": "Assets/Art/Materials/Water.mat",
+      "guid": "a14a8cd2afaba054e9ff6b44e67475bc",
+      "sha256": "X7/uSSWZM/c9zRdQ57R5JtC62TCvCDli/LT0B4l3xqE="
+    }
+  }
+}

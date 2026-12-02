@@ -6,7 +6,7 @@
 
 ## Запуск
 
-1. Відкрити `Assets/RealtimeCardPrototype/Scenes/RealtimeCardPrototype.unity` і натиснути Play.
+1. Відкрити `Assets/Scenes/Combat/RealtimeCardPrototype.unity` і натиснути Play.
 2. Генерується 9 островів із 5 типів, seed **12348**, Gap **0**. Нові острови автоматично збираються анімацією.
 3. Вибрати `Fragment Island Map Generator`. У його Inspector доступні `Regenerate Map` і `Open` / `Close` для кожного острова. Seed можна змінювати; не кожен seed гарантує появу всіх п’яти типів.
 4. На `FragmentIslandMapShowcase` можна вимкнути `Reveal All On Generation`, щоб перевіряти поступове відкриття та preview сусідів. Компонент також кадрує камеру після генерації.

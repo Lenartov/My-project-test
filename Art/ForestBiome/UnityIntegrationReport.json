@@ -1,6 +1,6 @@
 {
   "unity_version": "6000.3.10f1",
-  "scene": "Assets/RealtimeCardPrototype/Scenes/RealtimeCardPrototype.unity",
+  "scene": "Assets/Scenes/Combat/RealtimeCardPrototype.unity",
   "islands": [
     {
       "source": "Assets/Islands/Island_Source/Island_Source.prefab",
