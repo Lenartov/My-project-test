@@ -37,39 +37,24 @@ namespace SurfaceFragments
             for (int regionIndex = 0; regionIndex < layout.regions.Count; regionIndex++)
             {
                 FragmentGroundLayout.Region region = layout.regions[regionIndex];
-                int count = region.polygon.Count;
-                Vector3[] points = new Vector3[count];
-                Vector2[] joins = new Vector2[count];
                 float top = generator.transform.TransformPoint(new Vector3(region.site.x, region.elevation, region.site.y)).y;
-                for (int index = 0; index < count; index++)
+                foreach (FragmentGroundLayout.Edge edge in region.boundary)
                 {
-                    Vector2 point = region.outline[index];
-                    points[index] = generator.transform.TransformPoint(new Vector3(point.x, region.elevation, point.y));
-                }
-                for (int index = 0; index < count; index++)
-                {
-                    Vector3 previous = points[(index + count - 1) % count];
-                    Vector3 current = points[index];
-                    Vector3 next = points[(index + 1) % count];
-                    Vector2 incoming = FragmentGroundPolygon.Outward(new Vector2(previous.x, previous.z), new Vector2(current.x, current.z));
-                    Vector2 outgoing = FragmentGroundPolygon.Outward(new Vector2(current.x, current.z), new Vector2(next.x, next.z));
-                    Vector2 miter = (incoming + outgoing).normalized;
-                    joins[index] = miter * Mathf.Min(4f, 1f / Mathf.Max(0.001f, Vector2.Dot(miter, outgoing)));
-                }
-                for (int edge = 0; edge < count; edge++)
-                {
-                    int next = (edge + 1) % count;
-                    int neighborIndex = region.polygon[next].neighbor;
+                    Vector3 a = generator.transform.TransformPoint(new Vector3(edge.start.x, region.elevation, edge.start.y));
+                    Vector3 b = generator.transform.TransformPoint(new Vector3(edge.end.x, region.elevation, edge.end.y));
+                    Vector2 firstJoin = GetJoin(region, edge, true, generator.transform, layout.Epsilon);
+                    Vector2 lastJoin = GetJoin(region, edge, false, generator.transform, layout.Epsilon);
+                    int neighborIndex = edge.neighbor;
                     FragmentRevealGroup neighbor = neighborIndex < 0 ? null : map.Nodes[neighborIndex].island;
                     float neighborTop = neighborIndex < 0 ? -100000f : generator.transform.TransformPoint(
                         new Vector3(region.site.x, layout.regions[neighborIndex].elevation, region.site.y)).y;
-                    int segments = Mathf.Max(1, Mathf.CeilToInt(Vector3.Distance(points[edge], points[next]) / 2f));
+                    int segments = Mathf.Max(1, Mathf.CeilToInt(Vector3.Distance(a, b) / 2f));
                     int start = vertices.Count;
                     for (int segment = 0; segment <= segments; segment++)
                     {
                         float fraction = (float)segment / segments;
-                        Vector3 position = Vector3.Lerp(points[edge], points[next], fraction);
-                        Vector2 offset = Vector2.Lerp(joins[edge], joins[next], fraction);
+                        Vector3 position = Vector3.Lerp(a, b, fraction);
+                        Vector2 offset = Vector2.Lerp(firstJoin, lastJoin, fraction);
                         vertices.Add(new Vector3(position.x, 0f, position.z));
                         vertices.Add(new Vector3(position.x, 0f, position.z));
                         coordinates.Add(new Vector2(fraction, 0f));
@@ -100,6 +85,24 @@ namespace SurfaceFragments
             mesh.SetUVs(2, offsets);
             mesh.SetTriangles(triangles, 0);
             bounds = mesh.bounds;
+        }
+
+        private static Vector2 GetJoin(FragmentGroundLayout.Region region, FragmentGroundLayout.Edge edge,
+            bool start, Transform root, float epsilon)
+        {
+            Vector3 a = root.TransformPoint(new Vector3(edge.start.x, 0f, edge.start.y));
+            Vector3 b = root.TransformPoint(new Vector3(edge.end.x, 0f, edge.end.y));
+            Vector2 normal = FragmentGroundPolygon.Outward(new Vector2(a.x, a.z), new Vector2(b.x, b.z));
+            foreach (FragmentGroundLayout.Edge other in region.boundary)
+            {
+                if (other == edge || Vector2.Distance(start ? other.end : other.start, start ? edge.start : edge.end) > epsilon) continue;
+                Vector3 c = root.TransformPoint(new Vector3(other.start.x, 0f, other.start.y));
+                Vector3 d = root.TransformPoint(new Vector3(other.end.x, 0f, other.end.y));
+                Vector2 adjacent = FragmentGroundPolygon.Outward(new Vector2(c.x, c.z), new Vector2(d.x, d.z));
+                Vector2 miter = (normal + adjacent).normalized;
+                return miter * Mathf.Min(4f, 1f / Mathf.Max(0.001f, Vector2.Dot(miter, normal)));
+            }
+            return normal;
         }
 
         public void Draw(MaterialPropertyBlock properties, float waterHeight, float waveHeight,

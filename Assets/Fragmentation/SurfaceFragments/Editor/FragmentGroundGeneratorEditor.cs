@@ -35,8 +35,9 @@ namespace SurfaceFragments.Editor
                         GUIUtility.ExitGUI();
                     }
                 if (generator.GeneratedMap == null) return;
-                EditorGUILayout.LabelField("Fragments", generator.GeneratedFragmentCount.ToString("N0"));
-                EditorGUILayout.LabelField("Vertices", generator.GeneratedVertexCount.ToString("N0"));
+                EditorGUILayout.LabelField("Procedural Fragments", generator.GeneratedFragmentCount.ToString("N0"));
+                EditorGUILayout.LabelField("Procedural Vertices", generator.GeneratedVertexCount.ToString("N0"));
+                EditorGUILayout.LabelField("Authored Islands", generator.GeneratedAuthoredIslandCount.ToString());
                 using (new EditorGUILayout.HorizontalScope())
                 {
                     if (GUILayout.Button("Open All")) generator.OpenAll();
@@ -47,8 +48,9 @@ namespace SurfaceFragments.Editor
                     using (new EditorGUILayout.HorizontalScope())
                     {
                         FragmentIslandMap.Node node = generator.GeneratedMap.Nodes[index];
-                        EditorGUILayout.LabelField(node.id + " (" + generator.GetRegionOutline(index).Count + " sides, h " +
-                            node.island.transform.localPosition.y.ToString("0.##") + "): " + generator.GeneratedMap.GetVisibility(node.id));
+                        IReadOnlyList<FragmentBoundaryPath> boundary = generator.GetRegionBoundaryPaths(index);
+                        EditorGUILayout.LabelField(node.id + " (" + boundary.Count + " edges, h " +
+                            boundary[0].points[0].y.ToString("0.##") + "): " + generator.GeneratedMap.GetVisibility(node.id));
                         bool close = generator.GeneratedMap.CanCloseIsland(node.id);
                         using (new EditorGUI.DisabledScope(!close && !generator.GeneratedMap.CanOpenIsland(node.id)))
                             if (GUILayout.Button(close ? "Close" : "Open", GUILayout.Width(65)))
@@ -76,14 +78,10 @@ namespace SurfaceFragments.Editor
             for (int index = 0; index < generator.GeneratedMap.Nodes.Count; index++)
             {
                 FragmentRevealGroup group = generator.GeneratedMap.Nodes[index].island;
-                IReadOnlyList<Vector2> outline = generator.GetRegionOutline(index);
-                Vector3[] points = new Vector3[outline.Count + 1];
-                float elevation = group.transform.localPosition.y + 0.025f;
-                for (int point = 0; point < outline.Count; point++)
-                    points[point] = generator.transform.TransformPoint(new Vector3(outline[point].x, elevation, outline[point].y));
-                points[outline.Count] = points[0];
                 Handles.color = Color.HSVToRGB((index * 0.618034f) % 1f, 0.65f, 1f);
-                Handles.DrawAAPolyLine(2f, points);
+                foreach (FragmentBoundaryPath boundary in generator.GetRegionBoundaryPaths(index))
+                    Handles.DrawAAPolyLine(2f, generator.transform.TransformPoint(boundary.points[0] + Vector3.up * 0.025f),
+                        generator.transform.TransformPoint(boundary.points[1] + Vector3.up * 0.025f));
                 Handles.Label(group.transform.position + generator.transform.up * 0.05f, group.name);
             }
             Handles.color = previous;

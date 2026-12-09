@@ -22,6 +22,7 @@ namespace SurfaceFragments
         private float heightChangeChance = 0.15f;
         [SerializeField, Tooltip("Regions at or below this local height are omitted from geometry, graph and picking. Set water height separately.")]
         private float voidHeightThreshold = -0.6f;
+        [SerializeField] private FragmentGroundIslandCatalog islandCatalog;
         [SerializeField, Min(0f)] private float bevelWidth = 0.12f;
         [SerializeField] private Color grassColor = new Color(0.3f, 0.48f, 0.18f);
         [SerializeField] private Color soilColor = new Color(0.32f, 0.21f, 0.12f);
@@ -40,6 +41,7 @@ namespace SurfaceFragments
         internal FragmentGroundLayout GeneratedLayout => generatedLayout;
         public int GeneratedFragmentCount { get; private set; }
         public int GeneratedVertexCount { get; private set; }
+        public int GeneratedAuthoredIslandCount => generatedLayout == null ? 0 : generatedLayout.PlacedIslandCount;
         public Vector2 GeneratedFieldSize
         {
             get
@@ -96,7 +98,7 @@ namespace SurfaceFragments
             RequirePlayMode();
             ValidateSettings();
             FragmentGroundLayout layout = new FragmentGroundLayout(seed, fieldSize, fragmentSize, regionCount,
-                shapeIrregularity, heightLevels, heightStep, heightChangeChance, baseThickness, voidHeightThreshold);
+                shapeIrregularity, heightLevels, heightStep, heightChangeChance, baseThickness, voidHeightThreshold, islandCatalog);
             GameObject staging = new GameObject("Generated Procedural Ground");
             staging.SetActive(false);
             staging.transform.SetParent(transform, false);
@@ -115,6 +117,19 @@ namespace SurfaceFragments
                 List<FragmentIslandMap.Node> nodes = new List<FragmentIslandMap.Node>();
                 for (int index = 0; index < layout.regions.Count; index++)
                 {
+                    FragmentGroundLayout.Region definition = layout.regions[index];
+                    if (definition.template != null)
+                    {
+                        FragmentRevealGroup authored = Instantiate(definition.template.entry.prefab, staging.transform, false);
+                        authored.name = definition.id;
+                        authored.transform.localPosition = definition.RootPosition;
+                        authored.transform.localRotation = Quaternion.Euler(0f, definition.yaw, 0f);
+                        authored.Configure(Array.Empty<FragmentBoundaryPath>(), revealSettings);
+                        authored.GetComponent<FragmentIslandPorts>().Configure(definition.ports,
+                            definition.template.entry.prefab.GetComponent<FragmentIslandPorts>().Footprint);
+                        nodes.Add(new FragmentIslandMap.Node { id = definition.id, island = authored });
+                        continue;
+                    }
                     GameObject region = new GameObject(layout.NodeId(index));
                     region.transform.SetParent(staging.transform, false);
                     region.transform.localPosition = layout.Center(index);
@@ -131,7 +146,7 @@ namespace SurfaceFragments
                     MeshRenderer renderer = region.GetComponent<MeshRenderer>();
                     renderer.shadowCastingMode = ShadowCastingMode.On;
                     renderer.receiveShadows = true;
-                    region.AddComponent<FragmentIslandPorts>().Configure(layout.regions[index].ports, layout.regions[index].localOutline);
+                    region.AddComponent<FragmentIslandPorts>().Configure(definition.ports);
                     nodes.Add(new FragmentIslandMap.Node { id = layout.NodeId(index), island = group });
                 }
 
@@ -161,6 +176,11 @@ namespace SurfaceFragments
             }
 
             if (viewCamera != null && GeneratedMap.Nodes.Count > 0) FrameField();
+            if (layout.PlacedIslandCount < layout.RequestedIslandCount)
+                Debug.LogWarning("Placed " + layout.PlacedIslandCount + " of " + layout.RequestedIslandCount +
+                    " catalog islands. Check field dimensions, available instances and footprints.", this);
+            if (layout.UnmergedRemnants > 0)
+                Debug.LogWarning(layout.UnmergedRemnants + " small land components have no procedural neighbor; their geometry was retained.", this);
         }
 
         public void OpenRegion(string id, bool immediate = false)
@@ -173,18 +193,18 @@ namespace SurfaceFragments
                     if (GeneratedMap.Nodes[index].id == id)
                     {
                         FragmentGroundLayout.Region region = generatedLayout.regions[index];
-                        int first = 0;
+                        FragmentGroundLayout.Edge first = null;
                         float leftmost = float.PositiveInfinity;
-                        for (int edge = 0; edge < region.outline.Count; edge++)
+                        foreach (FragmentGroundLayout.Edge edge in region.boundary)
                         {
-                            float middle = (region.outline[edge].x + region.outline[(edge + 1) % region.outline.Count].x) * 0.5f;
+                            float middle = (edge.start.x + edge.end.x) * 0.5f;
                             if (middle < leftmost) { first = edge; leftmost = middle; }
                         }
-                        Vector2 start = region.outline[first] - region.site;
-                        Vector2 end = region.outline[(first + 1) % region.outline.Count] - region.site;
+                        Matrix4x4 inverse = region.RootMatrix.inverse;
                         GeneratedMap.Nodes[index].island.SetBoundaryPaths(new[] { new FragmentBoundaryPath
                         {
-                            points = new List<Vector3> { new Vector3(start.x, 0f, start.y), new Vector3(end.x, 0f, end.y) }
+                            points = new List<Vector3> { inverse.MultiplyPoint3x4(new Vector3(first.start.x, region.elevation, first.start.y)),
+                                inverse.MultiplyPoint3x4(new Vector3(first.end.x, region.elevation, first.end.y)) }
                         } });
                         break;
                     }
@@ -192,10 +212,10 @@ namespace SurfaceFragments
             GeneratedMap.OpenIsland(id, immediate);
         }
 
-        public IReadOnlyList<Vector2> GetRegionOutline(int index)
+        public IReadOnlyList<FragmentBoundaryPath> GetRegionBoundaryPaths(int index)
         {
             RequireMap();
-            return generatedLayout.regions[index].outline;
+            return generatedLayout.regions[index].boundaryPaths;
         }
 
         public void OpenAll()

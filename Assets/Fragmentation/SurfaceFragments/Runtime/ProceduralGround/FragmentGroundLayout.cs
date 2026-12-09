@@ -8,13 +8,29 @@ namespace SurfaceFragments
     {
         internal sealed class Region
         {
-            public int sourceIndex;
+            public string id;
             public Vector2 site;
             public float elevation;
             public List<FragmentGroundPolygon.Vertex> polygon;
-            public readonly List<Vector2> outline = new List<Vector2>();
-            public readonly List<Vector2> localOutline = new List<Vector2>();
+            public readonly List<List<FragmentGroundPolygon.Vertex>> pieces = new List<List<FragmentGroundPolygon.Vertex>>();
+            public readonly List<Edge> boundary = new List<Edge>();
             public readonly List<FragmentIslandPort> ports = new List<FragmentIslandPort>();
+            public readonly List<FragmentBoundaryPath> boundaryPaths = new List<FragmentBoundaryPath>();
+            public FragmentGroundIslandCatalog.Template template;
+            public float yaw;
+            public Vector3 scale = Vector3.one;
+            public float rootHeight;
+            public float prefabBottom;
+
+            public Vector3 RootPosition => new Vector3(site.x, template == null ? elevation : rootHeight, site.y);
+            public Matrix4x4 RootMatrix => Matrix4x4.TRS(RootPosition, Quaternion.Euler(0f, yaw, 0f), scale);
+        }
+
+        internal sealed class Edge
+        {
+            public Vector2 start;
+            public Vector2 end;
+            public int neighbor = -1;
         }
 
         public readonly List<Region> regions = new List<Region>();
@@ -22,10 +38,15 @@ namespace SurfaceFragments
         public readonly Vector2 cellSize;
         public readonly Vector2 size;
         public readonly float bottom;
+        public int RequestedIslandCount { get; private set; }
+        public int PlacedIslandCount { get; private set; }
+        public int RemnantTransfers { get; private set; }
+        public int UnmergedRemnants { get; private set; }
+        public float Epsilon => Mathf.Max(size.x, size.y) * 0.000001f;
 
         public FragmentGroundLayout(int seed, Vector2 fieldSize, float fragmentSize, int regionCount,
             float shapeIrregularity, int heightLevels, float heightStep, float heightChangeChance, float thickness,
-            float voidHeightThreshold)
+            float voidHeightThreshold, FragmentGroundIslandCatalog catalog = null)
         {
             size = fieldSize;
             cellSize = new Vector2(size.x / Mathf.CeilToInt(size.x / fragmentSize),
@@ -43,7 +64,7 @@ namespace SurfaceFragments
                 float z = (row + 0.5f) * size.y / rows;
                 x += ((float)random.NextDouble() * 2f - 1f) * spacing * 0.45f * shapeIrregularity;
                 z += ((float)random.NextDouble() * 2f - 1f) * size.y / rows * 0.45f * shapeIrregularity;
-                regions.Add(new Region { sourceIndex = index, site = new Vector2(x - size.x * 0.5f, z - size.y * 0.5f) });
+                regions.Add(new Region { id = "Ground_" + index.ToString("D3"), site = new Vector2(x - size.x * 0.5f, z - size.y * 0.5f) });
             }
 
             for (int index = 0; index < regions.Count; index++)
@@ -59,11 +80,7 @@ namespace SurfaceFragments
                 }
                 if (region.polygon.Count < 3)
                     throw new InvalidOperationException("Voronoi region collapsed. Increase field dimensions relative to floating-point precision.");
-                foreach (FragmentGroundPolygon.Vertex vertex in region.polygon)
-                {
-                    region.outline.Add(vertex.point);
-                    region.localOutline.Add(vertex.point - region.site);
-                }
+                region.pieces.Add(region.polygon);
             }
 
             // Height sampling is independent of shape jitter and fragment density.
@@ -76,57 +93,67 @@ namespace SurfaceFragments
                 if (sample < heightChangeChance) regions[index].elevation = sign * level * heightStep;
             }
 
-            // Keep the sampled partition intact, then turn omitted neighbors into exposed shores.
-            int[] retainedIndices = new int[regions.Count];
-            List<Region> retained = new List<Region>();
-            float minimum = 0f;
-            for (int index = 0; index < regions.Count; index++)
+            List<Region> insertions = catalog == null ? new List<Region>() : PlaceIslands(seed, voidHeightThreshold, catalog);
+            regions.RemoveAll(region => region.elevation <= voidHeightThreshold);
+            foreach (Region insertion in insertions)
+                foreach (Region region in regions)
+                    foreach (List<FragmentGroundPolygon.Vertex> cutter in insertion.pieces)
+                    {
+                        List<List<FragmentGroundPolygon.Vertex>> remaining = new List<List<FragmentGroundPolygon.Vertex>>();
+                        foreach (List<FragmentGroundPolygon.Vertex> piece in region.pieces)
+                            remaining.AddRange(FragmentGroundPolygon.Subtract(piece, cutter, Epsilon));
+                        region.pieces.Clear();
+                        region.pieces.AddRange(remaining);
+                    }
+            regions.RemoveAll(region => region.pieces.Count == 0);
+            if (catalog != null)
             {
-                Region region = regions[index];
-                retainedIndices[index] = -1;
-                if (region.elevation <= voidHeightThreshold) continue;
-                retainedIndices[index] = retained.Count;
-                retained.Add(region);
+                FragmentGroundTopology.MergeRemnants(regions, catalog.MinimumRemnantArea, Epsilon,
+                    out int transferred, out int unmerged);
+                RemnantTransfers = transferred;
+                UnmergedRemnants = unmerged;
+                regions.RemoveAll(region => region.pieces.Count == 0);
+            }
+            regions.AddRange(insertions);
+            FragmentGroundTopology.BuildBoundaries(regions, Epsilon);
+
+            float minimum = 0f;
+            foreach (Region region in regions)
+            {
+                if (region.template == null)
+                    foreach (Edge edge in region.boundary)
+                        if (edge.neighbor >= 0 && regions[edge.neighbor].template != null)
+                        { region.elevation = catalog.SurfaceElevation; break; }
                 minimum = Mathf.Min(minimum, region.elevation);
             }
-            regions.Clear();
-            regions.AddRange(retained);
-            foreach (Region region in regions)
-                for (int vertexIndex = 0; vertexIndex < region.polygon.Count; vertexIndex++)
-                {
-                    FragmentGroundPolygon.Vertex vertex = region.polygon[vertexIndex];
-                    if (vertex.neighbor >= 0) vertex.neighbor = retainedIndices[vertex.neighbor];
-                    region.polygon[vertexIndex] = vertex;
-                }
             bottom = minimum - thickness;
+            foreach (Region insertion in insertions) bottom = Mathf.Min(bottom, insertion.prefabBottom);
 
             for (int index = 0; index < regions.Count; index++)
             {
-                List<FragmentGroundPolygon.Vertex> polygon = regions[index].polygon;
-                for (int edge = 0; edge < polygon.Count; edge++)
+                Region region = regions[index];
+                foreach (Edge edge in region.boundary)
                 {
-                    FragmentGroundPolygon.Vertex next = polygon[(edge + 1) % polygon.Count];
-                    int neighbor = next.neighbor;
-                    if (neighbor <= index) continue;
-                    Connect(index, neighbor, polygon[edge].point, next.point);
+                    region.boundaryPaths.Add(new FragmentBoundaryPath { points = new List<Vector3>
+                    { new Vector3(edge.start.x, region.elevation, edge.start.y), new Vector3(edge.end.x, region.elevation, edge.end.y) } });
+                    if (edge.neighbor > index) Connect(index, edge.neighbor, edge.start, edge.end);
                 }
             }
         }
 
-        public string NodeId(int index) => "Ground_" + regions[index].sourceIndex.ToString("D3");
+        public string NodeId(int index) => regions[index].id;
 
         public Vector2 Point(int x, int z) => new Vector2(x * cellSize.x - size.x * 0.5f,
             z * cellSize.y - size.y * 0.5f);
 
         public Vector3 Center(int index)
         {
-            Region region = regions[index];
-            return new Vector3(region.site.x, region.elevation, region.site.y);
+            return regions[index].RootPosition;
         }
 
         private void Connect(int first, int second, Vector2 start, Vector2 end)
         {
-            string portId = "Contact_" + regions[first].sourceIndex + "_" + regions[second].sourceIndex;
+            string portId = "Contact_" + connections.Count;
             AddPort(first, portId, start, end);
             AddPort(second, portId, start, end);
             connections.Add(new FragmentMapConnection { from = NodeId(first), fromPort = portId,
@@ -135,12 +162,77 @@ namespace SurfaceFragments
 
         private void AddPort(int index, string id, Vector2 start, Vector2 end)
         {
-            Vector2 site = regions[index].site;
+            Region region = regions[index];
+            Matrix4x4 inverse = region.RootMatrix.inverse;
             regions[index].ports.Add(new FragmentIslandPort { id = id, boundary = new FragmentBoundaryPath
             {
-                points = new List<Vector3> { new Vector3(start.x - site.x, 0f, start.y - site.y),
-                    new Vector3(end.x - site.x, 0f, end.y - site.y) }
+                points = new List<Vector3> { inverse.MultiplyPoint3x4(new Vector3(start.x, region.elevation, start.y)),
+                    inverse.MultiplyPoint3x4(new Vector3(end.x, region.elevation, end.y)) }
             } });
+        }
+
+        private List<Region> PlaceIslands(int seed, float voidHeightThreshold, FragmentGroundIslandCatalog catalog)
+        {
+            List<FragmentGroundIslandCatalog.Template> templates = catalog.ReadTemplates();
+            System.Random random = new System.Random(unchecked(seed * 397 ^ 0x4f1bbcdc));
+            RequestedIslandCount = random.Next(catalog.MinimumCount, catalog.MaximumCount + 1);
+            List<Region> result = new List<Region>();
+            int[] instances = new int[templates.Count];
+            for (int slot = 0; slot < RequestedIslandCount; slot++)
+            {
+                double total = 0d;
+                for (int index = 0; index < templates.Count; index++)
+                    if (instances[index] < templates[index].entry.maximumInstances) total += templates[index].entry.weight;
+                if (total == 0d) break;
+                double choice = random.NextDouble() * total;
+                int selected = -1;
+                for (int index = 0; index < templates.Count; index++)
+                {
+                    if (instances[index] >= templates[index].entry.maximumInstances || templates[index].entry.weight == 0f) continue;
+                    choice -= templates[index].entry.weight;
+                    if (choice <= 0d) { selected = index; break; }
+                }
+                FragmentGroundIslandCatalog.Template template = templates[selected];
+                Vector3 scale = template.entry.prefab.transform.localScale;
+                for (int attempt = 0; attempt < 128; attempt++)
+                {
+                    float yaw = template.entry.rotations[random.Next(template.entry.rotations.Count)];
+                    Vector2[] outline = new Vector2[template.outline.Length];
+                    for (int vertex = 0; vertex < outline.Length; vertex++)
+                        outline[vertex] = FragmentIslandFootprint.Rotate(Vector2.Scale(template.outline[vertex], new Vector2(scale.x, scale.z)), yaw);
+                    Rect bounds = FragmentIslandFootprint.Bounds(outline);
+                    Vector2 minimum = -size * 0.5f - bounds.min;
+                    Vector2 maximum = size * 0.5f - bounds.max;
+                    if (minimum.x > maximum.x || minimum.y > maximum.y) continue;
+                    Vector2 position = new Vector2(Mathf.Lerp(minimum.x, maximum.x, (float)random.NextDouble()),
+                        Mathf.Lerp(minimum.y, maximum.y, (float)random.NextDouble()));
+                    Region host = null;
+                    foreach (Region candidate in regions)
+                        if (FragmentGroundPolygon.Contains(candidate.polygon, position, Epsilon)) { host = candidate; break; }
+                    if (host == null || host.elevation <= voidHeightThreshold) continue;
+                    for (int vertex = 0; vertex < outline.Length; vertex++) outline[vertex] += position;
+                    List<List<FragmentGroundPolygon.Vertex>> pieces = FragmentGroundPolygon.Decompose(outline);
+                    bool overlaps = false;
+                    foreach (Region previous in result)
+                        foreach (List<FragmentGroundPolygon.Vertex> first in pieces)
+                            foreach (List<FragmentGroundPolygon.Vertex> second in previous.pieces)
+                            {
+                                List<FragmentGroundPolygon.Vertex> intersection = FragmentGroundPolygon.Intersection(first, second);
+                                if (intersection.Count >= 3 && FragmentGroundPolygon.Area(intersection) > Epsilon * Epsilon) overlaps = true;
+                            }
+                    if (overlaps) continue;
+                    Region insertion = new Region { id = "Authored_" + template.entry.id + "_" + instances[selected],
+                        site = position, elevation = catalog.SurfaceElevation, template = template, yaw = yaw, scale = scale,
+                        rootHeight = catalog.SurfaceElevation - template.entry.surfaceHeight * scale.y };
+                    insertion.prefabBottom = insertion.rootHeight + template.bottom * scale.y;
+                    insertion.pieces.AddRange(pieces);
+                    result.Add(insertion);
+                    instances[selected]++;
+                    break;
+                }
+            }
+            PlacedIslandCount = result.Count;
+            return result;
         }
     }
 }

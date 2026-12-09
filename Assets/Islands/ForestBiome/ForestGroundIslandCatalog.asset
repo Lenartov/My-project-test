@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b698c3961ebcf414184ceaa02f726869, type: 3}
+  m_Name: ForestGroundIslandCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceFragments.FragmentGroundIslandCatalog
+  minimumCount: 2
+  maximumCount: 2
+  surfaceElevation: 0
+  minimumRemnantArea: 3
+  entries:
+  - id: Island_Forest_Clearing_Small
+    prefab: {fileID: 2145513218242349289, guid: 180e061557a90c54fa74154aabf83b27, type: 3}
+    weight: 1
+    maximumInstances: 1
+    surfaceHeight: 0
+    rotations:
+    - 0
+    - 90
+    - 180
+    - 270
+  - id: Island_Forest_Bend_L
+    prefab: {fileID: 3051560001147767015, guid: f14a843059cb7264a869302033bda1cf, type: 3}
+    weight: 1
+    maximumInstances: 1
+    surfaceHeight: 0
+    rotations:
+    - 0
+    - 90
+    - 180
+    - 270
+  - id: Island_Forest_Grove_Pentagon
+    prefab: {fileID: 7687239881564931518, guid: adc15e3c9a541b8409c07f1f5ff4f244, type: 3}
+    weight: 1
+    maximumInstances: 1
+    surfaceHeight: 0
+    rotations:
+    - 0
+    - 90
+    - 180
+    - 270

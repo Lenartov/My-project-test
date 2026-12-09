@@ -14,7 +14,8 @@ namespace SurfaceFragments
         private sealed class Surface
         {
             public string id;
-            public readonly List<Vector2> outline = new List<Vector2>();
+            public readonly List<List<FragmentGroundPolygon.Vertex>> pieces = new List<List<FragmentGroundPolygon.Vertex>>();
+            public readonly List<FragmentGroundLayout.Edge> boundary = new List<FragmentGroundLayout.Edge>();
             public float top;
             public float bottom;
             public Mesh depthMesh;
@@ -138,9 +139,11 @@ namespace SurfaceFragments
             float bottom = generator.GeneratedBottom;
             for (int index = 0; index < cachedMap.Nodes.Count; index++)
             {
+                FragmentGroundLayout.Region region = generator.GeneratedLayout.regions[index];
                 Surface surface = new Surface { id = cachedMap.Nodes[index].id,
-                    top = cachedMap.Nodes[index].island.transform.localPosition.y, bottom = bottom };
-                surface.outline.AddRange(generator.GetRegionOutline(index));
+                    top = region.elevation, bottom = region.template == null ? bottom : region.prefabBottom };
+                surface.pieces.AddRange(region.pieces);
+                surface.boundary.AddRange(region.boundary);
                 BuildMeshes(surface);
                 surfaces.Add(surface);
             }
@@ -157,15 +160,15 @@ namespace SurfaceFragments
                 {
                     float top = (surface.top - ray.origin.y) / ray.direction.y;
                     float bottom = (surface.bottom - ray.origin.y) / ray.direction.y;
-                    if (top >= 0f && top < nearest && Contains(surface.outline, ray.GetPoint(top)))
+                    if (top >= 0f && top < nearest && Contains(surface, ray.GetPoint(top)))
                     { nearest = top; selected = index; }
-                    if (bottom >= 0f && bottom < nearest && Contains(surface.outline, ray.GetPoint(bottom)))
+                    if (bottom >= 0f && bottom < nearest && Contains(surface, ray.GetPoint(bottom)))
                     { nearest = bottom; selected = index; }
                 }
-                for (int edge = 0; edge < surface.outline.Count; edge++)
+                foreach (FragmentGroundLayout.Edge edge in surface.boundary)
                 {
-                    Vector2 a = surface.outline[edge];
-                    Vector2 b = surface.outline[(edge + 1) % surface.outline.Count];
+                    Vector2 a = edge.start;
+                    Vector2 b = edge.end;
                     Vector2 normal = FragmentGroundPolygon.Outward(a, b);
                     float denominator = normal.x * ray.direction.x + normal.y * ray.direction.z;
                     if (Mathf.Abs(denominator) < 0.000001f) continue;
@@ -180,39 +183,63 @@ namespace SurfaceFragments
             return selected;
         }
 
-        private static bool Contains(List<Vector2> outline, Vector3 point)
+        private static bool Contains(Surface surface, Vector3 point)
         {
             Vector2 location = new Vector2(point.x, point.z);
-            for (int edge = 0; edge < outline.Count; edge++)
-                if (Vector2.Dot(FragmentGroundPolygon.Outward(outline[edge], outline[(edge + 1) % outline.Count]),
-                    location - outline[edge]) > 0.00001f) return false;
-            return true;
+            foreach (List<FragmentGroundPolygon.Vertex> piece in surface.pieces)
+                if (FragmentGroundPolygon.Contains(piece, location, 0.00001f)) return true;
+            return false;
         }
 
         private static void BuildMeshes(Surface surface)
         {
-            int count = surface.outline.Count;
-            List<Vector3> solid = new List<Vector3>(count * 2);
-            foreach (Vector2 point in surface.outline) solid.Add(new Vector3(point.x, surface.top, point.y));
-            foreach (Vector2 point in surface.outline) solid.Add(new Vector3(point.x, surface.bottom, point.y));
+            List<Vector3> solid = new List<Vector3>();
             List<int> triangles = new List<int>();
-            for (int index = 1; index + 1 < count; index++)
+            foreach (List<FragmentGroundPolygon.Vertex> piece in surface.pieces)
             {
-                AddTriangle(triangles, 0, index, index + 1);
-                AddTriangle(triangles, count, count + index + 1, count + index);
+                int first = solid.Count;
+                int count = piece.Count;
+                foreach (FragmentGroundPolygon.Vertex vertex in piece) solid.Add(new Vector3(vertex.point.x, surface.top, vertex.point.y));
+                foreach (FragmentGroundPolygon.Vertex vertex in piece) solid.Add(new Vector3(vertex.point.x, surface.bottom, vertex.point.y));
+                for (int index = 1; index + 1 < count; index++)
+                {
+                    AddTriangle(triangles, first, first + index, first + index + 1);
+                    AddTriangle(triangles, first + count, first + count + index + 1, first + count + index);
+                }
             }
             List<Vector3> lines = new List<Vector3>();
             List<Vector3> otherEnds = new List<Vector3>();
             List<Vector2> sides = new List<Vector2>();
             List<int> lineIndices = new List<int>();
-            for (int index = 0; index < count; index++)
+            List<Vector2> corners = new List<Vector2>();
+            foreach (FragmentGroundLayout.Edge edge in surface.boundary)
             {
-                int next = (index + 1) % count;
-                AddTriangle(triangles, count + index, count + next, next);
-                AddTriangle(triangles, count + index, next, index);
-                AddEdge(solid[index], solid[next], lines, otherEnds, sides, lineIndices);
-                AddEdge(solid[count + index], solid[count + next], lines, otherEnds, sides, lineIndices);
-                AddEdge(solid[index], solid[count + index], lines, otherEnds, sides, lineIndices);
+                int first = solid.Count;
+                Vector3 a = new Vector3(edge.start.x, surface.top, edge.start.y);
+                Vector3 b = new Vector3(edge.end.x, surface.top, edge.end.y);
+                Vector3 lowA = new Vector3(edge.start.x, surface.bottom, edge.start.y);
+                Vector3 lowB = new Vector3(edge.end.x, surface.bottom, edge.end.y);
+                solid.Add(a);
+                solid.Add(b);
+                solid.Add(lowA);
+                solid.Add(lowB);
+                AddTriangle(triangles, first + 2, first + 3, first + 1);
+                AddTriangle(triangles, first + 2, first + 1, first);
+                AddEdge(a, b, lines, otherEnds, sides, lineIndices);
+                AddEdge(lowA, lowB, lines, otherEnds, sides, lineIndices);
+                bool duplicate = false;
+                foreach (Vector2 corner in corners)
+                    if ((corner - edge.start).sqrMagnitude < 0.00000001f) { duplicate = true; break; }
+                if (!duplicate)
+                {
+                    corners.Add(edge.start);
+                    bool straight = false;
+                    foreach (FragmentGroundLayout.Edge previous in surface.boundary)
+                        if ((previous.end - edge.start).sqrMagnitude < 0.00000001f &&
+                            Vector2.Dot((previous.end - previous.start).normalized, (edge.end - edge.start).normalized) > 0.999999f)
+                        { straight = true; break; }
+                    if (!straight) AddEdge(a, lowA, lines, otherEnds, sides, lineIndices);
+                }
             }
             surface.depthMesh = new Mesh { name = surface.id + " Hover Depth",
                 indexFormat = solid.Count > ushort.MaxValue ? IndexFormat.UInt32 : IndexFormat.UInt16 };

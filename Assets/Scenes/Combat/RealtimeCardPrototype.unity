@@ -641,6 +641,7 @@ MonoBehaviour:
   heightStep: 1
   heightChangeChance: 0.25
   voidHeightThreshold: -2
+  islandCatalog: {fileID: 11400000, guid: 1444f4708163f524795bd1ae9b9bbf9f, type: 2}
   bevelWidth: 0.2
   grassColor: {r: 0.3, g: 0.48, b: 0.18, a: 1}
   soilColor: {r: 0.32, g: 0.21, b: 0.12, a: 1}
