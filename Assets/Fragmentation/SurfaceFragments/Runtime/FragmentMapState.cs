@@ -39,7 +39,6 @@ namespace SurfaceFragments
 
         public FragmentMapState(IReadOnlyList<string> nodeIds, IReadOnlyList<FragmentMapConnection> links, string initiallyOpenId = null)
         {
-            if (nodeIds.Count == 0) throw new ArgumentException("Configure at least one island.");
             foreach (string id in nodeIds)
             {
                 if (string.IsNullOrWhiteSpace(id) || visibility.ContainsKey(id))

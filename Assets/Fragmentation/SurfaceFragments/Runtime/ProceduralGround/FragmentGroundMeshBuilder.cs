@@ -1,0 +1,227 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace SurfaceFragments
+{
+    internal sealed class FragmentGroundMeshBuilder
+    {
+        private sealed class Face
+        {
+            public List<Vector3> points;
+            public Color color;
+        }
+
+        private readonly List<Vector3> vertices = new List<Vector3>();
+        private readonly List<Vector3> normals = new List<Vector3>();
+        private readonly List<Color> colors = new List<Color>();
+        private readonly List<Vector2> uv = new List<Vector2>();
+        private readonly List<Vector3> vertexCenters = new List<Vector3>();
+        private readonly List<Vector2> metadata = new List<Vector2>();
+        private readonly List<int> indices = new List<int>();
+        private readonly List<Vector3> centers = new List<Vector3>();
+        private readonly Vector3 origin;
+        private readonly Color grass;
+        private readonly Color soil;
+        private readonly float textureScale;
+        private Vector3 center;
+        private float random;
+        private float maximumRadius;
+
+        public FragmentGroundMeshBuilder(Vector3 origin, Color grass, Color soil, float textureScale)
+        {
+            this.origin = origin;
+            this.grass = grass;
+            this.soil = soil;
+            this.textureScale = textureScale;
+        }
+
+        public FragmentMeshData Build(FragmentGroundLayout layout, int regionIndex, float fragmentSize, float bevel)
+        {
+            FragmentGroundLayout.Region region = layout.regions[regionIndex];
+            Vector2 min = region.outline[0];
+            Vector2 max = min;
+            foreach (Vector2 point in region.outline)
+            {
+                min = Vector2.Min(min, point);
+                max = Vector2.Max(max, point);
+            }
+            Vector2 firstOffset = min + layout.size * 0.5f;
+            Vector2 lastOffset = max + layout.size * 0.5f;
+            Vector2 firstCell = new Vector2(firstOffset.x / layout.cellSize.x, firstOffset.y / layout.cellSize.y);
+            Vector2 lastCell = new Vector2(lastOffset.x / layout.cellSize.x, lastOffset.y / layout.cellSize.y);
+            int minX = Mathf.Max(0, Mathf.FloorToInt(firstCell.x));
+            int minZ = Mathf.Max(0, Mathf.FloorToInt(firstCell.y));
+            int maxX = Mathf.Min(Mathf.CeilToInt(layout.size.x / layout.cellSize.x), Mathf.CeilToInt(lastCell.x));
+            int maxZ = Mathf.Min(Mathf.CeilToInt(layout.size.y / layout.cellSize.y), Mathf.CeilToInt(lastCell.y));
+            float bottom = layout.bottom - region.elevation;
+            int layers = Mathf.CeilToInt(-bottom / fragmentSize);
+            float epsilon = Mathf.Min(layout.cellSize.x, layout.cellSize.y) * 0.00001f;
+            for (int x = minX; x < maxX; x++)
+                for (int z = minZ; z < maxZ; z++)
+                {
+                    List<FragmentGroundPolygon.Vertex> polygon = FragmentGroundPolygon.Rectangle(layout.Point(x, z),
+                        layout.Point(x + 1, z + 1), -2);
+                    for (int edge = 0; edge < region.polygon.Count && polygon.Count >= 3; edge++)
+                    {
+                        FragmentGroundPolygon.Vertex a = region.polygon[edge];
+                        FragmentGroundPolygon.Vertex b = region.polygon[(edge + 1) % region.polygon.Count];
+                        Vector2 normal = FragmentGroundPolygon.Outward(a.point, b.point);
+                        polygon = FragmentGroundPolygon.Clip(polygon, normal, Vector2.Dot(normal, a.point), b.neighbor);
+                    }
+                    if (polygon.Count < 3 || FragmentGroundPolygon.Area(polygon) <= epsilon * epsilon) continue;
+                    Vector2 middle = Vector2.zero;
+                    foreach (FragmentGroundPolygon.Vertex vertex in polygon) middle += vertex.point;
+                    middle /= polygon.Count;
+                    for (int layer = 0; layer < layers; layer++)
+                    {
+                        float low = bottom + layer * fragmentSize;
+                        float high = Mathf.Min(0f, bottom + (layer + 1) * fragmentSize);
+                        if (high <= low) continue;
+                        center = new Vector3(middle.x - origin.x, (low + high) * 0.5f, middle.y - origin.z);
+                        random = Mathf.Repeat(Mathf.Sin(Vector3.Dot(center + origin,
+                            new Vector3(12.9898f, 78.233f, 37.719f))) * 43758.5453f, 1f);
+                        centers.Add(center);
+                        bool surface = layer == layers - 1;
+                        List<Face> faces = CreatePrism(polygon, low, high, surface);
+                        if (surface && bevel > 0f)
+                        {
+                            float width = Mathf.Min(bevel, (high - low) * 0.45f);
+                            // A diagonal bevel can reach a fragment that does not touch the region edge itself.
+                            // Use the region's planes for every surface fragment so their roofs meet consistently.
+                            for (int edge = 0; edge < region.polygon.Count; edge++)
+                            {
+                                FragmentGroundPolygon.Vertex a = region.polygon[edge];
+                                FragmentGroundPolygon.Vertex b = region.polygon[(edge + 1) % region.polygon.Count];
+                                if (b.neighbor >= 0 &&
+                                    layout.regions[b.neighbor].elevation >= region.elevation) continue;
+                                Vector2 outward = FragmentGroundPolygon.Outward(a.point, b.point);
+                                Vector3 normal = new Vector3(outward.x, 1f, outward.y);
+                                float offset = Vector2.Dot(outward, a.point - region.site) + high - width;
+                                faces = ClipBevel(faces, normal, offset, epsilon);
+                            }
+                        }
+                        foreach (Face face in faces) AddFace(face);
+                    }
+                }
+
+            Mesh mesh = new Mesh { name = layout.NodeId(regionIndex) + " Mesh",
+                indexFormat = vertices.Count > ushort.MaxValue ? IndexFormat.UInt32 : IndexFormat.UInt16 };
+            mesh.SetVertices(vertices);
+            mesh.SetNormals(normals);
+            mesh.SetColors(colors);
+            mesh.SetUVs(0, uv);
+            mesh.SetUVs(1, vertexCenters);
+            mesh.SetUVs(2, metadata);
+            mesh.SetTriangles(indices, 0);
+            mesh.RecalculateBounds();
+            FragmentMeshData data = ScriptableObject.CreateInstance<FragmentMeshData>();
+            data.name = mesh.name + " Data";
+            data.Initialize(mesh, centers.ToArray(), maximumRadius, 1);
+            return data;
+        }
+
+        private List<Face> CreatePrism(List<FragmentGroundPolygon.Vertex> polygon, float low, float high, bool surface)
+        {
+            List<Face> faces = new List<Face>();
+            List<Vector3> top = new List<Vector3>();
+            List<Vector3> bottom = new List<Vector3>();
+            foreach (FragmentGroundPolygon.Vertex vertex in polygon)
+            {
+                top.Add(new Vector3(vertex.point.x - origin.x, high, vertex.point.y - origin.z));
+                bottom.Add(new Vector3(vertex.point.x - origin.x, low, vertex.point.y - origin.z));
+            }
+            for (int edge = 0; edge < polygon.Count; edge++)
+            {
+                int next = (edge + 1) % polygon.Count;
+                faces.Add(new Face { points = new List<Vector3> { bottom[edge], bottom[next], top[next], top[edge] }, color = soil });
+            }
+            faces.Add(new Face { points = top, color = surface ? grass : soil });
+            bottom.Reverse();
+            faces.Add(new Face { points = bottom, color = soil });
+            return faces;
+        }
+
+        private List<Face> ClipBevel(List<Face> faces, Vector3 normal, float offset, float epsilon)
+        {
+            bool intersects = false;
+            foreach (Face face in faces)
+            {
+                foreach (Vector3 point in face.points)
+                    if (Vector3.Dot(normal, point) > offset) { intersects = true; break; }
+                if (intersects) break;
+            }
+            if (!intersects) return faces;
+
+            List<Face> result = new List<Face>();
+            List<Vector3> cap = new List<Vector3>();
+            foreach (Face face in faces)
+            {
+                List<Vector3> clipped = new List<Vector3>();
+                Vector3 previous = face.points[face.points.Count - 1];
+                float previousDistance = Vector3.Dot(normal, previous) - offset;
+                foreach (Vector3 current in face.points)
+                {
+                    float distance = Vector3.Dot(normal, current) - offset;
+                    if ((previousDistance <= 0f) != (distance <= 0f))
+                    {
+                        Vector3 crossing = Vector3.LerpUnclamped(previous, current,
+                            previousDistance / (previousDistance - distance));
+                        clipped.Add(crossing);
+                        bool duplicate = false;
+                        foreach (Vector3 point in cap)
+                            if ((point - crossing).sqrMagnitude <= epsilon * epsilon) { duplicate = true; break; }
+                        if (!duplicate) cap.Add(crossing);
+                    }
+                    if (distance <= 0f) clipped.Add(current);
+                    previous = current;
+                    previousDistance = distance;
+                }
+                if (clipped.Count >= 3) result.Add(new Face { points = clipped, color = face.color });
+            }
+            if (cap.Count >= 3)
+            {
+                Vector3 middle = Vector3.zero;
+                foreach (Vector3 point in cap) middle += point;
+                middle /= cap.Count;
+                Vector3 axis = Vector3.Cross(normal, Vector3.up).normalized;
+                Vector3 tangent = Vector3.Cross(normal.normalized, axis);
+                cap.Sort((a, b) => Mathf.Atan2(Vector3.Dot(a - middle, tangent), Vector3.Dot(a - middle, axis)).CompareTo(
+                    Mathf.Atan2(Vector3.Dot(b - middle, tangent), Vector3.Dot(b - middle, axis))));
+                result.Add(new Face { points = cap, color = grass });
+            }
+            return result;
+        }
+
+        private void AddFace(Face face)
+        {
+            Vector3 normal = Vector3.zero;
+            for (int index = 1; index + 1 < face.points.Count; index++)
+                normal += Vector3.Cross(face.points[index] - face.points[0], face.points[index + 1] - face.points[0]);
+            if (normal.sqrMagnitude == 0f) return;
+            normal.Normalize();
+            int first = vertices.Count;
+            foreach (Vector3 position in face.points) AddVertex(position, normal, face.color);
+            for (int index = 1; index + 1 < face.points.Count; index++)
+            {
+                indices.Add(first);
+                indices.Add(first + index);
+                indices.Add(first + index + 1);
+            }
+        }
+
+        private void AddVertex(Vector3 position, Vector3 normal, Color color)
+        {
+            vertices.Add(position);
+            normals.Add(normal);
+            colors.Add(color);
+            Vector3 world = position + origin;
+            Vector2 coordinate = Mathf.Abs(normal.y) > 0.5f ? new Vector2(world.x, world.z) :
+                Mathf.Abs(normal.x) > Mathf.Abs(normal.z) ? new Vector2(world.z, world.y) : new Vector2(world.x, world.y);
+            uv.Add(coordinate * textureScale);
+            vertexCenters.Add(center);
+            metadata.Add(new Vector2(random, 0f));
+            maximumRadius = Mathf.Max(maximumRadius, Vector3.Distance(position, center));
+        }
+    }
+}

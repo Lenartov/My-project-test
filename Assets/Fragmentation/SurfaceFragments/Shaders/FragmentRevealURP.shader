@@ -230,6 +230,49 @@ Shader "Surface Fragments/URP Reveal"
 
         Pass
         {
+            Name "DepthOnly"
+            Tags { "LightMode" = "DepthOnly" }
+            ZWrite On
+            ColorMask R
+
+            HLSLPROGRAM
+            #pragma target 4.5
+            #pragma vertex DepthVert
+            #pragma fragment DepthFrag
+
+            struct DepthVaryings
+            {
+                float4 positionCS : SV_POSITION;
+                float reveal : TEXCOORD0;
+                float2 uv : TEXCOORD1;
+                float interior : TEXCOORD2;
+                half4 color : COLOR;
+            };
+
+            DepthVaryings DepthVert(Attributes input)
+            {
+                DepthVaryings output;
+                float3 positionOS;
+                float3 normalOS;
+                Animate(input, positionOS, normalOS, output.reveal);
+                output.positionCS = TransformObjectToHClip(positionOS);
+                output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+                output.interior = input.metadata.y;
+                output.color = input.color;
+                return output;
+            }
+
+            half4 DepthFrag(DepthVaryings input) : SV_Target
+            {
+                clip(input.reveal - 0.001);
+                clip(SurfaceColor(input.uv, input.color, input.interior).a - _Cutoff);
+                return 0;
+            }
+            ENDHLSL
+        }
+
+        Pass
+        {
             Name "ShadowCaster"
             Tags { "LightMode" = "ShadowCaster" }
             ZWrite On
