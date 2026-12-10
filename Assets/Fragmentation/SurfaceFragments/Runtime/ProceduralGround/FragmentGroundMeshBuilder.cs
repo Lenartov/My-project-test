@@ -12,6 +12,18 @@ namespace SurfaceFragments
             public Color color;
         }
 
+        private struct GridPolygon
+        {
+            public Vector2Int cell;
+            public List<FragmentGroundPolygon.Vertex> polygon;
+        }
+
+        private sealed class FragmentCell
+        {
+            public float area;
+            public readonly List<GridPolygon> parts = new List<GridPolygon>();
+        }
+
         private readonly List<Vector3> vertices = new List<Vector3>();
         private readonly List<Vector3> normals = new List<Vector3>();
         private readonly List<Color> colors = new List<Color>();
@@ -39,83 +51,56 @@ namespace SurfaceFragments
         public FragmentMeshData Build(FragmentGroundLayout layout, int regionIndex, float fragmentSize, float bevel)
         {
             FragmentGroundLayout.Region region = layout.regions[regionIndex];
-            foreach (List<FragmentGroundPolygon.Vertex> part in region.pieces)
+            Dictionary<Vector2Int, List<FragmentGroundLayout.Edge>> bevelEdges = BucketBevelEdges(layout, region, bevel);
+            float bottom = layout.bottom - region.elevation;
+            int layers = Mathf.CeilToInt(-bottom / fragmentSize);
+            float epsilon = Mathf.Min(layout.cellSize.x, layout.cellSize.y) * 0.00001f;
+            foreach (GridPolygon fragment in GetPolygons(layout, region, epsilon))
             {
-                Vector2 min = part[0].point;
-                Vector2 max = min;
-                foreach (FragmentGroundPolygon.Vertex vertex in part)
+                List<FragmentGroundPolygon.Vertex> polygon = fragment.polygon;
+                Vector2 middle = Vector2.zero;
+                foreach (FragmentGroundPolygon.Vertex vertex in polygon) middle += vertex.point;
+                middle /= polygon.Count;
+                for (int layer = 0; layer < layers; layer++)
                 {
-                    min = Vector2.Min(min, vertex.point);
-                    max = Vector2.Max(max, vertex.point);
-                }
-                Vector2 firstOffset = min + layout.size * 0.5f;
-                Vector2 lastOffset = max + layout.size * 0.5f;
-                Vector2 firstCell = new Vector2(firstOffset.x / layout.cellSize.x, firstOffset.y / layout.cellSize.y);
-                Vector2 lastCell = new Vector2(lastOffset.x / layout.cellSize.x, lastOffset.y / layout.cellSize.y);
-                int minX = Mathf.Max(0, Mathf.FloorToInt(firstCell.x));
-                int minZ = Mathf.Max(0, Mathf.FloorToInt(firstCell.y));
-                int maxX = Mathf.Min(Mathf.CeilToInt(layout.size.x / layout.cellSize.x), Mathf.CeilToInt(lastCell.x));
-                int maxZ = Mathf.Min(Mathf.CeilToInt(layout.size.y / layout.cellSize.y), Mathf.CeilToInt(lastCell.y));
-                float bottom = layout.bottom - region.elevation;
-                int layers = Mathf.CeilToInt(-bottom / fragmentSize);
-                float epsilon = Mathf.Min(layout.cellSize.x, layout.cellSize.y) * 0.00001f;
-                for (int x = minX; x < maxX; x++)
-                    for (int z = minZ; z < maxZ; z++)
+                    float low = bottom + layer * fragmentSize;
+                    float high = Mathf.Min(0f, bottom + (layer + 1) * fragmentSize);
+                    if (high <= low) continue;
+                    center = new Vector3(middle.x - origin.x, (low + high) * 0.5f, middle.y - origin.z);
+                    random = Mathf.Repeat(Mathf.Sin(Vector3.Dot(center + origin,
+                        new Vector3(12.9898f, 78.233f, 37.719f))) * 43758.5453f, 1f);
+                    centers.Add(center);
+                    bool surface = layer == layers - 1;
+                    List<Face> faces = CreatePrism(polygon, low, high, surface);
+                    if (surface && bevel > 0f && bevelEdges.TryGetValue(fragment.cell, out List<FragmentGroundLayout.Edge> nearby))
                     {
-                        List<FragmentGroundPolygon.Vertex> polygon = FragmentGroundPolygon.Rectangle(layout.Point(x, z),
-                            layout.Point(x + 1, z + 1), -2);
-                        for (int edge = 0; edge < part.Count && polygon.Count >= 3; edge++)
+                        float width = Mathf.Min(bevel, (high - low) * 0.45f);
+                        foreach (FragmentGroundLayout.Edge edge in nearby)
                         {
-                            FragmentGroundPolygon.Vertex a = part[edge];
-                            FragmentGroundPolygon.Vertex b = part[(edge + 1) % part.Count];
-                            Vector2 normal = FragmentGroundPolygon.Outward(a.point, b.point);
-                            polygon = FragmentGroundPolygon.Clip(polygon, normal, Vector2.Dot(normal, a.point), b.neighbor);
-                        }
-                        if (polygon.Count < 3 || FragmentGroundPolygon.Area(polygon) <= epsilon * epsilon) continue;
-                        Vector2 middle = Vector2.zero;
-                        foreach (FragmentGroundPolygon.Vertex vertex in polygon) middle += vertex.point;
-                        middle /= polygon.Count;
-                        for (int layer = 0; layer < layers; layer++)
-                        {
-                            float low = bottom + layer * fragmentSize;
-                            float high = Mathf.Min(0f, bottom + (layer + 1) * fragmentSize);
-                            if (high <= low) continue;
-                            center = new Vector3(middle.x - origin.x, (low + high) * 0.5f, middle.y - origin.z);
-                            random = Mathf.Repeat(Mathf.Sin(Vector3.Dot(center + origin,
-                                new Vector3(12.9898f, 78.233f, 37.719f))) * 43758.5453f, 1f);
-                            centers.Add(center);
-                            bool surface = layer == layers - 1;
-                            List<Face> faces = CreatePrism(polygon, low, high, surface);
-                            if (surface && bevel > 0f)
+                            if (edge.neighbor >= 0 && layout.regions[edge.neighbor].elevation >= region.elevation) continue;
+                            Vector2 outward = FragmentGroundPolygon.Outward(edge.start, edge.end);
+                            Vector2 tangent = (edge.end - edge.start).normalized;
+                            float minimumAlong = float.PositiveInfinity;
+                            float maximumAlong = float.NegativeInfinity;
+                            float maximumOutside = float.NegativeInfinity;
+                            foreach (FragmentGroundPolygon.Vertex vertex in polygon)
                             {
-                                float width = Mathf.Min(bevel, (high - low) * 0.45f);
-                                foreach (FragmentGroundLayout.Edge edge in region.boundary)
-                                {
-                                    if (edge.neighbor >= 0 && layout.regions[edge.neighbor].elevation >= region.elevation) continue;
-                                    Vector2 outward = FragmentGroundPolygon.Outward(edge.start, edge.end);
-                                    Vector2 tangent = (edge.end - edge.start).normalized;
-                                    float minimumAlong = float.PositiveInfinity;
-                                    float maximumAlong = float.NegativeInfinity;
-                                    float maximumOutside = float.NegativeInfinity;
-                                    foreach (FragmentGroundPolygon.Vertex vertex in polygon)
-                                    {
-                                        float along = Vector2.Dot(vertex.point - edge.start, tangent);
-                                        minimumAlong = Mathf.Min(minimumAlong, along);
-                                        maximumAlong = Mathf.Max(maximumAlong, along);
-                                        maximumOutside = Mathf.Max(maximumOutside, Vector2.Dot(vertex.point - edge.start, outward));
-                                    }
-                                    // A concave region can extend across an unrelated boundary's infinite line.
-                                    // Still include fragments inside the bevel strip even when they do not touch the edge.
-                                    if (maximumOutside > layout.Epsilon || maximumAlong < -width ||
-                                        minimumAlong > Vector2.Distance(edge.start, edge.end) + width) continue;
-                                    Vector3 normal = new Vector3(outward.x, 1f, outward.y);
-                                    float offset = Vector2.Dot(outward, edge.start - region.site) + high - width;
-                                    faces = ClipBevel(faces, normal, offset, epsilon);
-                                }
+                                float along = Vector2.Dot(vertex.point - edge.start, tangent);
+                                minimumAlong = Mathf.Min(minimumAlong, along);
+                                maximumAlong = Mathf.Max(maximumAlong, along);
+                                maximumOutside = Mathf.Max(maximumOutside, Vector2.Dot(vertex.point - edge.start, outward));
                             }
-                            foreach (Face face in faces) AddFace(face);
+                            // A concave region can extend across an unrelated boundary's infinite line.
+                            // Still include fragments inside the bevel strip even when they do not touch the edge.
+                            if (maximumOutside > layout.Epsilon || maximumAlong < -width ||
+                                minimumAlong > Vector2.Distance(edge.start, edge.end) + width) continue;
+                            Vector3 normal = new Vector3(outward.x, 1f, outward.y);
+                            float offset = Vector2.Dot(outward, edge.start - region.site) + high - width;
+                            faces = ClipBevel(faces, normal, offset, epsilon);
                         }
                     }
+                    foreach (Face face in faces) AddFace(face);
+                }
             }
 
             Mesh mesh = new Mesh { name = layout.NodeId(regionIndex) + " Mesh",
@@ -132,6 +117,82 @@ namespace SurfaceFragments
             data.name = mesh.name + " Data";
             data.Initialize(mesh, centers.ToArray(), maximumRadius, 1);
             return data;
+        }
+
+        private static IEnumerable<GridPolygon> ClipParts(FragmentGroundLayout layout, FragmentGroundLayout.Region region, float epsilon)
+        {
+            foreach (List<FragmentGroundPolygon.Vertex> part in region.meshPieces ?? region.pieces)
+            {
+                Vector2 min = part[0].point, max = min;
+                foreach (FragmentGroundPolygon.Vertex vertex in part)
+                { min = Vector2.Min(min, vertex.point); max = Vector2.Max(max, vertex.point); }
+                Vector2 first = min + layout.size * 0.5f, last = max + layout.size * 0.5f;
+                int minX = Mathf.Max(0, Mathf.FloorToInt(first.x / layout.cellSize.x));
+                int minZ = Mathf.Max(0, Mathf.FloorToInt(first.y / layout.cellSize.y));
+                int maxX = Mathf.Min(Mathf.CeilToInt(layout.size.x / layout.cellSize.x), Mathf.CeilToInt(last.x / layout.cellSize.x));
+                int maxZ = Mathf.Min(Mathf.CeilToInt(layout.size.y / layout.cellSize.y), Mathf.CeilToInt(last.y / layout.cellSize.y));
+                for (int x = minX; x < maxX; x++)
+                    for (int z = minZ; z < maxZ; z++)
+                    {
+                        List<FragmentGroundPolygon.Vertex> polygon = FragmentGroundPolygon.Rectangle(layout.Point(x, z), layout.Point(x + 1, z + 1), -2);
+                        for (int edge = 0; edge < part.Count && polygon.Count >= 3; edge++)
+                        {
+                            FragmentGroundPolygon.Vertex a = part[edge], b = part[(edge + 1) % part.Count];
+                            Vector2 normal = FragmentGroundPolygon.Outward(a.point, b.point);
+                            polygon = FragmentGroundPolygon.Clip(polygon, normal, Vector2.Dot(normal, a.point), b.neighbor);
+                        }
+                        if (polygon.Count >= 3 && FragmentGroundPolygon.Area(polygon) > epsilon * epsilon)
+                            yield return new GridPolygon { cell = new Vector2Int(x, z), polygon = polygon };
+                    }
+            }
+        }
+
+        private static IEnumerable<GridPolygon> GetPolygons(FragmentGroundLayout layout, FragmentGroundLayout.Region region, float epsilon)
+        {
+            if (!region.consolidateFragments)
+            {
+                foreach (GridPolygon polygon in ClipParts(layout, region, epsilon)) yield return polygon;
+                yield break;
+            }
+            Dictionary<Vector2Int, FragmentCell> cells = new Dictionary<Vector2Int, FragmentCell>();
+            foreach (GridPolygon polygon in ClipParts(layout, region, epsilon))
+            {
+                if (!cells.TryGetValue(polygon.cell, out FragmentCell cell))
+                { cell = new FragmentCell(); cells.Add(polygon.cell, cell); }
+                cell.parts.Add(polygon); cell.area += FragmentGroundPolygon.Area(polygon.polygon);
+            }
+            float fullArea = layout.cellSize.x * layout.cellSize.y;
+            foreach (KeyValuePair<Vector2Int, FragmentCell> item in cells)
+            {
+                // Decomposition cuts must not split a fully occupied animation cube into separate slivers.
+                if (Mathf.Abs(item.Value.area - fullArea) <= fullArea * 0.00002f)
+                    yield return new GridPolygon { cell = item.Key, polygon = FragmentGroundPolygon.Rectangle(
+                        layout.Point(item.Key.x, item.Key.y), layout.Point(item.Key.x + 1, item.Key.y + 1), -2) };
+                else
+                    foreach (GridPolygon part in item.Value.parts) yield return part;
+            }
+        }
+
+        private static Dictionary<Vector2Int, List<FragmentGroundLayout.Edge>> BucketBevelEdges(
+            FragmentGroundLayout layout, FragmentGroundLayout.Region region, float bevel)
+        {
+            Dictionary<Vector2Int, List<FragmentGroundLayout.Edge>> buckets = new Dictionary<Vector2Int, List<FragmentGroundLayout.Edge>>();
+            if (bevel <= 0f) return buckets;
+            foreach (FragmentGroundLayout.Edge edge in region.boundary)
+            {
+                if (edge.neighbor >= 0 && layout.regions[edge.neighbor].elevation >= region.elevation) continue;
+                Vector2 min = Vector2.Min(edge.start, edge.end) - Vector2.one * bevel + layout.size * 0.5f;
+                Vector2 max = Vector2.Max(edge.start, edge.end) + Vector2.one * bevel + layout.size * 0.5f;
+                for (int x = Mathf.FloorToInt(min.x / layout.cellSize.x); x <= Mathf.FloorToInt(max.x / layout.cellSize.x); x++)
+                    for (int z = Mathf.FloorToInt(min.y / layout.cellSize.y); z <= Mathf.FloorToInt(max.y / layout.cellSize.y); z++)
+                    {
+                        Vector2Int key = new Vector2Int(x, z);
+                        if (!buckets.TryGetValue(key, out List<FragmentGroundLayout.Edge> edges))
+                        { edges = new List<FragmentGroundLayout.Edge>(); buckets.Add(key, edges); }
+                        edges.Add(edge);
+                    }
+            }
+            return buckets;
         }
 
         private List<Face> CreatePrism(List<FragmentGroundPolygon.Vertex> polygon, float low, float high, bool surface)

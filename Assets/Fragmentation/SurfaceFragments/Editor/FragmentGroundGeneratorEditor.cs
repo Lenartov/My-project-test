@@ -5,18 +5,40 @@ using UnityEngine;
 
 namespace SurfaceFragments.Editor
 {
-    [CustomEditor(typeof(FragmentGroundGenerator))]
+    [CustomEditor(typeof(FragmentGroundGenerator), true)]
     public sealed class FragmentGroundGeneratorEditor : UnityEditor.Editor
     {
         public override void OnInspectorGUI()
         {
             FragmentGroundGenerator generator = (FragmentGroundGenerator)target;
-            DrawDefaultInspector();
+            if (GUILayout.Button("Open Organic Map Plan (2D)")) FragmentOrganicPlanWindow.Open(generator);
+            bool frontier = generator is FragmentFrontierGenerator;
+            bool organic = generator is FragmentOrganicGenerator;
+            if (organic)
+            {
+                serializedObject.Update();
+                DrawPropertiesExcluding(serializedObject, "m_Script", "seed", "regionCount", "fieldSize", "shapeIrregularity", "mapCornerRadius",
+                    "heightLevels", "heightStep", "heightChangeChance", "voidHeightThreshold");
+                serializedObject.ApplyModifiedProperties();
+            }
+            else if (frontier)
+            {
+                serializedObject.Update();
+                DrawPropertiesExcluding(serializedObject, "m_Script", "fieldSize", "shapeIrregularity", "mapCornerRadius",
+                    "heightLevels", "heightStep", "heightChangeChance", "voidHeightThreshold");
+                serializedObject.ApplyModifiedProperties();
+            }
+            else DrawDefaultInspector();
             bool valid = true;
             try
             {
                 double estimate = generator.EstimateVertices();
-                EditorGUILayout.HelpBox("Voronoi ground: Shape Irregularity controls polygon variation; Map Corner Radius rounds only the four outer map corners. Height Change Chance affects whole regions. Regions at or below Void Height Threshold are omitted; set water height separately. Approximate geometry budget: " + estimate.ToString("N0") +
+                string description = organic
+                    ? "Organic ground uses the same plan as the 2D window. Custom platforms and their terrain aprons share one reveal group. Organic Settings contains the island count range; Use Catalog Island Count uses the catalog range instead. "
+                    : frontier
+                    ? "Frontier growth: flat tiles join the open perimeter without cutting existing land. Region Count sets the total tile count; Tile Span controls their size. Catalog platforms rotate to meet a shared edge. "
+                    : "Voronoi ground: Shape Irregularity controls polygon variation; Map Corner Radius rounds only the four outer map corners. Height Change Chance affects whole regions. Regions at or below Void Height Threshold are omitted; set water height separately. ";
+                EditorGUILayout.HelpBox(description + "Approximate geometry budget: " + estimate.ToString("N0") +
                     " vertices (actual count depends on clipped boundaries). Regenerate after changing parameters.",
                     estimate > 1000000 ? MessageType.Warning : MessageType.Info);
             }

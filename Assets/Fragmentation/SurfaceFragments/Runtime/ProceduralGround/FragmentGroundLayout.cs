@@ -13,6 +13,9 @@ namespace SurfaceFragments
             public float elevation;
             public List<FragmentGroundPolygon.Vertex> polygon;
             public readonly List<List<FragmentGroundPolygon.Vertex>> pieces = new List<List<FragmentGroundPolygon.Vertex>>();
+            // Null renders the full region. Authored organic regions render only this apron around the prefab.
+            public List<List<FragmentGroundPolygon.Vertex>> meshPieces;
+            public bool consolidateFragments;
             public readonly List<Edge> boundary = new List<Edge>();
             public readonly List<FragmentIslandPort> ports = new List<FragmentIslandPort>();
             public readonly List<FragmentBoundaryPath> boundaryPaths = new List<FragmentBoundaryPath>();
@@ -41,6 +44,7 @@ namespace SurfaceFragments
         public int RequestedIslandCount { get; private set; }
         public int PlacedIslandCount { get; private set; }
         public int RemnantTransfers { get; private set; }
+        public int RemovedRemnants { get; private set; }
         public int UnmergedRemnants { get; private set; }
         public float Epsilon => Mathf.Max(size.x, size.y) * 0.000001f;
 
@@ -118,16 +122,18 @@ namespace SurfaceFragments
                         region.pieces.AddRange(remaining);
                     }
             regions.RemoveAll(region => region.pieces.Count == 0);
-            if (catalog != null)
-            {
-                FragmentGroundTopology.MergeRemnants(regions, catalog.MinimumRemnantArea, Epsilon,
-                    out int transferred, out int unmerged);
-                RemnantTransfers = transferred;
-                UnmergedRemnants = unmerged;
-                regions.RemoveAll(region => region.pieces.Count == 0);
-            }
             regions.AddRange(insertions);
             FragmentGroundTopology.BuildBoundaries(regions, Epsilon);
+            if (catalog != null)
+            {
+                FragmentGroundTopology.ResolveRemnants(regions, catalog.MinimumRemnantArea, catalog.MinimumRemnantWidth, Epsilon,
+                    out int transferred, out int removed, out int unmerged);
+                RemnantTransfers = transferred;
+                RemovedRemnants = removed;
+                UnmergedRemnants = unmerged;
+                regions.RemoveAll(region => region.template == null && region.pieces.Count == 0);
+                if (transferred > 0 || removed > 0) FragmentGroundTopology.BuildBoundaries(regions, Epsilon);
+            }
 
             float minimum = 0f;
             foreach (Region region in regions)
@@ -141,6 +147,35 @@ namespace SurfaceFragments
             bottom = minimum - thickness;
             foreach (Region insertion in insertions) bottom = Mathf.Min(bottom, insertion.prefabBottom);
 
+            BuildPorts();
+        }
+
+        internal FragmentGroundLayout(List<Region> source, float fragmentSize, float thickness, int requestedIslands, bool sharedBoundaries = false)
+        {
+            regions.AddRange(source);
+            Vector2 extent = Vector2.one * fragmentSize;
+            float minimum = 0f;
+            foreach (Region region in regions)
+            {
+                minimum = Mathf.Min(minimum, region.elevation);
+                foreach (List<FragmentGroundPolygon.Vertex> piece in region.pieces)
+                    foreach (FragmentGroundPolygon.Vertex vertex in piece)
+                        extent = Vector2.Max(extent, new Vector2(Mathf.Abs(vertex.point.x), Mathf.Abs(vertex.point.y)));
+                if (region.template != null) PlacedIslandCount++;
+            }
+            size = new Vector2(Mathf.Ceil(extent.x / fragmentSize) * fragmentSize * 2f,
+                Mathf.Ceil(extent.y / fragmentSize) * fragmentSize * 2f);
+            cellSize = Vector2.one * fragmentSize;
+            bottom = minimum - thickness;
+            foreach (Region region in regions)
+                if (region.template != null) bottom = Mathf.Min(bottom, region.prefabBottom);
+            RequestedIslandCount = requestedIslands;
+            if (!sharedBoundaries) FragmentGroundTopology.BuildBoundaries(regions, Epsilon);
+            BuildPorts(sharedBoundaries);
+        }
+
+        private void BuildPorts(bool chainContacts = false)
+        {
             for (int index = 0; index < regions.Count; index++)
             {
                 Region region = regions[index];
@@ -148,9 +183,84 @@ namespace SurfaceFragments
                 {
                     region.boundaryPaths.Add(new FragmentBoundaryPath { points = new List<Vector3>
                     { new Vector3(edge.start.x, region.elevation, edge.start.y), new Vector3(edge.end.x, region.elevation, edge.end.y) } });
-                    if (edge.neighbor > index) Connect(index, edge.neighbor, edge.start, edge.end);
+                    if (!chainContacts && edge.neighbor > index) Connect(index, edge.neighbor, edge.start, edge.end);
                 }
+                if (chainContacts) BuildContactChains(index);
             }
+        }
+
+        private void BuildContactChains(int owner)
+        {
+            List<Edge> remaining = new List<Edge>();
+            foreach (Edge edge in regions[owner].boundary)
+                if (edge.neighbor > owner) remaining.Add(edge);
+            while (remaining.Count > 0)
+            {
+                Edge first = remaining[0];
+                remaining.RemoveAt(0);
+                List<Vector2> points = new List<Vector2> { first.start, first.end };
+                bool extended = true;
+                while (extended)
+                {
+                    extended = false;
+                    for (int index = 0; index < remaining.Count; index++)
+                    {
+                        Edge next = remaining[index];
+                        if (next.neighbor != first.neighbor) continue;
+                        if (next.start == points[points.Count - 1]) points.Add(next.end);
+                        else if (next.end == points[0]) points.Insert(0, next.start);
+                        else continue;
+                        remaining.RemoveAt(index); extended = true; break;
+                    }
+                }
+                string portId = "Contact_" + connections.Count;
+                // Reveal needs a smooth front, not every sub-fragment contour sample. Keep the exact render/picking border.
+                List<Vector2> revealPath = SimplifyContact(points, cellSize.x * 0.5f);
+                AddPathPort(owner, portId, revealPath);
+                AddPathPort(first.neighbor, portId, revealPath);
+                connections.Add(new FragmentMapConnection { from = NodeId(owner), fromPort = portId,
+                    to = NodeId(first.neighbor), toPort = portId });
+            }
+        }
+
+        private static List<Vector2> SimplifyContact(List<Vector2> points, float tolerance)
+        {
+            bool[] keep = new bool[points.Count];
+            keep[0] = true; keep[points.Count - 1] = true;
+            Stack<Vector2Int> pending = new Stack<Vector2Int>();
+            pending.Push(new Vector2Int(0, points.Count - 1));
+            while (pending.Count > 0)
+            {
+                Vector2Int interval = pending.Pop();
+                Vector2 start = points[interval.x], direction = points[interval.y] - start;
+                float lengthSquared = direction.sqrMagnitude;
+                int farthest = -1;
+                float maximum = tolerance * tolerance;
+                for (int index = interval.x + 1; index < interval.y; index++)
+                {
+                    float t = lengthSquared > 0f ? Mathf.Clamp01(Vector2.Dot(points[index] - start, direction) / lengthSquared) : 0f;
+                    float distance = (points[index] - start - direction * t).sqrMagnitude;
+                    if (distance <= maximum) continue;
+                    maximum = distance; farthest = index;
+                }
+                if (farthest < 0) continue;
+                keep[farthest] = true;
+                pending.Push(new Vector2Int(interval.x, farthest));
+                pending.Push(new Vector2Int(farthest, interval.y));
+            }
+            List<Vector2> result = new List<Vector2>();
+            for (int index = 0; index < points.Count; index++) if (keep[index]) result.Add(points[index]);
+            return result;
+        }
+
+        private void AddPathPort(int owner, string id, List<Vector2> points)
+        {
+            Region region = regions[owner];
+            Matrix4x4 inverse = region.RootMatrix.inverse;
+            FragmentBoundaryPath path = new FragmentBoundaryPath();
+            foreach (Vector2 point in points)
+                path.points.Add(inverse.MultiplyPoint3x4(new Vector3(point.x, region.elevation, point.y)));
+            region.ports.Add(new FragmentIslandPort { id = id, boundary = path });
         }
 
         public string NodeId(int index) => regions[index].id;

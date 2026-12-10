@@ -167,6 +167,70 @@ MonoBehaviour:
   tableColor: {r: 0.09, g: 0.12, b: 0.14, a: 1}
   enemyColor: {r: 0.78, g: 0.2, b: 0.18, a: 1}
   enemyRespawnDelay: 0.75
+--- !u!1 &116317950
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 116317951}
+  - component: {fileID: 116317952}
+  m_Layer: 0
+  m_Name: Island Water (Organic)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &116317951
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116317950}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1342860267}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &116317952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116317950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbe0541f77474b4bbc8d8171a6e01c4f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceFragments.FragmentGroundWater
+  generator: {fileID: 1342860266}
+  viewCamera: {fileID: 554350033}
+  waterShader: {fileID: 4800000, guid: b0029cee82d24b7a91b945c55e7c6758, type: 3}
+  shorelineShader: {fileID: 4800000, guid: 44f3dd55a0254a34a7986e899d2f9aac, type: 3}
+  waterLevel: -1.15
+  oceanPadding: 120
+  meshSpacing: 1.5
+  waveHeight: 0.09
+  waveSpeed: 1.1
+  shallowColor: {r: 0.1, g: 0.55, b: 0.52, a: 0.6}
+  deepColor: {r: 0.03, g: 0.34, b: 0.42, a: 0.9}
+  depthRange: 4
+  refractionStrength: 0.003
+  foamColor: {r: 1, g: 0.98, b: 0.87, a: 1}
+  foamWidth: 0.85
+  surfaceScale: 0.4
+  patternChaos: 0.85
+  waveFoamStrength: 0.6
+  causticStrength: 0.2
+  specularStrength: 0.8
 --- !u!1 &554350030
 GameObject:
   m_ObjectHideFlags: 0
@@ -450,6 +514,179 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 53.821, y: 19.436, z: 60.617}
+--- !u!1 &1342860264
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1342860267}
+  - component: {fileID: 1342860266}
+  - component: {fileID: 1342860265}
+  m_Layer: 0
+  m_Name: Organic Ground Experiment
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1342860265
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1342860264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb645837a6374f9d88cd6fd21e96d3aa, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceFragments.FragmentGroundInteraction
+  generator: {fileID: 1342860266}
+  cameraControls: {fileID: 554350035}
+  outlineShader: {fileID: 4800000, guid: 60974f6f1dc2490bb55efc6395dcd318, type: 3}
+  outlineColor: {r: 0.6, g: 3.4, b: 4, a: 1}
+  outlineIntensity: 3
+  lineWidth: 6
+  outlineRoundingRadius: 1
+--- !u!114 &1342860266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1342860264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14db863a265e6504f9702a9b358f2280, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceFragments.FragmentOrganicGenerator
+  seed: 12345
+  fieldSize: {x: 32, y: 32}
+  regionCount: 36
+  shapeIrregularity: 0.25
+  mapCornerRadius: 2
+  fragmentSize: 0.8
+  baseThickness: 1.6
+  heightLevels: 2
+  heightStep: 1
+  heightChangeChance: 0.25
+  voidHeightThreshold: -2
+  islandCatalog: {fileID: 11400000, guid: 1444f4708163f524795bd1ae9b9bbf9f, type: 2}
+  bevelWidth: 0.2
+  grassColor: {r: 0.27450982, g: 0.5686275, b: 0.07058824, a: 1}
+  soilColor: {r: 0.32, g: 0.21, b: 0.12, a: 1}
+  textureScale: 0.6
+  revealShader: {fileID: 4800000, guid: 62de41505bcaead468a16535c1302c81, type: 3}
+  revealSettings:
+    transitionWidth: 1.2
+    revealChaos: 1
+    scatterDistance: 1.5
+    scatterRotation: 120
+    waveStrength: 0.2
+    revealDuration: 2.5
+  generateOnStart: 1
+  showAllOnStart: 1
+  viewCamera: {fileID: 554350033}
+  organicSettings:
+    seed: 12348
+    regionCount: 10
+    radius: 65
+    sampleSize: 0.65
+    silhouetteVariation: 0.6
+    sizeVariation: 0.55
+    elongation: 0.75
+    bend: 0.16
+    lakeCount: 8
+    lakeRadius: 3
+    minimumLandWidth: 2
+    apronWidth: 2
+    smoothing: 4
+    useCatalogIslandCount: 0
+    minimumIslands: 2
+    maximumIslands: 3
+--- !u!4 &1342860267
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1342860264}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 116317951}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1393666614
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1393666615}
+  - component: {fileID: 1393666616}
+  m_Layer: 0
+  m_Name: Island Water (Frontier)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1393666615
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1393666614}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2079786501}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1393666616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1393666614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbe0541f77474b4bbc8d8171a6e01c4f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceFragments.FragmentGroundWater
+  generator: {fileID: 2079786500}
+  viewCamera: {fileID: 554350033}
+  waterShader: {fileID: 4800000, guid: b0029cee82d24b7a91b945c55e7c6758, type: 3}
+  shorelineShader: {fileID: 4800000, guid: 44f3dd55a0254a34a7986e899d2f9aac, type: 3}
+  waterLevel: -1.15
+  oceanPadding: 120
+  meshSpacing: 1.5
+  waveHeight: 0.09
+  waveSpeed: 1.1
+  shallowColor: {r: 0.1, g: 0.55, b: 0.52, a: 0.6}
+  deepColor: {r: 0.03, g: 0.34, b: 0.42, a: 0.9}
+  depthRange: 4
+  refractionStrength: 0.003
+  foamColor: {r: 1, g: 0.98, b: 0.87, a: 1}
+  foamWidth: 0.85
+  surfaceScale: 0.4
+  patternChaos: 0.85
+  waveFoamStrength: 0.6
+  causticStrength: 0.2
+  specularStrength: 0.8
 --- !u!1 &1524140776
 GameObject:
   m_ObjectHideFlags: 0
@@ -466,7 +703,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1524140777
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -603,7 +840,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1850000002
 Transform:
   m_ObjectHideFlags: 0
@@ -632,13 +869,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SurfaceFragments.FragmentGroundGenerator
   seed: 12345
-  fieldSize: {x: 128, y: 128}
-  regionCount: 32
+  fieldSize: {x: 32, y: 32}
+  regionCount: 16
   shapeIrregularity: 0.25
-  edgeDistortion: 0.13
-  edgeSubdivisions: 6
-  sizeVariation: 0.35
-  coastRoundingRadius: 6
+  mapCornerRadius: 2
   fragmentSize: 0.8
   baseThickness: 1.6
   heightLevels: 2
@@ -680,6 +914,101 @@ MonoBehaviour:
   outlineIntensity: 3
   lineWidth: 6
   outlineRoundingRadius: 1
+--- !u!1 &2079786498
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2079786501}
+  - component: {fileID: 2079786500}
+  - component: {fileID: 2079786499}
+  m_Layer: 0
+  m_Name: Frontier Growth Experiment
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &2079786499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2079786498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb645837a6374f9d88cd6fd21e96d3aa, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceFragments.FragmentGroundInteraction
+  generator: {fileID: 2079786500}
+  cameraControls: {fileID: 554350035}
+  outlineShader: {fileID: 4800000, guid: 60974f6f1dc2490bb55efc6395dcd318, type: 3}
+  outlineColor: {r: 0.6, g: 3.4, b: 4, a: 1}
+  outlineIntensity: 3
+  lineWidth: 6
+  outlineRoundingRadius: 1
+--- !u!114 &2079786500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2079786498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e489da36e45ea4e4b9d77c61c3b72820, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceFragments.FragmentFrontierGenerator
+  seed: 12345
+  fieldSize: {x: 32, y: 32}
+  regionCount: 36
+  shapeIrregularity: 0.25
+  mapCornerRadius: 2
+  fragmentSize: 0.8
+  baseThickness: 1.6
+  heightLevels: 2
+  heightStep: 1
+  heightChangeChance: 0.25
+  voidHeightThreshold: -2
+  islandCatalog: {fileID: 11400000, guid: 1444f4708163f524795bd1ae9b9bbf9f, type: 2}
+  bevelWidth: 0.2
+  grassColor: {r: 0.27450982, g: 0.5686275, b: 0.07058824, a: 1}
+  soilColor: {r: 0.32, g: 0.21, b: 0.12, a: 1}
+  textureScale: 0.6
+  revealShader: {fileID: 4800000, guid: 62de41505bcaead468a16535c1302c81, type: 3}
+  revealSettings:
+    transitionWidth: 1.2
+    revealChaos: 1
+    scatterDistance: 1.5
+    scatterRotation: 120
+    waveStrength: 0.2
+    revealDuration: 2.5
+  generateOnStart: 1
+  showAllOnStart: 1
+  viewCamera: {fileID: 554350033}
+  tileSpan: 20
+  shapeVariation: 0.35
+  customTileChance: 0.2
+--- !u!4 &2079786501
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2079786498}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1393666615}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -690,3 +1019,5 @@ SceneRoots:
   - {fileID: 1752656807}
   - {fileID: 1850000002}
   - {fileID: 1524140778}
+  - {fileID: 2079786501}
+  - {fileID: 1342860267}

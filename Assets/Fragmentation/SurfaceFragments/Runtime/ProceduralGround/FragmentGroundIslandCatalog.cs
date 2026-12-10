@@ -31,20 +31,24 @@ namespace SurfaceFragments
         [SerializeField, Min(0)] private int maximumCount = 2;
         [SerializeField, Tooltip("Platform elevation in generator-local space. Touching procedural regions use this same height.")]
         private float surfaceElevation;
-        [SerializeField, Min(0f), Tooltip("Small cut-off components are transferred to neighboring procedural land, without deleting their area.")]
+        [SerializeField, Min(0f), Tooltip("Small cut-off components are removed at open shores or transferred to larger procedural neighbors. Zero disables area-based cleanup.")]
         private float minimumRemnantArea = 2f;
+        [SerializeField, Min(0f), Tooltip("Thin attachments beside authored islands are removed at open shores or transferred to larger land neighbors. Zero disables width-based cleanup.")]
+        private float minimumRemnantWidth = 2f;
         [SerializeField] private List<Entry> entries = new List<Entry>();
 
         internal int MinimumCount => minimumCount;
         internal int MaximumCount => maximumCount;
         internal float SurfaceElevation => surfaceElevation;
         internal float MinimumRemnantArea => minimumRemnantArea;
+        internal float MinimumRemnantWidth => minimumRemnantWidth;
 
         internal List<Template> ReadTemplates()
         {
             if (minimumCount < 0 || maximumCount < minimumCount || !float.IsFinite(surfaceElevation) ||
-                !float.IsFinite(minimumRemnantArea) || minimumRemnantArea < 0f || maximumCount == int.MaxValue)
-                throw new ArgumentException("Use a valid island count range, finite surface elevation and nonnegative remnant area.");
+                !float.IsFinite(minimumRemnantArea) || minimumRemnantArea < 0f ||
+                !float.IsFinite(minimumRemnantWidth) || minimumRemnantWidth < 0f || maximumCount == int.MaxValue)
+                throw new ArgumentException("Use a valid island count range, finite surface elevation and nonnegative remnant area/width.");
             List<Template> result = new List<Template>();
             HashSet<string> ids = new HashSet<string>(StringComparer.Ordinal);
             foreach (Entry entry in entries)

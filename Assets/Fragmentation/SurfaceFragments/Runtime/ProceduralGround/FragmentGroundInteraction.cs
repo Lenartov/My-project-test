@@ -134,7 +134,8 @@ namespace SurfaceFragments
             {
                 FragmentGroundLayout.Region region = generator.GeneratedLayout.regions[index];
                 Surface surface = new Surface { id = cachedMap.Nodes[index].id,
-                    top = region.elevation, bottom = region.template == null ? bottom : region.prefabBottom };
+                    top = region.elevation, bottom = region.template == null ? bottom :
+                        region.meshPieces != null ? Mathf.Min(bottom, region.prefabBottom) : region.prefabBottom };
                 surface.pieces.AddRange(region.pieces);
                 surface.boundary.AddRange(region.boundary);
                 surfaces.Add(surface);

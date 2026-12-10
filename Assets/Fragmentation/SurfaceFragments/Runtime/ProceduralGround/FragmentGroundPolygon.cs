@@ -86,9 +86,9 @@ namespace SurfaceFragments
             return result;
         }
 
-        public static List<List<Vertex>> Decompose(IReadOnlyList<Vector2> points)
+        public static List<List<Vertex>> Decompose(IReadOnlyList<Vector2> points, float relativeTolerance = 0.000001f)
         {
-            Vector2[] prepared = FragmentIslandFootprint.Prepare(points, out int[] triangles);
+            Vector2[] prepared = FragmentIslandFootprint.Prepare(points, out int[] triangles, relativeTolerance);
             List<Vertex> polygon = Clockwise(prepared);
             bool convex = true;
             for (int index = 0; index < polygon.Count; index++)

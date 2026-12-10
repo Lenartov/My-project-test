@@ -22,6 +22,11 @@ namespace SurfaceFragments
 
         public static Vector2[] Prepare(IReadOnlyList<Vector2> input, out int[] triangles)
         {
+            return Prepare(input, out triangles, 0.000001f);
+        }
+
+        internal static Vector2[] Prepare(IReadOnlyList<Vector2> input, out int[] triangles, float relativeTolerance)
+        {
             if (input.Count < 3) throw new ArgumentException("A footprint needs at least three ordered XZ points.");
             Vector2 minimum = input[0];
             Vector2 maximum = input[0];
@@ -34,7 +39,7 @@ namespace SurfaceFragments
             }
 
             float span = Mathf.Max(maximum.x - minimum.x, maximum.y - minimum.y);
-            float epsilon = Mathf.Max(0.000000000001f, Mathf.Min(maximum.x - minimum.x, maximum.y - minimum.y) * 0.000001f);
+            float epsilon = Mathf.Max(0.000000000001f, Mathf.Min(maximum.x - minimum.x, maximum.y - minimum.y) * relativeTolerance);
             double areaTolerance = epsilon * span;
             List<Vector2> points = new List<Vector2>();
             foreach (Vector2 point in input)

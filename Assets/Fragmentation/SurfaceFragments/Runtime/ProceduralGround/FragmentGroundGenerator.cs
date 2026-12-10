@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 namespace SurfaceFragments
 {
     [DisallowMultipleComponent]
-    public sealed class FragmentGroundGenerator : MonoBehaviour
+    public class FragmentGroundGenerator : MonoBehaviour
     {
         [SerializeField] private int seed = 12345;
         [SerializeField] private Vector2 fieldSize = new Vector2(32f, 24f);
@@ -57,14 +57,14 @@ namespace SurfaceFragments
             get { RequireMap(); return generatedLayout.bottom; }
         }
 
-        private void Start()
+        protected void Start()
         {
             if (generateOnStart && GeneratedMap == null) GenerateField();
         }
 
-        private void OnDestroy() => ReleaseGeneratedField();
+        protected void OnDestroy() => ReleaseGeneratedField();
 
-        public void ValidateSettings()
+        public virtual void ValidateSettings()
         {
             if (!float.IsFinite(mapCornerRadius) || mapCornerRadius < 0f)
                 throw new ArgumentOutOfRangeException(nameof(mapCornerRadius), "Use a finite nonnegative map corner radius.");
@@ -87,7 +87,7 @@ namespace SurfaceFragments
                 throw new ArgumentException("Assign the Surface Fragments/URP Reveal shader.");
         }
 
-        public double EstimateVertices()
+        public virtual double EstimateVertices()
         {
             ValidateSettings();
             double cells = Math.Ceiling((double)fieldSize.x / fragmentSize) * Math.Ceiling((double)fieldSize.y / fragmentSize);
@@ -96,13 +96,24 @@ namespace SurfaceFragments
             return (cells + boundaryCells) * layers * 40d;
         }
 
+        internal int LayoutSeed => seed;
+        internal int LayoutRegionCount => regionCount;
+        internal float LayoutFragmentSize => fragmentSize;
+        internal float LayoutThickness => baseThickness;
+        internal FragmentGroundIslandCatalog LayoutCatalog => islandCatalog;
+
+        internal virtual FragmentGroundLayout CreateLayout()
+        {
+            return new FragmentGroundLayout(seed, fieldSize, fragmentSize, regionCount,
+                shapeIrregularity, heightLevels, heightStep, heightChangeChance, baseThickness, voidHeightThreshold, islandCatalog, mapCornerRadius);
+        }
+
         [ContextMenu("Generate Field (Play Mode)")]
         public void GenerateField()
         {
             RequirePlayMode();
             ValidateSettings();
-            FragmentGroundLayout layout = new FragmentGroundLayout(seed, fieldSize, fragmentSize, regionCount,
-                shapeIrregularity, heightLevels, heightStep, heightChangeChance, baseThickness, voidHeightThreshold, islandCatalog, mapCornerRadius);
+            FragmentGroundLayout layout = CreateLayout();
             GameObject staging = new GameObject("Generated Procedural Ground");
             staging.SetActive(false);
             staging.transform.SetParent(transform, false);
@@ -122,6 +133,9 @@ namespace SurfaceFragments
                 for (int index = 0; index < layout.regions.Count; index++)
                 {
                     FragmentGroundLayout.Region definition = layout.regions[index];
+                    Vector3 meshOrigin = new Vector3(definition.site.x, definition.elevation, definition.site.y);
+                    FragmentRevealGroup group;
+                    GameObject region;
                     if (definition.template != null)
                     {
                         FragmentRevealGroup authored = Instantiate(definition.template.entry.prefab, staging.transform, false);
@@ -132,14 +146,29 @@ namespace SurfaceFragments
                         authored.GetComponent<FragmentIslandPorts>().Configure(definition.ports,
                             definition.template.entry.prefab.GetComponent<FragmentIslandPorts>().Footprint);
                         nodes.Add(new FragmentIslandMap.Node { id = definition.id, island = authored });
-                        continue;
+                        if (definition.meshPieces == null) continue;
+                        group = authored;
+                        // Cancel prefab scale before cancelling rotation, so a nonuniform source root does not shear the apron.
+                        GameObject space = new GameObject("Generated Apron Space");
+                        space.transform.SetParent(authored.transform, false);
+                        Vector3 scale = authored.transform.localScale;
+                        space.transform.localScale = new Vector3(1f / scale.x, 1f / scale.y, 1f / scale.z);
+                        region = new GameObject("Generated Terrain Apron");
+                        region.transform.SetParent(space.transform, false);
+                        region.transform.localPosition = Vector3.up * (definition.elevation - definition.rootHeight);
+                        region.transform.localRotation = Quaternion.Inverse(Quaternion.Euler(0f, definition.yaw, 0f));
                     }
-                    GameObject region = new GameObject(layout.NodeId(index));
-                    region.transform.SetParent(staging.transform, false);
-                    region.transform.localPosition = layout.Center(index);
-                    FragmentRevealGroup group = region.AddComponent<FragmentRevealGroup>();
-                    group.Configure(Array.Empty<FragmentBoundaryPath>(), revealSettings);
-                    FragmentGroundMeshBuilder builder = new FragmentGroundMeshBuilder(layout.Center(index),
+                    else
+                    {
+                        region = new GameObject(layout.NodeId(index));
+                        region.transform.SetParent(staging.transform, false);
+                        region.transform.localPosition = layout.Center(index);
+                        group = region.AddComponent<FragmentRevealGroup>();
+                        group.Configure(Array.Empty<FragmentBoundaryPath>(), revealSettings);
+                        region.AddComponent<FragmentIslandPorts>().Configure(definition.ports);
+                        nodes.Add(new FragmentIslandMap.Node { id = layout.NodeId(index), island = group });
+                    }
+                    FragmentGroundMeshBuilder builder = new FragmentGroundMeshBuilder(meshOrigin,
                         grassColor, soilColor, textureScale);
                     FragmentMeshData data = builder.Build(layout, index, fragmentSize, bevelWidth);
                     resources.Add(data.Mesh);
@@ -150,8 +179,6 @@ namespace SurfaceFragments
                     MeshRenderer renderer = region.GetComponent<MeshRenderer>();
                     renderer.shadowCastingMode = ShadowCastingMode.On;
                     renderer.receiveShadows = true;
-                    region.AddComponent<FragmentIslandPorts>().Configure(definition.ports);
-                    nodes.Add(new FragmentIslandMap.Node { id = layout.NodeId(index), island = group });
                 }
 
                 FragmentIslandMap map = staging.AddComponent<FragmentIslandMap>();
@@ -184,7 +211,7 @@ namespace SurfaceFragments
                 Debug.LogWarning("Placed " + layout.PlacedIslandCount + " of " + layout.RequestedIslandCount +
                     " catalog islands. Check field dimensions, available instances and footprints.", this);
             if (layout.UnmergedRemnants > 0)
-                Debug.LogWarning(layout.UnmergedRemnants + " small land components have no procedural neighbor; their geometry was retained.", this);
+                Debug.LogWarning(layout.UnmergedRemnants + " land remnants have no open shore or suitable larger procedural neighbor; their geometry was retained.", this);
         }
 
         public void OpenRegion(string id, bool immediate = false)
