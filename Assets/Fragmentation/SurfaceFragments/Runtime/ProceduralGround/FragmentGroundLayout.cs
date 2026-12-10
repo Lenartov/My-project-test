@@ -46,7 +46,7 @@ namespace SurfaceFragments
 
         public FragmentGroundLayout(int seed, Vector2 fieldSize, float fragmentSize, int regionCount,
             float shapeIrregularity, int heightLevels, float heightStep, float heightChangeChance, float thickness,
-            float voidHeightThreshold, FragmentGroundIslandCatalog catalog = null)
+            float voidHeightThreshold, FragmentGroundIslandCatalog catalog = null, float mapCornerRadius = 2f)
         {
             size = fieldSize;
             cellSize = new Vector2(size.x / Mathf.CeilToInt(size.x / fragmentSize),
@@ -93,7 +93,19 @@ namespace SurfaceFragments
                 if (sample < heightChangeChance) regions[index].elevation = sign * level * heightStep;
             }
 
-            List<Region> insertions = catalog == null ? new List<Region>() : PlaceIslands(seed, voidHeightThreshold, catalog);
+            List<FragmentGroundPolygon.Vertex> mapBoundary = CreateMapBoundary(mapCornerRadius);
+            if (mapCornerRadius > 0f)
+            {
+                // Only the map envelope is clipped. Keep the original internal separators and sampled heights.
+                foreach (Region region in regions)
+                {
+                    region.polygon = FragmentGroundPolygon.Intersection(region.polygon, mapBoundary);
+                    region.pieces.Clear();
+                    if (region.polygon.Count >= 3) region.pieces.Add(region.polygon);
+                }
+                regions.RemoveAll(region => region.pieces.Count == 0);
+            }
+            List<Region> insertions = catalog == null ? new List<Region>() : PlaceIslands(seed, voidHeightThreshold, catalog, mapBoundary);
             regions.RemoveAll(region => region.elevation <= voidHeightThreshold);
             foreach (Region insertion in insertions)
                 foreach (Region region in regions)
@@ -171,7 +183,33 @@ namespace SurfaceFragments
             } });
         }
 
-        private List<Region> PlaceIslands(int seed, float voidHeightThreshold, FragmentGroundIslandCatalog catalog)
+        private List<FragmentGroundPolygon.Vertex> CreateMapBoundary(float radius)
+        {
+            List<FragmentGroundPolygon.Vertex> boundary = FragmentGroundPolygon.Rectangle(-size * 0.5f, size * 0.5f, -1);
+            radius = Mathf.Min(radius, size.x * 0.5f, size.y * 0.5f);
+            if (radius == 0f) return boundary;
+            const int segments = 8;
+            Vector2 inset = size * 0.5f - Vector2.one * radius;
+            Vector2[] centers = { new Vector2(-inset.x, -inset.y), new Vector2(-inset.x, inset.y),
+                new Vector2(inset.x, inset.y), new Vector2(inset.x, -inset.y) };
+            for (int corner = 0; corner < centers.Length; corner++)
+            {
+                float angle = (-90f - corner * 90f) * Mathf.Deg2Rad;
+                Vector2 previous = centers[corner] + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
+                for (int step = 1; step <= segments; step++)
+                {
+                    angle = (-90f - corner * 90f - step * 90f / segments) * Mathf.Deg2Rad;
+                    Vector2 point = centers[corner] + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
+                    Vector2 normal = FragmentGroundPolygon.Outward(previous, point);
+                    boundary = FragmentGroundPolygon.Clip(boundary, normal, Vector2.Dot(normal, point), -1);
+                    previous = point;
+                }
+            }
+            return boundary;
+        }
+
+        private List<Region> PlaceIslands(int seed, float voidHeightThreshold, FragmentGroundIslandCatalog catalog,
+            List<FragmentGroundPolygon.Vertex> mapBoundary)
         {
             List<FragmentGroundIslandCatalog.Template> templates = catalog.ReadTemplates();
             System.Random random = new System.Random(unchecked(seed * 397 ^ 0x4f1bbcdc));
@@ -211,6 +249,10 @@ namespace SurfaceFragments
                         if (FragmentGroundPolygon.Contains(candidate.polygon, position, Epsilon)) { host = candidate; break; }
                     if (host == null || host.elevation <= voidHeightThreshold) continue;
                     for (int vertex = 0; vertex < outline.Length; vertex++) outline[vertex] += position;
+                    bool insideMap = true;
+                    foreach (Vector2 vertex in outline)
+                        if (!FragmentGroundPolygon.Contains(mapBoundary, vertex, Epsilon)) { insideMap = false; break; }
+                    if (!insideMap) continue;
                     List<List<FragmentGroundPolygon.Vertex>> pieces = FragmentGroundPolygon.Decompose(outline);
                     bool overlaps = false;
                     foreach (Region previous in result)

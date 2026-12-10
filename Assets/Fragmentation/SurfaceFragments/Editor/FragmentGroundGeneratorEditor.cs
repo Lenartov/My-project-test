@@ -16,7 +16,7 @@ namespace SurfaceFragments.Editor
             try
             {
                 double estimate = generator.EstimateVertices();
-                EditorGUILayout.HelpBox("Voronoi ground: Shape Irregularity controls polygon variation; Height Change Chance affects whole regions. Regions at or below Void Height Threshold are omitted; set water height separately. Approximate geometry budget: " + estimate.ToString("N0") +
+                EditorGUILayout.HelpBox("Voronoi ground: Shape Irregularity controls polygon variation; Map Corner Radius rounds only the four outer map corners. Height Change Chance affects whole regions. Regions at or below Void Height Threshold are omitted; set water height separately. Approximate geometry budget: " + estimate.ToString("N0") +
                     " vertices (actual count depends on clipped boundaries). Regenerate after changing parameters.",
                     estimate > 1000000 ? MessageType.Warning : MessageType.Info);
             }

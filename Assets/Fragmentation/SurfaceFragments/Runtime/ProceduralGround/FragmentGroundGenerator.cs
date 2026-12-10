@@ -13,6 +13,8 @@ namespace SurfaceFragments
         [SerializeField, Min(1)] private int regionCount = 12;
         [SerializeField, Range(0f, 1f), Tooltip("Zero gives orderly Voronoi cells; one strongly jitters their seed positions.")]
         private float shapeIrregularity = 0.7f;
+        [SerializeField, Min(0f), Tooltip("Rounds only the four outer map corners in generator-local units. Zero keeps a rectangular map. Lakes and internal tile borders are unchanged.")]
+        private float mapCornerRadius = 2f;
         [SerializeField, Tooltip("Finite positive fragment size. Smaller values increase runtime generation cost and geometry density.")]
         private float fragmentSize = 0.8f;
         [SerializeField, Min(0.001f)] private float baseThickness = 1.6f;
@@ -64,6 +66,8 @@ namespace SurfaceFragments
 
         public void ValidateSettings()
         {
+            if (!float.IsFinite(mapCornerRadius) || mapCornerRadius < 0f)
+                throw new ArgumentOutOfRangeException(nameof(mapCornerRadius), "Use a finite nonnegative map corner radius.");
             if (!float.IsFinite(voidHeightThreshold))
                 throw new ArgumentOutOfRangeException(nameof(voidHeightThreshold), "Use a finite void height threshold.");
             if (!float.IsFinite(fieldSize.x) || !float.IsFinite(fieldSize.y) || fieldSize.x <= 0f || fieldSize.y <= 0f ||
@@ -98,7 +102,7 @@ namespace SurfaceFragments
             RequirePlayMode();
             ValidateSettings();
             FragmentGroundLayout layout = new FragmentGroundLayout(seed, fieldSize, fragmentSize, regionCount,
-                shapeIrregularity, heightLevels, heightStep, heightChangeChance, baseThickness, voidHeightThreshold, islandCatalog);
+                shapeIrregularity, heightLevels, heightStep, heightChangeChance, baseThickness, voidHeightThreshold, islandCatalog, mapCornerRadius);
             GameObject staging = new GameObject("Generated Procedural Ground");
             staging.SetActive(false);
             staging.transform.SetParent(transform, false);

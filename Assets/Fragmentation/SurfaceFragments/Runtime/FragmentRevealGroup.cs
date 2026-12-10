@@ -75,6 +75,10 @@ namespace SurfaceFragments
             List<Vector4> nextLocal = new List<Vector4>();
             FragmentBoundaryPath.Pack(boundaryPaths, Matrix4x4.identity, oldLocal);
             FragmentBoundaryPath.Pack(replacement, Matrix4x4.identity, nextLocal);
+            bool geometryChanged = oldLocal.Count != nextLocal.Count;
+            if (!geometryChanged)
+                for (int index = 0; index < oldLocal.Count; index++)
+                    geometryChanged |= oldLocal[index] != nextLocal[index];
             float front = (maximumDistance + Mathf.Max(0.001f, settings.transitionWidth) + 2f * Mathf.Max(0f, settings.revealChaos)) * appliedProgress;
             heldFronts = preserve ? FragmentRevealFrontMemory.Remap(oldLocal, heldFronts, nextLocal, front, appliedProgress) : new List<Vector2>();
             boundaryPaths = replacement;
@@ -82,7 +86,7 @@ namespace SurfaceFragments
             bufferDirty = true;
 
             dirty = true;
-            rangeDirty = true;
+            rangeDirty |= geometryChanged;
         }
 
         internal void SetRevealRangeSupport(IReadOnlyList<Vector4> localSegments)
@@ -300,7 +304,9 @@ namespace SurfaceFragments
                 }
 
                 bufferDirty = false;
-                rangeDirty = true;
+                // Coverage values change without moving the boundary. Keep its expensive spatial range.
+                rangeDirty |= changed;
+                dirty = true;
             }
 
             foreach (FragmentRevealRenderer renderer in renderers)

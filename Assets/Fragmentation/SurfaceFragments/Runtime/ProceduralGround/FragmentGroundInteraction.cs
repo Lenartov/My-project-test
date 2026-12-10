@@ -18,7 +18,6 @@ namespace SurfaceFragments
             public readonly List<FragmentGroundLayout.Edge> boundary = new List<FragmentGroundLayout.Edge>();
             public float top;
             public float bottom;
-            public Mesh depthMesh;
             public Mesh lineMesh;
         }
 
@@ -28,15 +27,16 @@ namespace SurfaceFragments
         [SerializeField, ColorUsage(true, true)] private Color outlineColor = new Color(0.15f, 0.85f, 1f, 1f);
         [SerializeField, Min(0f)] private float outlineIntensity = 2f;
         [SerializeField, Min(0.1f)] private float lineWidth = 4f;
+        [SerializeField, Min(0f), Tooltip("Smoothing distance along the perimeter in generator-local units. Larger values remove small spikes and round the whole outline; 0 keeps exact corners.")]
+        private float outlineRoundingRadius = 2f;
 
         private readonly List<Surface> surfaces = new List<Surface>();
         private FragmentIslandMap cachedMap;
         private Camera viewCamera;
         private GameObject highlightRoot;
-        private MeshFilter depthFilter;
         private MeshFilter lineFilter;
-        private Material depthMaterial;
         private Material lineMaterial;
+        private float cachedRoundingRadius;
         private Vector2 pressPosition;
         private int pressedRegion = -1;
         private int hoveredRegion = -1;
@@ -47,17 +47,10 @@ namespace SurfaceFragments
             if (generator == null || cameraControls == null || outlineShader == null)
                 throw new InvalidOperationException("Assign the ground generator, camera controls and hover outline shader.");
             viewCamera = cameraControls.GetComponent<Camera>();
-            depthMaterial = new Material(outlineShader) { name = "Ground Hover Depth", renderQueue = 3000 };
-            depthMaterial.SetFloat("_ZWrite", 1f);
-            depthMaterial.SetFloat("_ColorMask", 0f);
-            depthMaterial.SetFloat("_Cull", (float)CullMode.Back);
-            depthMaterial.SetFloat("_LineWidth", 0f);
             lineMaterial = new Material(outlineShader) { name = "Ground Hover Lines", renderQueue = 3001 };
-            // Draw after opaque terrain; a colorless solid hides the hovered prism's own rear edges.
             highlightRoot = new GameObject("Ground Hover Outline");
             highlightRoot.transform.SetParent(generator.transform, false);
             highlightRoot.SetActive(false);
-            depthFilter = CreateRenderer("Occlusion", depthMaterial);
             lineFilter = CreateRenderer("Contour", lineMaterial);
         }
 
@@ -77,6 +70,7 @@ namespace SurfaceFragments
         private void LateUpdate()
         {
             if (!ReferenceEquals(cachedMap, generator.GeneratedMap)) RebuildSurfaces();
+            else if (cachedMap != null && cachedRoundingRadius != outlineRoundingRadius) RebuildOutlines();
             Mouse mouse = Mouse.current;
             if (cachedMap == null || mouse == null || !Application.isFocused || !cameraControls.isActiveAndEnabled)
             {
@@ -119,7 +113,6 @@ namespace SurfaceFragments
             {
                 if (hoveredRegion != region)
                 {
-                    depthFilter.sharedMesh = surfaces[region].depthMesh;
                     lineFilter.sharedMesh = surfaces[region].lineMesh;
                 }
                 lineMaterial.SetColor("_Color", outlineColor);
@@ -144,9 +137,20 @@ namespace SurfaceFragments
                     top = region.elevation, bottom = region.template == null ? bottom : region.prefabBottom };
                 surface.pieces.AddRange(region.pieces);
                 surface.boundary.AddRange(region.boundary);
-                BuildMeshes(surface);
                 surfaces.Add(surface);
             }
+            RebuildOutlines();
+        }
+
+        private void RebuildOutlines()
+        {
+            foreach (Surface surface in surfaces)
+            {
+                if (surface.lineMesh != null) DestroyOwned(surface.lineMesh);
+                BuildOutline(surface, outlineRoundingRadius, generator.GeneratedLayout.Epsilon * 4f);
+            }
+            cachedRoundingRadius = outlineRoundingRadius;
+            hoveredRegion = -1;
         }
 
         private int PickRegion(Ray ray)
@@ -191,66 +195,192 @@ namespace SurfaceFragments
             return false;
         }
 
-        private static void BuildMeshes(Surface surface)
+        private static void BuildOutline(Surface surface, float radius, float epsilon)
         {
-            List<Vector3> solid = new List<Vector3>();
-            List<int> triangles = new List<int>();
-            foreach (List<FragmentGroundPolygon.Vertex> piece in surface.pieces)
-            {
-                int first = solid.Count;
-                int count = piece.Count;
-                foreach (FragmentGroundPolygon.Vertex vertex in piece) solid.Add(new Vector3(vertex.point.x, surface.top, vertex.point.y));
-                foreach (FragmentGroundPolygon.Vertex vertex in piece) solid.Add(new Vector3(vertex.point.x, surface.bottom, vertex.point.y));
-                for (int index = 1; index + 1 < count; index++)
-                {
-                    AddTriangle(triangles, first, first + index, first + index + 1);
-                    AddTriangle(triangles, first + count, first + count + index + 1, first + count + index);
-                }
-            }
             List<Vector3> lines = new List<Vector3>();
             List<Vector3> otherEnds = new List<Vector3>();
             List<Vector2> sides = new List<Vector2>();
             List<int> lineIndices = new List<int>();
-            List<Vector2> corners = new List<Vector2>();
-            foreach (FragmentGroundLayout.Edge edge in surface.boundary)
+            foreach (List<Vector2> loop in TracePerimeters(surface, epsilon))
             {
-                int first = solid.Count;
-                Vector3 a = new Vector3(edge.start.x, surface.top, edge.start.y);
-                Vector3 b = new Vector3(edge.end.x, surface.top, edge.end.y);
-                Vector3 lowA = new Vector3(edge.start.x, surface.bottom, edge.start.y);
-                Vector3 lowB = new Vector3(edge.end.x, surface.bottom, edge.end.y);
-                solid.Add(a);
-                solid.Add(b);
-                solid.Add(lowA);
-                solid.Add(lowB);
-                AddTriangle(triangles, first + 2, first + 3, first + 1);
-                AddTriangle(triangles, first + 2, first + 1, first);
-                AddEdge(a, b, lines, otherEnds, sides, lineIndices);
-                AddEdge(lowA, lowB, lines, otherEnds, sides, lineIndices);
-                bool duplicate = false;
-                foreach (Vector2 corner in corners)
-                    if ((corner - edge.start).sqrMagnitude < 0.00000001f) { duplicate = true; break; }
-                if (!duplicate)
+                List<Vector2> rounded = SmoothPerimeter(loop, radius, epsilon);
+                for (int index = 0; index < rounded.Count; index++)
                 {
-                    corners.Add(edge.start);
-                    bool straight = false;
-                    foreach (FragmentGroundLayout.Edge previous in surface.boundary)
-                        if ((previous.end - edge.start).sqrMagnitude < 0.00000001f &&
-                            Vector2.Dot((previous.end - previous.start).normalized, (edge.end - edge.start).normalized) > 0.999999f)
-                        { straight = true; break; }
-                    if (!straight) AddEdge(a, lowA, lines, otherEnds, sides, lineIndices);
+                    Vector2 a = rounded[index];
+                    Vector2 b = rounded[(index + 1) % rounded.Count];
+                    if ((a - b).sqrMagnitude <= epsilon * epsilon) continue;
+                    AddEdge(new Vector3(a.x, surface.top, a.y), new Vector3(b.x, surface.top, b.y),
+                        lines, otherEnds, sides, lineIndices);
                 }
             }
-            surface.depthMesh = new Mesh { name = surface.id + " Hover Depth",
-                indexFormat = solid.Count > ushort.MaxValue ? IndexFormat.UInt32 : IndexFormat.UInt16 };
-            surface.depthMesh.SetVertices(solid);
-            surface.depthMesh.SetTriangles(triangles, 0);
-            surface.lineMesh = new Mesh { name = surface.id + " Hover Edges",
+            surface.lineMesh = new Mesh { name = surface.id + " Hover Top Outline",
                 indexFormat = lines.Count > ushort.MaxValue ? IndexFormat.UInt32 : IndexFormat.UInt16 };
             surface.lineMesh.SetVertices(lines);
             surface.lineMesh.SetUVs(0, otherEnds);
             surface.lineMesh.SetUVs(1, sides);
             surface.lineMesh.SetTriangles(lineIndices, 0);
+        }
+
+        private static List<Vector2> SmoothPerimeter(List<Vector2> loop, float radius, float epsilon)
+        {
+            if (radius <= epsilon) return loop;
+            // Resampling by distance makes the filter independent of short source edges.
+            // A fixed display budget keeps stronger rounding from adding geometry.
+            const int sampleCount = 192;
+            double perimeter = 0d;
+            double[] lengths = new double[loop.Count];
+            for (int index = 0; index < loop.Count; index++)
+            {
+                lengths[index] = Vector2.Distance(loop[index], loop[(index + 1) % loop.Count]);
+                perimeter += lengths[index];
+            }
+            double[] sampleX = new double[sampleCount];
+            double[] sampleY = new double[sampleCount];
+            double centerX = 0d;
+            double centerY = 0d;
+            int edge = 0;
+            double traversed = 0d;
+            for (int index = 0; index < sampleCount; index++)
+            {
+                double distance = perimeter * index / sampleCount;
+                while (edge + 1 < loop.Count && distance > traversed + lengths[edge])
+                {
+                    traversed += lengths[edge];
+                    edge++;
+                }
+                double t = (distance - traversed) / lengths[edge];
+                Vector2 a = loop[edge];
+                Vector2 b = loop[(edge + 1) % loop.Count];
+                sampleX[index] = a.x + ((double)b.x - a.x) * t;
+                sampleY[index] = a.y + ((double)b.y - a.y) * t;
+                centerX += sampleX[index] / sampleCount;
+                centerY += sampleY[index] / sampleCount;
+            }
+            for (int index = 0; index < sampleCount; index++)
+            {
+                sampleX[index] -= centerX;
+                sampleY[index] -= centerY;
+            }
+
+            double concentration = perimeter / (2d * Math.PI * radius);
+            concentration *= concentration;
+            double[] weights = new double[sampleCount];
+            for (int index = 0; index < sampleCount; index++)
+            {
+                double cosine = Math.Cos(2d * Math.PI * index / sampleCount);
+                if (concentration >= 1d)
+                {
+                    weights[index] = Math.Exp(concentration * (cosine - 1d));
+                }
+                else
+                {
+                    // Remove the constant kernel term and factor out its scale. At very large
+                    // radii this approaches the first harmonic instead of collapsing numerically.
+                    double x = concentration * cosine;
+                    weights[index] = Math.Abs(x) < 0.001d
+                        ? cosine * (1d + x * (0.5d + x * (1d / 6d + x / 24d)))
+                        : (Math.Exp(x) - 1d) / concentration;
+                }
+            }
+            double[] smoothX = new double[sampleCount];
+            double[] smoothY = new double[sampleCount];
+            for (int index = 0; index < sampleCount; index++)
+                for (int offset = 0; offset < sampleCount; offset++)
+                {
+                    int source = index + offset;
+                    if (source >= sampleCount) source -= sampleCount;
+                    smoothX[index] += weights[offset] * sampleX[source];
+                    smoothY[index] += weights[offset] * sampleY[source];
+                }
+
+            double originalArea = 0d;
+            for (int index = 0; index < loop.Count; index++)
+            {
+                Vector2 a = loop[index];
+                Vector2 b = loop[(index + 1) % loop.Count];
+                originalArea += ((double)a.x - centerX) * ((double)b.y - centerY) -
+                    ((double)b.x - centerX) * ((double)a.y - centerY);
+            }
+            double smoothArea = 0d;
+            for (int index = 0; index < sampleCount; index++)
+            {
+                int next = (index + 1) % sampleCount;
+                smoothArea += smoothX[index] * smoothY[next] - smoothX[next] * smoothY[index];
+            }
+            double scale = Math.Sqrt(Math.Abs(originalArea / smoothArea));
+            List<Vector2> result = new List<Vector2>(sampleCount);
+            for (int index = 0; index < sampleCount; index++)
+                result.Add(new Vector2((float)(centerX + smoothX[index] * scale), (float)(centerY + smoothY[index] * scale)));
+            return result;
+        }
+
+        private static List<List<Vector2>> TracePerimeters(Surface surface, float epsilon)
+        {
+            List<Vector2> vertices = new List<Vector2>();
+            List<Vector2Int> edges = new List<Vector2Int>();
+            foreach (FragmentGroundLayout.Edge edge in surface.boundary)
+            {
+                int start = WeldOutlineVertex(vertices, edge.start, epsilon);
+                int end = WeldOutlineVertex(vertices, edge.end, epsilon);
+                if (start != end) edges.Add(new Vector2Int(start, end));
+            }
+            List<List<Vector2>> loops = new List<List<Vector2>>();
+            bool[] visited = new bool[edges.Count];
+            for (int start = 0; start < edges.Count; start++)
+            {
+                if (visited[start]) continue;
+                List<Vector2> loop = new List<Vector2>();
+                int current = start;
+                do
+                {
+                    visited[current] = true;
+                    Vector2Int edge = edges[current];
+                    loop.Add(vertices[edge.x]);
+                    Vector2 incoming = (vertices[edge.y] - vertices[edge.x]).normalized;
+                    int next = -1;
+                    float bestTurn = float.PositiveInfinity;
+                    for (int index = 0; index < edges.Count; index++)
+                    {
+                        if (edges[index].x != edge.y || visited[index] && index != start) continue;
+                        Vector2 outgoing = (vertices[edges[index].y] - vertices[edges[index].x]).normalized;
+                        float turn = Mathf.Atan2(incoming.x * outgoing.y - incoming.y * outgoing.x, Vector2.Dot(incoming, outgoing));
+                        if (turn < bestTurn) { bestTurn = turn; next = index; }
+                    }
+                    if (next < 0) throw new InvalidOperationException("Hover perimeter must be closed: " + surface.id);
+                    current = next;
+                }
+                while (current != start);
+                bool simplified = true;
+                while (simplified && loop.Count > 3)
+                {
+                    simplified = false;
+                    for (int index = 0; index < loop.Count; index++)
+                    {
+                        Vector2 a = loop[(index + loop.Count - 1) % loop.Count];
+                        Vector2 b = loop[index];
+                        Vector2 c = loop[(index + 1) % loop.Count];
+                        Vector2 incoming = b - a;
+                        Vector2 outgoing = c - b;
+                        if (Vector2.Dot(incoming, outgoing) <= 0f) continue;
+                        float distance = Mathf.Abs(incoming.x * outgoing.y - incoming.y * outgoing.x) / (c - a).magnitude;
+                        if (distance > epsilon) continue;
+                        loop.RemoveAt(index);
+                        simplified = true;
+                        break;
+                    }
+                }
+                if (loop.Count >= 3) loops.Add(loop);
+            }
+            return loops;
+        }
+
+        private static int WeldOutlineVertex(List<Vector2> vertices, Vector2 point, float epsilon)
+        {
+            // Weld only display vertices; terrain boundaries and picking retain their original coordinates.
+            for (int index = 0; index < vertices.Count; index++)
+                if ((vertices[index] - point).sqrMagnitude <= epsilon * epsilon) return index;
+            vertices.Add(point);
+            return vertices.Count - 1;
         }
 
         private static void AddEdge(Vector3 start, Vector3 end, List<Vector3> vertices, List<Vector3> otherEnds,
@@ -296,7 +426,6 @@ namespace SurfaceFragments
         {
             foreach (Surface surface in surfaces)
             {
-                DestroyOwned(surface.depthMesh);
                 DestroyOwned(surface.lineMesh);
             }
             surfaces.Clear();
@@ -308,7 +437,6 @@ namespace SurfaceFragments
             CancelPointer();
             ReleaseSurfaces();
             if (highlightRoot != null) DestroyOwned(highlightRoot);
-            if (depthMaterial != null) DestroyOwned(depthMaterial);
             if (lineMaterial != null) DestroyOwned(lineMaterial);
         }
 

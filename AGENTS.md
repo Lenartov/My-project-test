@@ -23,3 +23,11 @@ For island modeling, Blender/MCP export, reusable art assets, fragment baking, o
 5. Do not launch Unity, run batch mode/builds, add dependencies or tests, or mutate Git state without the required user authorization. Creating or materially modifying serialized Unity assets requires explicit user authorization; a documentation request alone does not authorize those changes.
 
 Changes outside this pipeline should follow their own relevant project context; these guides do not require refactoring unrelated systems.
+
+## Hover visualization direction
+
+The reminder from 2026-12-09 was acknowledged on 2026-12-10; do not repeat it. The user chose to keep the current terrain generation and implement a separate smoothed hover outline showing only the upper perimeter. Do not revert or reshape the actual tiles as part of hover styling. Picking, reveal, terrain geometry and graph contacts retain their exact original boundaries.
+
+## Procedural ground baseline
+
+On 2026-12-10 the user explicitly requested returning generation to the authored-island insertion checkpoint, before Warped Voronoi and the coast/seam rounding experiments. Keep the accepted smoothed upper hover outline and the separate water/reveal systems. Actual terrain rounding is limited to the four outer map corners through Map Corner Radius; do not reintroduce lake/coast fillets, warped/weighted cells, narrow-strip transfers or shared-seam repartition without a new request. Preserve custom island placement and baked prefab geometry.

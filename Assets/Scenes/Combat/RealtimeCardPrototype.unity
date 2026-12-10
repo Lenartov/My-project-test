@@ -210,7 +210,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -634,7 +634,11 @@ MonoBehaviour:
   seed: 12345
   fieldSize: {x: 128, y: 128}
   regionCount: 32
-  shapeIrregularity: 1
+  shapeIrregularity: 0.25
+  edgeDistortion: 0.13
+  edgeSubdivisions: 6
+  sizeVariation: 0.35
+  coastRoundingRadius: 6
   fragmentSize: 0.8
   baseThickness: 1.6
   heightLevels: 2
@@ -643,7 +647,7 @@ MonoBehaviour:
   voidHeightThreshold: -2
   islandCatalog: {fileID: 11400000, guid: 1444f4708163f524795bd1ae9b9bbf9f, type: 2}
   bevelWidth: 0.2
-  grassColor: {r: 0.3, g: 0.48, b: 0.18, a: 1}
+  grassColor: {r: 0.27450982, g: 0.5686275, b: 0.07058824, a: 1}
   soilColor: {r: 0.32, g: 0.21, b: 0.12, a: 1}
   textureScale: 0.6
   revealShader: {fileID: 4800000, guid: 62de41505bcaead468a16535c1302c81, type: 3}
@@ -675,6 +679,7 @@ MonoBehaviour:
   outlineColor: {r: 0.6, g: 3.4, b: 4, a: 1}
   outlineIntensity: 3
   lineWidth: 6
+  outlineRoundingRadius: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
