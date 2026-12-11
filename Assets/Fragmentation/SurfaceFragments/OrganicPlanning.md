@@ -2,6 +2,8 @@
 
 The organic generator now uses the same plan in the **2D preview and runtime 3D terrain**. `Organic Ground Experiment` is enabled in `Assets/Scenes/Combat/RealtimeCardPrototype.unity`. Both older scene generator setups remain disabled and available for comparison.
 
+For grass/soil appearance, editable material assets and matching the baked Forest palette, see [GroundMaterials.md](GroundMaterials.md).
+
 ## Open and use
 
 - Select **Organic Ground Experiment** and click **Open Organic Map Plan (2D)**. This copies its Organic Settings and Island Catalog into the planning window. Opening from an older generator copies only its Seed, Region Count and Island Catalog.

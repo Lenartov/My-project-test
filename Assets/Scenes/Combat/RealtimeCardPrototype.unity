@@ -209,7 +209,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cbe0541f77474b4bbc8d8171a6e01c4f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SurfaceFragments.FragmentGroundWater
   generator: {fileID: 1342860266}
   viewCamera: {fileID: 554350033}
@@ -542,7 +542,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fb645837a6374f9d88cd6fd21e96d3aa, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SurfaceFragments.FragmentGroundInteraction
   generator: {fileID: 1342860266}
   cameraControls: {fileID: 554350035}
@@ -561,14 +561,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 14db863a265e6504f9702a9b358f2280, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SurfaceFragments.FragmentOrganicGenerator
   seed: 12345
   fieldSize: {x: 32, y: 32}
   regionCount: 36
   shapeIrregularity: 0.25
   mapCornerRadius: 2
-  fragmentSize: 0.8
+  fragmentSize: 1
   baseThickness: 1.6
   heightLevels: 2
   heightStep: 1
@@ -576,6 +576,8 @@ MonoBehaviour:
   voidHeightThreshold: -2
   islandCatalog: {fileID: 11400000, guid: 1444f4708163f524795bd1ae9b9bbf9f, type: 2}
   bevelWidth: 0.2
+  grassMaterial: {fileID: 2100000, guid: e6a1d1264e9a2b7469f2cab451e3b0c5, type: 2}
+  soilMaterial: {fileID: 2100000, guid: 16288ed9addfe3d40903d373fb0d92ef, type: 2}
   grassColor: {r: 0.27450982, g: 0.5686275, b: 0.07058824, a: 1}
   soilColor: {r: 0.32, g: 0.21, b: 0.12, a: 1}
   textureScale: 0.6
@@ -592,18 +594,18 @@ MonoBehaviour:
   viewCamera: {fileID: 554350033}
   organicSettings:
     seed: 12348
-    regionCount: 10
+    regionCount: 30
     radius: 65
     sampleSize: 0.65
     silhouetteVariation: 0.6
     sizeVariation: 0.55
     elongation: 0.75
     bend: 0.16
-    lakeCount: 8
-    lakeRadius: 3
+    lakeCount: 5
+    lakeRadius: 10
     minimumLandWidth: 2
     apronWidth: 2
-    smoothing: 4
+    smoothing: 30
     useCatalogIslandCount: 0
     minimumIslands: 2
     maximumIslands: 3
@@ -665,7 +667,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cbe0541f77474b4bbc8d8171a6e01c4f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SurfaceFragments.FragmentGroundWater
   generator: {fileID: 2079786500}
   viewCamera: {fileID: 554350033}
@@ -881,6 +883,8 @@ MonoBehaviour:
   voidHeightThreshold: -2
   islandCatalog: {fileID: 11400000, guid: 1444f4708163f524795bd1ae9b9bbf9f, type: 2}
   bevelWidth: 0.2
+  grassMaterial: {fileID: 0}
+  soilMaterial: {fileID: 0}
   grassColor: {r: 0.27450982, g: 0.5686275, b: 0.07058824, a: 1}
   soilColor: {r: 0.32, g: 0.21, b: 0.12, a: 1}
   textureScale: 0.6
@@ -942,7 +946,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fb645837a6374f9d88cd6fd21e96d3aa, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SurfaceFragments.FragmentGroundInteraction
   generator: {fileID: 2079786500}
   cameraControls: {fileID: 554350035}
@@ -961,7 +965,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e489da36e45ea4e4b9d77c61c3b72820, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SurfaceFragments.FragmentFrontierGenerator
   seed: 12345
   fieldSize: {x: 32, y: 32}
@@ -976,6 +980,8 @@ MonoBehaviour:
   voidHeightThreshold: -2
   islandCatalog: {fileID: 11400000, guid: 1444f4708163f524795bd1ae9b9bbf9f, type: 2}
   bevelWidth: 0.2
+  grassMaterial: {fileID: 0}
+  soilMaterial: {fileID: 0}
   grassColor: {r: 0.27450982, g: 0.5686275, b: 0.07058824, a: 1}
   soilColor: {r: 0.32, g: 0.21, b: 0.12, a: 1}
   textureScale: 0.6

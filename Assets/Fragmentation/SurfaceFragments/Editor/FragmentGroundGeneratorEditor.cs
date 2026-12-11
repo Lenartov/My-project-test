@@ -14,21 +14,18 @@ namespace SurfaceFragments.Editor
             if (GUILayout.Button("Open Organic Map Plan (2D)")) FragmentOrganicPlanWindow.Open(generator);
             bool frontier = generator is FragmentFrontierGenerator;
             bool organic = generator is FragmentOrganicGenerator;
-            if (organic)
-            {
-                serializedObject.Update();
-                DrawPropertiesExcluding(serializedObject, "m_Script", "seed", "regionCount", "fieldSize", "shapeIrregularity", "mapCornerRadius",
-                    "heightLevels", "heightStep", "heightChangeChance", "voidHeightThreshold");
-                serializedObject.ApplyModifiedProperties();
-            }
-            else if (frontier)
-            {
-                serializedObject.Update();
-                DrawPropertiesExcluding(serializedObject, "m_Script", "fieldSize", "shapeIrregularity", "mapCornerRadius",
-                    "heightLevels", "heightStep", "heightChangeChance", "voidHeightThreshold");
-                serializedObject.ApplyModifiedProperties();
-            }
-            else DrawDefaultInspector();
+            serializedObject.Update();
+            List<string> excluded = new List<string> { "m_Script" };
+            if (organic || frontier) excluded.AddRange(new[] { "fieldSize", "shapeIrregularity", "mapCornerRadius",
+                "heightLevels", "heightStep", "heightChangeChance", "voidHeightThreshold" });
+            if (organic) excluded.AddRange(new[] { "seed", "regionCount" });
+            bool materialPalette = serializedObject.FindProperty("grassMaterial").objectReferenceValue != null &&
+                serializedObject.FindProperty("soilMaterial").objectReferenceValue != null;
+            if (materialPalette) excluded.AddRange(new[] { "grassColor", "soilColor" });
+            DrawPropertiesExcluding(serializedObject, excluded.ToArray());
+            serializedObject.ApplyModifiedProperties();
+            if (materialPalette)
+                EditorGUILayout.HelpBox("Grass Material and Soil Material control color and lighting. Edit those assets for live appearance changes; regenerate after replacing either material reference.", MessageType.Info);
             bool valid = true;
             try
             {

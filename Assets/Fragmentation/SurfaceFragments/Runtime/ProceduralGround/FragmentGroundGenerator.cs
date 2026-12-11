@@ -26,6 +26,9 @@ namespace SurfaceFragments
         private float voidHeightThreshold = -0.6f;
         [SerializeField] private FragmentGroundIslandCatalog islandCatalog;
         [SerializeField, Min(0f)] private float bevelWidth = 0.12f;
+        [SerializeField, Tooltip("Assign both materials to control terrain appearance through persistent material assets. Use Surface Fragments/URP Reveal.")]
+        private Material grassMaterial;
+        [SerializeField] private Material soilMaterial;
         [SerializeField] private Color grassColor = new Color(0.3f, 0.48f, 0.18f);
         [SerializeField] private Color soilColor = new Color(0.32f, 0.21f, 0.12f);
         [SerializeField, Min(0.001f)] private float textureScale = 0.6f;
@@ -66,6 +69,10 @@ namespace SurfaceFragments
 
         public virtual void ValidateSettings()
         {
+            if ((grassMaterial == null) != (soilMaterial == null))
+                throw new ArgumentException("Assign both Grass Material and Soil Material, or leave both empty for legacy vertex colors.");
+            if (grassMaterial != null && (grassMaterial.shader.name != "Surface Fragments/URP Reveal" || soilMaterial.shader.name != "Surface Fragments/URP Reveal"))
+                throw new ArgumentException("Ground materials must use the Surface Fragments/URP Reveal shader to support animation.");
             if (!float.IsFinite(mapCornerRadius) || mapCornerRadius < 0f)
                 throw new ArgumentOutOfRangeException(nameof(mapCornerRadius), "Use a finite nonnegative map corner radius.");
             if (!float.IsFinite(voidHeightThreshold))
@@ -122,13 +129,19 @@ namespace SurfaceFragments
             int vertices = 0;
             try
             {
-                Texture2D texture = CreateGroundTexture();
-                resources.Add(texture);
-                Material material = new Material(revealShader) { name = "Procedural Ground Reveal" };
-                resources.Add(material);
-                material.SetTexture("_BaseMap", texture);
-                material.SetColor("_BaseColor", Color.white);
-                Material[] materials = { material };
+                bool useMaterialPalette = grassMaterial != null;
+                Material[] materials;
+                if (useMaterialPalette) materials = new[] { grassMaterial, soilMaterial };
+                else
+                {
+                    Texture2D texture = CreateGroundTexture();
+                    resources.Add(texture);
+                    Material material = new Material(revealShader) { name = "Procedural Ground Reveal" };
+                    resources.Add(material);
+                    material.SetTexture("_BaseMap", texture);
+                    material.SetColor("_BaseColor", Color.white);
+                    materials = new[] { material };
+                }
                 List<FragmentIslandMap.Node> nodes = new List<FragmentIslandMap.Node>();
                 for (int index = 0; index < layout.regions.Count; index++)
                 {
@@ -169,7 +182,7 @@ namespace SurfaceFragments
                         nodes.Add(new FragmentIslandMap.Node { id = layout.NodeId(index), island = group });
                     }
                     FragmentGroundMeshBuilder builder = new FragmentGroundMeshBuilder(meshOrigin,
-                        grassColor, soilColor, textureScale);
+                        grassColor, soilColor, textureScale, useMaterialPalette);
                     FragmentMeshData data = builder.Build(layout, index, fragmentSize, bevelWidth);
                     resources.Add(data.Mesh);
                     resources.Add(data);

@@ -10,6 +10,7 @@ namespace SurfaceFragments
         {
             public List<Vector3> points;
             public Color color;
+            public int material;
         }
 
         private struct GridPolygon
@@ -31,21 +32,25 @@ namespace SurfaceFragments
         private readonly List<Vector3> vertexCenters = new List<Vector3>();
         private readonly List<Vector2> metadata = new List<Vector2>();
         private readonly List<int> indices = new List<int>();
+        private readonly List<int> soilIndices = new List<int>();
         private readonly List<Vector3> centers = new List<Vector3>();
         private readonly Vector3 origin;
         private readonly Color grass;
         private readonly Color soil;
         private readonly float textureScale;
+        private readonly bool useMaterialPalette;
         private Vector3 center;
         private float random;
         private float maximumRadius;
 
-        public FragmentGroundMeshBuilder(Vector3 origin, Color grass, Color soil, float textureScale)
+        public FragmentGroundMeshBuilder(Vector3 origin, Color grass, Color soil, float textureScale, bool useMaterialPalette = false)
         {
             this.origin = origin;
-            this.grass = grass;
-            this.soil = soil;
+            // Inspector colors are sRGB; mesh COLOR attributes reach a Linear shader without automatic conversion.
+            this.grass = QualitySettings.activeColorSpace == ColorSpace.Linear ? grass.linear : grass;
+            this.soil = QualitySettings.activeColorSpace == ColorSpace.Linear ? soil.linear : soil;
             this.textureScale = textureScale;
+            this.useMaterialPalette = useMaterialPalette;
         }
 
         public FragmentMeshData Build(FragmentGroundLayout layout, int regionIndex, float fragmentSize, float bevel)
@@ -111,7 +116,9 @@ namespace SurfaceFragments
             mesh.SetUVs(0, uv);
             mesh.SetUVs(1, vertexCenters);
             mesh.SetUVs(2, metadata);
+            mesh.subMeshCount = useMaterialPalette ? 2 : 1;
             mesh.SetTriangles(indices, 0);
+            if (useMaterialPalette) mesh.SetTriangles(soilIndices, 1);
             mesh.RecalculateBounds();
             FragmentMeshData data = ScriptableObject.CreateInstance<FragmentMeshData>();
             data.name = mesh.name + " Data";
@@ -208,11 +215,11 @@ namespace SurfaceFragments
             for (int edge = 0; edge < polygon.Count; edge++)
             {
                 int next = (edge + 1) % polygon.Count;
-                faces.Add(new Face { points = new List<Vector3> { bottom[edge], bottom[next], top[next], top[edge] }, color = soil });
+                faces.Add(new Face { points = new List<Vector3> { bottom[edge], bottom[next], top[next], top[edge] }, color = soil, material = 1 });
             }
-            faces.Add(new Face { points = top, color = surface ? grass : soil });
+            faces.Add(new Face { points = top, color = surface ? grass : soil, material = surface ? 0 : 1 });
             bottom.Reverse();
-            faces.Add(new Face { points = bottom, color = soil });
+            faces.Add(new Face { points = bottom, color = soil, material = 1 });
             return faces;
         }
 
@@ -251,7 +258,7 @@ namespace SurfaceFragments
                     previous = current;
                     previousDistance = distance;
                 }
-                if (clipped.Count >= 3) result.Add(new Face { points = clipped, color = face.color });
+                if (clipped.Count >= 3) result.Add(new Face { points = clipped, color = face.color, material = face.material });
             }
             if (cap.Count >= 3)
             {
@@ -275,12 +282,13 @@ namespace SurfaceFragments
             if (normal.sqrMagnitude == 0f) return;
             normal.Normalize();
             int first = vertices.Count;
-            foreach (Vector3 position in face.points) AddVertex(position, normal, face.color);
+            foreach (Vector3 position in face.points) AddVertex(position, normal, useMaterialPalette ? Color.white : face.color);
+            List<int> faceIndices = useMaterialPalette && face.material == 1 ? soilIndices : indices;
             for (int index = 1; index + 1 < face.points.Count; index++)
             {
-                indices.Add(first);
-                indices.Add(first + index);
-                indices.Add(first + index + 1);
+                faceIndices.Add(first);
+                faceIndices.Add(first + index);
+                faceIndices.Add(first + index + 1);
             }
         }
 

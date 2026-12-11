@@ -5,6 +5,14 @@ Shader "Surface Fragments/URP Reveal"
         _BaseMap ("Base Map", 2D) = "white" {}
         _BaseColor ("Base Color", Color) = (1, 1, 1, 1)
         _Cutoff ("Alpha Cutoff", Range(0, 1)) = 0
+        [HDR] _EmissionColor ("Emission Color", Color) = (0, 0, 0, 1)
+        [Header(Physically Based Lighting)]
+        [Toggle(_PBR_LIGHTING)] _PBRLighting ("Enable PBR Lighting", Float) = 0
+        _Metallic ("Metallic (PBR)", Range(0, 1)) = 0
+        _Smoothness ("Smoothness (PBR)", Range(0, 1)) = 0.25
+        _Occlusion ("Ambient Occlusion", Range(0, 1)) = 1
+        [ToggleOff] _SpecularHighlights ("Specular Highlights (PBR)", Float) = 1
+        [ToggleOff] _EnvironmentReflections ("Environment Reflections (PBR)", Float) = 1
         _RevealProgress ("Reveal Progress", Range(0, 1)) = 1
         _ScatterDistance ("Scatter Distance", Float) = 2
         _ScatterRotation ("Scatter Rotation (Radians)", Float) = 2
@@ -31,6 +39,13 @@ Shader "Surface Fragments/URP Reveal"
         CBUFFER_START(UnityPerMaterial)
             float4 _BaseMap_ST;
             half4 _BaseColor;
+            half4 _EmissionColor;
+            half _PBRLighting;
+            half _Metallic;
+            half _Smoothness;
+            half _Occlusion;
+            half _SpecularHighlights;
+            half _EnvironmentReflections;
             float _Cutoff;
             float _RevealProgress;
             float _ScatterDistance;
@@ -150,6 +165,12 @@ Shader "Surface Fragments/URP Reveal"
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fog
+            #pragma shader_feature_local_fragment _PBR_LIGHTING
+            #pragma shader_feature_local_fragment _SPECULARHIGHLIGHTS_OFF
+            #pragma shader_feature_local_fragment _ENVIRONMENTREFLECTIONS_OFF
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_ATLAS
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
             struct Varyings
@@ -198,14 +219,35 @@ Shader "Surface Fragments/URP Reveal"
                 half3 normalWS = normalize(input.normalWS) * IS_FRONT_VFACE(frontFace, 1.0h, -1.0h);
                 InputData inputData = (InputData)0;
                 inputData.positionWS = input.positionWS;
+                inputData.positionCS = input.positionCS;
+                inputData.normalWS = normalWS;
+                inputData.viewDirectionWS = GetWorldSpaceNormalizeViewDir(input.positionWS);
+                inputData.bakedGI = max(SampleSH(normalWS), 0.0h);
+                inputData.vertexLighting = input.vertexLighting;
+                inputData.shadowMask = half4(1.0h, 1.0h, 1.0h, 1.0h);
                 inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);
                 half4 shadowMask = half4(1.0h, 1.0h, 1.0h, 1.0h);
                 float4 shadowCoord = TransformWorldToShadowCoord(input.positionWS);
                 #if defined(_MAIN_LIGHT_SHADOWS_SCREEN)
                     shadowCoord = ComputeScreenPos(TransformWorldToHClip(input.positionWS));
                 #endif
+                inputData.shadowCoord = shadowCoord;
+                half4 surface = SurfaceColor(input.uv, input.color, input.revealInterior.y);
+                clip(surface.a - _Cutoff);
+                #if defined(_PBR_LIGHTING)
+                    SurfaceData surfaceData = (SurfaceData)0;
+                    surfaceData.albedo = surface.rgb;
+                    surfaceData.metallic = _Metallic;
+                    surfaceData.smoothness = _Smoothness;
+                    surfaceData.normalTS = half3(0.0h, 0.0h, 1.0h);
+                    surfaceData.occlusion = _Occlusion;
+                    surfaceData.emission = _EmissionColor.rgb;
+                    surfaceData.alpha = 1.0h;
+                    half4 color = UniversalFragmentPBR(inputData, surfaceData);
+                    return half4(MixFog(color.rgb, input.fogFactor), 1.0h);
+                #else
                 Light mainLight = GetMainLight(shadowCoord, input.positionWS, shadowMask);
-                half3 lighting = max(SampleSH(normalWS), 0.0h) + DirectLight(mainLight, normalWS) + input.vertexLighting;
+                half3 lighting = inputData.bakedGI * _Occlusion + DirectLight(mainLight, normalWS) + input.vertexLighting;
                 #if defined(_ADDITIONAL_LIGHTS)
                     uint pixelLightCount = GetAdditionalLightsCount();
                     #if USE_CLUSTER_LIGHT_LOOP
@@ -221,9 +263,8 @@ Shader "Surface Fragments/URP Reveal"
                         lighting += DirectLight(light, normalWS);
                     LIGHT_LOOP_END
                 #endif
-                half4 surface = SurfaceColor(input.uv, input.color, input.revealInterior.y);
-                clip(surface.a - _Cutoff);
-                return half4(MixFog(surface.rgb * lighting, input.fogFactor), 1.0h);
+                return half4(MixFog(surface.rgb * lighting + _EmissionColor.rgb, input.fogFactor), 1.0h);
+                #endif
             }
             ENDHLSL
         }
