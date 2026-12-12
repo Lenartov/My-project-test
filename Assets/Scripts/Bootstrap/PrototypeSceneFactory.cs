@@ -54,13 +54,16 @@ namespace RealtimeCardPrototype
             light.transform.rotation = Quaternion.Euler(52f, -35f, 0f);
         }
 
-        public static void EnsureActivityTimeController()
+        public static PlayerActivityTimeController EnsureActivityTimeController()
         {
-            if (Object.FindFirstObjectByType<PlayerActivityTimeController>() == null)
+            PlayerActivityTimeController controller = Object.FindFirstObjectByType<PlayerActivityTimeController>();
+            if (controller == null)
             {
                 GameObject timeObject = new GameObject("Player Activity Time Controller");
-                timeObject.AddComponent<PlayerActivityTimeController>();
+                controller = timeObject.AddComponent<PlayerActivityTimeController>();
             }
+
+            return controller;
         }
 
         public static void CreateTable(string name, Color color)

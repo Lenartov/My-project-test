@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace RealtimeCardPrototype
 {
@@ -18,6 +19,9 @@ namespace RealtimeCardPrototype
         private static readonly int ColorId = Shader.PropertyToID("_Color");
         private readonly Renderer[] powerOutlineRenderers = new Renderer[4];
         private Renderer[] modelRenderers;
+        private Renderer[] shadowRenderers;
+        private ShadowCastingMode[] originalShadowModes;
+        private bool shadowCastingEnabled = true;
         private CardMotionEffects motionEffects;
         private CardFaceLabels faceLabels;
         private Color baseBodyColor = Color.white;
@@ -138,6 +142,28 @@ namespace RealtimeCardPrototype
         internal void SetEffectLabelVisible(bool visible)
         {
             faceLabels.SetEffectVisible(visible);
+        }
+
+        internal void SetShadowCasting(bool enabled)
+        {
+            if (shadowCastingEnabled == enabled) return;
+
+            if (shadowRenderers == null)
+            {
+                shadowRenderers = GetComponentsInChildren<Renderer>(true);
+                originalShadowModes = new ShadowCastingMode[shadowRenderers.Length];
+                for (int i = 0; i < shadowRenderers.Length; i++)
+                    originalShadowModes[i] = shadowRenderers[i].shadowCastingMode;
+            }
+
+            for (int i = 0; i < shadowRenderers.Length; i++)
+            {
+                Renderer renderer = shadowRenderers[i];
+                if (renderer != null)
+                    renderer.shadowCastingMode = enabled ? originalShadowModes[i] : ShadowCastingMode.Off;
+            }
+
+            shadowCastingEnabled = enabled;
         }
 
         internal void ReleaseMotionEffects()

@@ -32,7 +32,7 @@ namespace RealtimeCardPrototype
         private static float lastPierceTime;
         private static float lastPowerChargeTime;
 
-        internal static void Initialize(GameObject host)
+        internal static void Initialize(GameObject host, bool playBattleMusic)
         {
             source = host.AddComponent<AudioSource>();
             source.playOnAwake = false;
@@ -55,6 +55,8 @@ namespace RealtimeCardPrototype
             powerPlacement = Resources.Load<AudioClip>(ResourceFolder + "PowerPlacement");
             powerCharge = Resources.Load<AudioClip>(ResourceFolder + "PowerCharge");
             placeholder = Resources.Load<AudioClip>(ResourceFolder + "Placeholder");
+
+            if (!playBattleMusic) return;
 
             GameObject musicObject = new GameObject("Battle Music");
             musicObject.transform.SetParent(host.transform, false);

@@ -103,8 +103,8 @@ namespace SurfaceFragments
                 if (click)
                 {
                     string id = surfaces[region].id;
-                    if (cachedMap.CanCloseIsland(id)) cachedMap.CloseIsland(id);
-                    else if (cachedMap.CanOpenIsland(id)) generator.OpenRegion(id);
+                    if (cachedMap.GetVisibility(id) == FragmentMapVisibility.Preview && cachedMap.CanOpenIsland(id))
+                        generator.OpenRegion(id);
                 }
             }
 

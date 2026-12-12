@@ -246,7 +246,7 @@ GameObject:
   - component: {fileID: 554350035}
   m_Layer: 0
   m_Name: Camera
-  m_TagString: Untagged
+  m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -525,6 +525,7 @@ GameObject:
   - component: {fileID: 1342860267}
   - component: {fileID: 1342860266}
   - component: {fileID: 1342860265}
+  - component: {fileID: 1342860268}
   m_Layer: 0
   m_Name: Organic Ground Experiment
   m_TagString: Untagged
@@ -588,9 +589,9 @@ MonoBehaviour:
     scatterDistance: 1.5
     scatterRotation: 120
     waveStrength: 0.2
-    revealDuration: 2.5
+    revealDuration: 1.25
   generateOnStart: 1
-  showAllOnStart: 1
+  showAllOnStart: 0
   viewCamera: {fileID: 554350033}
   organicSettings:
     seed: 12348
@@ -625,6 +626,33 @@ Transform:
   - {fileID: 116317951}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1342860268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1342860264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d311d768e7f6497281b7d5d59c34b0ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RealtimeCardPrototype.IslandExplorationBootstrap
+  minimumMonsters: 2
+  maximumMonsters: 4
+  monsterHealth: 8
+  monsterColor: {r: 0.38, g: 1, b: 0.3, a: 1}
+  monsterHurtColor: {r: 1, g: 0.12, b: 0.08, a: 1}
+  battleDistance: 15
+  minimumBattleDistance: 11
+  maximumBattleDistance: 19
+  handCameraDistance: 3.6
+  cameraPanLimit: 2.5
+  cameraRotationLimit: 8
+  cameraTransitionSeconds: 0.8
+  cameraReturnSeconds: 1
+  playBattleMusic: 0
+  castCardShadowsOnField: 1
 --- !u!1 &1393666614
 GameObject:
   m_ObjectHideFlags: 0

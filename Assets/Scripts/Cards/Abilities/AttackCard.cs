@@ -28,12 +28,26 @@ namespace RealtimeCardPrototype
         private bool isDragging;
         private bool hasBeenPlayed;
         private bool isPlayable = true;
+        private bool usesCameraHand;
+        private bool returningToHand;
+        private bool aligningToGround;
+        private bool descendingFromHand;
+        private bool castShadowsOnField;
+        private float handHover;
+        private Quaternion groundRotation;
+        private RigidbodyConstraints fieldConstraints;
+        private CollisionDetectionMode fieldCollisionMode;
+        private bool fieldColliderIsTrigger;
         private readonly HashSet<int> appliedPowerSources = new HashSet<int>();
         private int powerStacks;
         private const int MaxPowerStacks = 3;
         private const float PowerPerStack = 0.5f;
+        private const float GroundContactTolerance = 0.035f;
+        private const float HandDescentSpeed = 1.25f;
 
         public bool IsDragging => isDragging;
+        internal bool CanPickFromHand => !hasBeenPlayed && !isDragging && !returningToHand;
+        internal BoxCollider HandCollider => cardView.Collider;
         public int ManaCost => manaCost;
         private float PowerMultiplier => 1f + powerStacks * PowerPerStack;
         public Transform Transform => transform;
@@ -71,7 +85,7 @@ namespace RealtimeCardPrototype
 
         private void FixedUpdate()
         {
-            if (hasBeenPlayed || !isDragging)
+            if (hasBeenPlayed || usesCameraHand && !isDragging)
             {
                 return;
             }
@@ -80,16 +94,38 @@ namespace RealtimeCardPrototype
 
             if (isDragging)
             {
-                Vector3 nextPosition = Vector3.Lerp(body.position, targetPosition, 1f - Mathf.Exp(-followSharpness * Time.fixedDeltaTime));
-                Vector3 stepVelocity = (nextPosition - previousPosition) / Time.fixedDeltaTime;
+                bool reachedField = usesCameraHand && !aligningToGround &&
+                    Mathf.Abs(previousPosition.y - dragPlaneHeight) <= GroundContactTolerance;
+                if (reachedField) descendingFromHand = false;
+
+                float motionDelta = descendingFromHand ? Time.fixedDeltaTime * HandDescentSpeed : Time.fixedDeltaTime;
+                Vector3 nextPosition = Vector3.Lerp(previousPosition, targetPosition,
+                    1f - Mathf.Exp(-followSharpness * motionDelta));
+                Vector3 stepVelocity = (nextPosition - previousPosition) / motionDelta;
 
                 if (stepVelocity.magnitude > maxDragSpeed)
                 {
                     stepVelocity = stepVelocity.normalized * maxDragSpeed;
-                    nextPosition = previousPosition + stepVelocity * Time.fixedDeltaTime;
+                    nextPosition = previousPosition + stepVelocity * motionDelta;
                 }
 
                 body.MovePosition(nextPosition);
+                if (aligningToGround)
+                {
+                    Quaternion nextRotation = Quaternion.Slerp(body.rotation, groundRotation,
+                        1f - Mathf.Exp(-22f * motionDelta));
+                    if (Quaternion.Angle(nextRotation, groundRotation) < 1f)
+                    {
+                        nextRotation = groundRotation;
+                        body.constraints = fieldConstraints & ~RigidbodyConstraints.FreezePositionY;
+                        aligningToGround = false;
+                    }
+                    body.MoveRotation(nextRotation);
+                }
+                if (castShadowsOnField)
+                {
+                    cardView.SetShadowCasting(reachedField);
+                }
                 smoothedVelocity = Vector3.Lerp(smoothedVelocity, stepVelocity, 0.75f);
             }
             else
@@ -105,7 +141,7 @@ namespace RealtimeCardPrototype
 
         private void OnMouseDown()
         {
-            if (hasBeenPlayed || !isPlayable)
+            if (usesCameraHand || hasBeenPlayed || !isPlayable)
             {
                 return;
             }
@@ -115,7 +151,7 @@ namespace RealtimeCardPrototype
 
         private void OnMouseUp()
         {
-            if (hasBeenPlayed)
+            if (usesCameraHand || hasBeenPlayed)
             {
                 return;
             }
@@ -131,7 +167,8 @@ namespace RealtimeCardPrototype
             }
 
             EnemyDummyCard enemy = collision.collider.GetComponentInParent<EnemyDummyCard>();
-            if (enemy == null || smoothedVelocity.magnitude < hitProfile.minSpeedForHit)
+            IslandMonster islandMonster = collision.collider.GetComponentInParent<IslandMonster>();
+            if ((enemy == null && islandMonster == null) || smoothedVelocity.magnitude < hitProfile.minSpeedForHit)
             {
                 return;
             }
@@ -147,7 +184,9 @@ namespace RealtimeCardPrototype
             hasBeenPlayed = true;
             CardHitProfile boostedProfile = hitProfile;
             boostedProfile.damage *= PowerMultiplier;
-            DamageResult hit = enemy.ReceiveHit(boostedProfile, lastPosition, smoothedVelocity, contact.point);
+            DamageResult hit = islandMonster != null
+                ? islandMonster.ReceiveHit(boostedProfile, lastPosition, smoothedVelocity, contact.point)
+                : enemy.ReceiveHit(boostedProfile, lastPosition, smoothedVelocity, contact.point);
             if (hit.Damage > 0f)
             {
                 cardView.ReleaseMotionEffects();
@@ -163,15 +202,59 @@ namespace RealtimeCardPrototype
             handPosition = position;
             handRotation = rotation;
 
-            if (!isDragging && !hasBeenPlayed)
+            if (isDragging || hasBeenPlayed) return;
+
+            if (returningToHand)
             {
-                transform.SetPositionAndRotation(position, rotation);
+                float blend = 1f - Mathf.Exp(-returnSharpness * Time.unscaledDeltaTime);
+                Vector3 nextPosition = Vector3.Lerp(transform.position, position, blend);
+                Quaternion nextRotation = Quaternion.Slerp(transform.rotation, rotation, blend);
+                if ((nextPosition - position).sqrMagnitude > 0.0025f ||
+                    Quaternion.Angle(nextRotation, rotation) > 1f)
+                {
+                    transform.SetPositionAndRotation(nextPosition, nextRotation);
+                    return;
+                }
+                returningToHand = false;
             }
+
+            transform.SetPositionAndRotation(position, rotation);
         }
 
         public void ConfigureProfile(CardHitProfile profile)
         {
             hitProfile = profile;
+        }
+
+        internal void ConfigureCameraHand(float height, bool castShadowsOnField)
+        {
+            dragPlaneHeight = height;
+            usesCameraHand = true;
+            this.castShadowsOnField = castShadowsOnField;
+            fieldConstraints = body.constraints;
+            fieldCollisionMode = body.collisionDetectionMode;
+            fieldColliderIsTrigger = cardView.Collider.isTrigger;
+            SetHandPhysics();
+        }
+
+        internal float UpdateHandHover(bool hovered)
+        {
+            float target = hovered ? 1f : 0f;
+            handHover = Mathf.MoveTowards(handHover, target, 9f * Time.unscaledDeltaTime);
+            return Mathf.SmoothStep(0f, 1f, handHover);
+        }
+
+        internal bool TryBeginCameraDrag()
+        {
+            if (!usesCameraHand || !CanPickFromHand || !isPlayable) return false;
+            handHover = 0f;
+            BeginDrag();
+            return true;
+        }
+
+        internal void EndCameraDrag()
+        {
+            if (usesCameraHand && !hasBeenPlayed) EndDrag();
         }
 
         public void ConfigureManaCost(int cost)
@@ -211,16 +294,47 @@ namespace RealtimeCardPrototype
         {
             mainCamera = Camera.main;
             isDragging = true;
+            if (usesCameraHand)
+            {
+                returningToHand = false;
+                descendingFromHand = true;
+                cardView.Collider.isTrigger = fieldColliderIsTrigger;
+                body.isKinematic = false;
+                body.collisionDetectionMode = fieldCollisionMode;
+                body.constraints = fieldConstraints & ~(RigidbodyConstraints.FreezePositionY |
+                    RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ);
+                Vector3 forward = Vector3.ProjectOnPlane(transform.forward, Vector3.up);
+                groundRotation = forward.sqrMagnitude > 0.001f ? Quaternion.LookRotation(forward) : Quaternion.identity;
+                aligningToGround = true;
+            }
             targetPosition = ReadPointerWorldPosition();
+            smoothedVelocity = Vector3.zero;
             body.linearVelocity = Vector3.zero;
             body.angularVelocity = Vector3.zero;
         }
 
         private void EndDrag()
         {
+            if (!isDragging) return;
             isDragging = false;
             body.linearVelocity = Vector3.zero;
             body.angularVelocity = Vector3.zero;
+            if (usesCameraHand)
+            {
+                aligningToGround = false;
+                descendingFromHand = false;
+                returningToHand = true;
+                SetHandPhysics();
+            }
+        }
+
+        private void SetHandPhysics()
+        {
+            body.collisionDetectionMode = CollisionDetectionMode.Discrete;
+            body.isKinematic = true;
+            body.constraints = fieldConstraints;
+            cardView.Collider.isTrigger = true;
+            cardView.SetShadowCasting(false);
         }
 
         private Vector3 ReadPointerWorldPosition()

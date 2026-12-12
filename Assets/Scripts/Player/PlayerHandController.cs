@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace RealtimeCardPrototype
 {
@@ -52,8 +53,13 @@ namespace RealtimeCardPrototype
         private PlayerHandLayout handLayout;
         private PlayerHudView hudView;
         private PlayerCardFactory cardFactory;
+        private float cardDragPlaneHeight = 0.18f;
+        private bool castCardShadowsOnField;
+        private AttackCard hoveredCard;
+        private AttackCard draggedCameraCard;
 
         public Vector3 TargetPoint => handLayout.TargetPoint;
+        internal bool PlayBattleMusic { get; set; } = true;
 
         public void ConfigureDeckCounts(
             int normal,
@@ -94,6 +100,26 @@ namespace RealtimeCardPrototype
             manaState = new PlayerManaState(maxMana, startingMana, manaRegenInterval);
         }
 
+        internal void ConfigureCameraHand(
+            Camera camera,
+            float distance,
+            Vector2 size,
+            float dragPlaneHeight,
+            bool castShadowsOnField)
+        {
+            cardDragPlaneHeight = dragPlaneHeight;
+            castCardShadowsOnField = castShadowsOnField;
+            handLayout = new PlayerHandLayout(camera, distance, size);
+            cardFactory = new PlayerCardFactory(
+                handLayout.Center,
+                size,
+                TrySpendMana,
+                AddManaRegenIntervalReduction,
+                RemoveManaRegenIntervalReduction,
+                AddMaxManaBonus,
+                RemoveMaxManaBonus);
+        }
+
         private void Awake()
         {
             manaState = new PlayerManaState(maxMana, startingMana, manaRegenInterval);
@@ -113,7 +139,7 @@ namespace RealtimeCardPrototype
         {
             CombatTargetRegistry.SetPlayer(this);
             deck = new CardDeckRuntime(CreateStartingDeck());
-            CardCombatAudio.Initialize(gameObject);
+            CardCombatAudio.Initialize(gameObject, PlayBattleMusic);
             hudView = new PlayerHudView(transform, HandleAdvanceButtonClicked);
             hudView.Create();
             SpawnInitialHand();
@@ -129,9 +155,63 @@ namespace RealtimeCardPrototype
             RefreshHud();
         }
 
+        private void LateUpdate()
+        {
+            if (!handLayout.IsCameraAligned || cards.Count == 0) return;
+            UpdateCameraHandPointer();
+            handLayout.ApplyCameraSlots(cards, hoveredCard);
+            Physics.SyncTransforms();
+        }
+
+        internal bool IsPointerOverCameraHand(Vector2 pointer)
+        {
+            return handLayout.IsCameraAligned && handLayout.PickCameraCard(cards, pointer, hoveredCard) != null;
+        }
+
+        private void UpdateCameraHandPointer()
+        {
+            bool leftHeld = Input.GetMouseButton(0);
+            if (draggedCameraCard != null)
+            {
+                if (leftHeld && Application.isFocused && draggedCameraCard.IsDragging) return;
+                draggedCameraCard.EndCameraDrag();
+                draggedCameraCard = null;
+            }
+
+            bool pressed = Input.GetMouseButtonDown(0);
+            bool overUi = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+            hoveredCard = Application.isFocused && !overUi && (!leftHeld || pressed)
+                ? handLayout.PickCameraCard(cards, Input.mousePosition, hoveredCard)
+                : null;
+
+            if (pressed && hoveredCard != null && hoveredCard.TryBeginCameraDrag())
+            {
+                draggedCameraCard = hoveredCard;
+                hoveredCard = null;
+            }
+        }
+
         private void OnDestroy()
         {
             CombatTargetRegistry.ClearPlayer(this);
+            ClearHand();
+        }
+
+        public void ClearHand()
+        {
+            foreach (IHandCard card in cards)
+            {
+                if (card is not Component component || component == null) continue;
+                card.LeftHand -= HandleCardLeftHand;
+                card.Played -= HandleCardPlayed;
+                Destroy(component.gameObject);
+            }
+
+            cards.Clear();
+            cardDefinitions.Clear();
+            returningCards.Clear();
+            hoveredCard = null;
+            draggedCameraCard = null;
         }
 
         public void SpawnInitialHand()
@@ -306,6 +386,10 @@ namespace RealtimeCardPrototype
         private IHandCard CreateHandCard(CardDefinition definition)
         {
             IHandCard card = cardFactory.Create(definition);
+            if (handLayout.IsCameraAligned && card is AttackCard attackCard)
+            {
+                attackCard.ConfigureCameraHand(cardDragPlaneHeight, castCardShadowsOnField);
+            }
             if (card is FieldStructureCard fieldCard)
             {
                 fieldCard.RefundMana = RefundMana;
@@ -368,7 +452,7 @@ namespace RealtimeCardPrototype
 
         private void ReflowHand(bool snap = false)
         {
-            handLayout.Apply(cards, snap);
+            if (!handLayout.IsCameraAligned) handLayout.Apply(cards, snap);
         }
 
         private void RefreshHud()
