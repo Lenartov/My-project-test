@@ -98,6 +98,7 @@ namespace RealtimeCardPrototype
                     Mathf.Abs(previousPosition.y - dragPlaneHeight) <= GroundContactTolerance;
                 if (reachedField) descendingFromHand = false;
 
+                // Speed up the descent while keeping the hit speed on the normal gameplay scale.
                 float motionDelta = descendingFromHand ? Time.fixedDeltaTime * HandDescentSpeed : Time.fixedDeltaTime;
                 Vector3 nextPosition = Vector3.Lerp(previousPosition, targetPosition,
                     1f - Mathf.Exp(-followSharpness * motionDelta));
