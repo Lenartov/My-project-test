@@ -16,6 +16,7 @@ namespace RealtimeCardPrototype
         [SerializeField, Min(1)] private int minimumMonsters = 2;
         [SerializeField, Min(1)] private int maximumMonsters = 4;
         [SerializeField, Min(1)] private int monsterHealth = 8;
+        [SerializeField, Min(1)] private int monsterHealthMultiplier = 5;
         [SerializeField] private Color monsterColor = new Color(0.38f, 1f, 0.3f);
         [SerializeField] private Color monsterHurtColor = new Color(1f, 0.12f, 0.08f);
 
@@ -136,11 +137,11 @@ namespace RealtimeCardPrototype
             yield return MoveCameraTo(battleCameraPosition, strategicCameraRotation, cameraTransitionSeconds);
 
             SetupHand();
-            SpawnMonsters(id);
+            SpawnMonsters();
             activityTimeController = PrototypeSceneFactory.EnsureActivityTimeController();
             phase = EncounterPhase.Fighting;
             battleCameraController.enabled = true;
-            prompt.text = "DRAG A CARD INTO A MONSTER";
+            prompt.text = string.Empty;
         }
 
         private void SetupHand()
@@ -150,6 +151,7 @@ namespace RealtimeCardPrototype
             int heavy = OverworldDeckState.GetActiveCardCount("heavy");
             if (normal + heavy == 0) { normal = 5; heavy = 3; }
             playerHand.ConfigureMana(5, 5);
+            playerHand.ConfigureHealth(20);
             playerHand.PlayBattleMusic = playBattleMusic;
             playerHand.ConfigureDeckCounts(normal, heavy, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5);
             playerHand.ConfigureCameraHand(
@@ -160,26 +162,29 @@ namespace RealtimeCardPrototype
                 castCardShadowsOnField);
         }
 
-        private void SpawnMonsters(string id)
+        private void SpawnMonsters()
         {
             int count = random.Next(minimumMonsters, maximumMonsters + 1);
-            Transform tile = map.Nodes[FindNodeIndex(id)].island.transform;
+            Vector3 right = Vector3.ProjectOnPlane(viewCamera.transform.right, Vector3.up).normalized;
+            Vector3 forward = Vector3.Cross(right, Vector3.up);
+            const float diameter = 1.1f;
+            const float spacing = 1.55f;
             for (int index = 0; index < count; index++)
             {
-                Vector2 offset = count == 1 ? Vector2.zero : new Vector2(
-                    (float)random.NextDouble() * 3.2f - 1.6f,
-                    (float)random.NextDouble() * 2.8f - 1.4f);
+                float lateral = (index - (count - 1) * 0.5f) * spacing;
+                float depth = count == 1 ? 0f : (float)random.NextDouble() * 1.4f - 0.7f;
                 GameObject monsterObject = GameObject.CreatePrimitive(PrimitiveType.Sphere);
                 monsterObject.name = $"Island Monster {index + 1}";
-                monsterObject.transform.position = new Vector3(tile.position.x + offset.x, battleCenter.y + 0.55f, tile.position.z + offset.y);
-                monsterObject.transform.localScale = Vector3.one * 1.1f;
+                monsterObject.transform.position = battleCenter + right * lateral + forward * depth + Vector3.up * (diameter * 0.5f);
+                monsterObject.transform.localScale = Vector3.one * diameter;
                 Renderer renderer = monsterObject.GetComponent<Renderer>();
                 renderer.sharedMaterial = PrototypeMaterials.Create(monsterColor, 0.24f);
                 Rigidbody body = monsterObject.AddComponent<Rigidbody>();
                 body.isKinematic = true;
                 body.useGravity = false;
                 IslandMonster monster = monsterObject.AddComponent<IslandMonster>();
-                monster.Configure(monsterHealth, monsterColor, monsterHurtColor);
+                monster.Configure(monsterHealth * monsterHealthMultiplier, monsterColor, monsterHurtColor,
+                    viewCamera, handCameraDistance, 1.5f + index * 0.7f);
                 monster.Died += HandleMonsterDied;
                 activeMonsters.Add(monster);
             }

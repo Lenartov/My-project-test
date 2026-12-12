@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -10,17 +9,21 @@ namespace RealtimeCardPrototype
         private const float DamageFlashFadeSpeed = 0.75f;
 
         private readonly Transform parent;
-        private readonly Action advanceTimers;
         private Text deckStatusText;
+        private ManaCrystalGraphic manaRing;
+        private Text manaValue;
+        private ManaOrbGraphic manaOrb;
+        private int displayedMana = -1;
+        private PlayerHealthBar healthBar;
         private Text playerHealthText;
+        private float displayedHealth = -1f;
         private Text damageWindowText;
         private Image damageFlashImage;
         private float damageFlashAlpha;
 
-        public PlayerHudView(Transform parent, Action advanceTimers)
+        public PlayerHudView(Transform parent)
         {
             this.parent = parent;
-            this.advanceTimers = advanceTimers;
         }
 
         public void Create()
@@ -40,10 +43,10 @@ namespace RealtimeCardPrototype
             canvasObject.AddComponent<GraphicRaycaster>();
 
             deckStatusText = CreateStatusText(canvasObject.transform);
-            playerHealthText = CreatePlayerHealthText(canvasObject.transform);
             damageWindowText = CreateDamageWindowText(canvasObject.transform);
-            CreateAdvanceButton(canvasObject.transform);
+            CreateManaIndicator(canvasObject.transform);
             damageFlashImage = CreateDamageFlash(canvasObject.transform);
+            CreateHealthBar(canvasObject.transform);
         }
 
         public void RefreshDeck(CardDeckRuntime deck, PlayerManaState mana, int handCount, int maxHandSize, float nextDrawSeconds)
@@ -53,16 +56,27 @@ namespace RealtimeCardPrototype
                 return;
             }
 
+            manaRing.SetProgress(mana.RegenProgress, mana.IsFull);
+            manaOrb.SetMana(mana.CurrentMana, mana.EffectiveMaxMana);
+            if (displayedMana != mana.CurrentMana)
+            {
+                displayedMana = mana.CurrentMana;
+                manaValue.text = displayedMana.ToString();
+            }
+            manaValue.color = mana.IsFull ? new Color(1f, 0.9f, 0.42f) : Color.white;
+
             string drawLabel = handCount >= maxHandSize ? "hand full" : $"{nextDrawSeconds:0.0}s";
-            deckStatusText.text = $"Mana {mana.CurrentMana}/{mana.EffectiveMaxMana} ({mana.EffectiveRegenInterval:0.00}s)  Deck {deck.DrawCount}  Hand {handCount}/{maxHandSize}  Discard {deck.DiscardCount}  Draw {drawLabel}";
+            deckStatusText.text = $"Deck {deck.DrawCount}  Hand {handCount}/{maxHandSize}  Discard {deck.DiscardCount}  Draw {drawLabel}";
         }
 
         public void RefreshHealth(PlayerHealthState health)
         {
-            if (playerHealthText != null)
-            {
-                playerHealthText.text = $"HP {health.CurrentHealth:0}/{health.MaxHealth:0}";
-            }
+            float value = healthBar.ShowingDefeat ? 0f : health.CurrentHealth;
+            if (displayedHealth == value) return;
+
+            healthBar.SetHealth(health.CurrentHealth / health.MaxHealth, displayedHealth < 0f);
+            displayedHealth = value;
+            playerHealthText.text = $"{value:0} / {health.MaxHealth:0}";
         }
 
         public void RefreshDamageWindow(float windowSeconds)
@@ -74,14 +88,24 @@ namespace RealtimeCardPrototype
             }
         }
 
-        public void ShowDamageFlash(float alpha)
+        public void ShowHealing(PlayerHealthState health)
         {
+            healthBar.PlayHeal();
+            RefreshHealth(health);
+        }
+
+        public void ShowDamageFlash(bool defeated)
+        {
+            healthBar.PlayHit(defeated);
+            float alpha = defeated ? 0.82f : 0.28f;
             damageFlashAlpha = Mathf.Max(damageFlashAlpha, alpha);
             UpdateDamageFlash();
         }
 
         public void Tick(float deltaTime)
         {
+            healthBar.Tick(Time.unscaledDeltaTime);
+            manaOrb.Tick(Time.unscaledDeltaTime);
             if (damageFlashAlpha <= 0f)
             {
                 return;
@@ -103,17 +127,24 @@ namespace RealtimeCardPrototype
             return text;
         }
 
-        private Text CreatePlayerHealthText(Transform canvas)
+        private void CreateHealthBar(Transform canvas)
         {
-            Text text = CreateText("Player Health", canvas, 18, TextAnchor.UpperLeft, new Color(1f, 0.88f, 0.84f, 1f));
-            text.fontStyle = FontStyle.Bold;
-            RectTransform rect = text.rectTransform;
-            rect.anchorMin = new Vector2(0f, 1f);
-            rect.anchorMax = new Vector2(0f, 1f);
-            rect.pivot = new Vector2(0f, 1f);
+            GameObject bar = new GameObject("Player Health", typeof(RectTransform), typeof(CanvasRenderer), typeof(PlayerHealthBar));
+            bar.transform.SetParent(canvas, false);
+            healthBar = bar.GetComponent<PlayerHealthBar>();
+            healthBar.raycastTarget = false;
+            RectTransform rect = healthBar.rectTransform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0f, 1f);
             rect.anchoredPosition = new Vector2(24f, -18f);
-            rect.sizeDelta = new Vector2(220f, 36f);
-            return text;
+            rect.sizeDelta = new Vector2(294f, 54f);
+
+            playerHealthText = CreateText("Health Value", rect, 23, TextAnchor.MiddleCenter, Color.white);
+            playerHealthText.fontStyle = FontStyle.Bold;
+            playerHealthText.alignByGeometry = true;
+            playerHealthText.rectTransform.sizeDelta = new Vector2(150f, 42f);
+            Outline outline = playerHealthText.gameObject.AddComponent<Outline>();
+            outline.effectColor = new Color(0.16f, 0.02f, 0.06f, 0.9f);
+            outline.effectDistance = new Vector2(1.5f, -1.5f);
         }
 
         private Text CreateDamageWindowText(Transform canvas)
@@ -145,35 +176,30 @@ namespace RealtimeCardPrototype
             return image;
         }
 
-        private void CreateAdvanceButton(Transform canvas)
+        private void CreateManaIndicator(Transform canvas)
         {
-            GameObject buttonObject = new GameObject("Advance Timers Button");
-            buttonObject.transform.SetParent(canvas, false);
-            RectTransform rect = buttonObject.AddComponent<RectTransform>();
-            rect.anchorMin = new Vector2(1f, 0.5f);
-            rect.anchorMax = new Vector2(1f, 0.5f);
-            rect.pivot = new Vector2(1f, 0.5f);
-            rect.anchoredPosition = new Vector2(-24f, 0f);
-            rect.sizeDelta = new Vector2(138f, 42f);
+            GameObject icon = new GameObject("Mana Orb Ring", typeof(RectTransform), typeof(CanvasRenderer), typeof(ManaCrystalGraphic));
+            icon.transform.SetParent(canvas, false);
+            manaRing = icon.GetComponent<ManaCrystalGraphic>();
+            manaRing.raycastTarget = false;
+            RectTransform rect = manaRing.rectTransform;
+            rect.anchorMin = rect.anchorMax = new Vector2(1f, 0.5f);
+            rect.anchoredPosition = new Vector2(-100f, 0f);
+            rect.sizeDelta = new Vector2(152f, 152f);
 
-            Image image = buttonObject.AddComponent<Image>();
-            image.color = new Color(0.16f, 0.22f, 0.28f, 0.88f);
-            Button button = buttonObject.AddComponent<Button>();
-            ColorBlock colors = button.colors;
-            colors.normalColor = image.color;
-            colors.highlightedColor = new Color(0.22f, 0.32f, 0.4f, 0.95f);
-            colors.pressedColor = new Color(0.1f, 0.16f, 0.22f, 1f);
-            button.colors = colors;
-            button.onClick.AddListener(() => advanceTimers());
+            GameObject orb = new GameObject("Mana Orb", typeof(RectTransform), typeof(CanvasRenderer), typeof(ManaOrbGraphic));
+            orb.transform.SetParent(rect, false);
+            manaOrb = orb.GetComponent<ManaOrbGraphic>();
+            manaOrb.raycastTarget = false;
+            manaOrb.rectTransform.sizeDelta = new Vector2(120f, 120f);
 
-            Text label = CreateText("Label", buttonObject.transform, 18, TextAnchor.MiddleCenter, Color.white);
-            label.fontStyle = FontStyle.Bold;
-            label.text = "+0.3s";
-            RectTransform labelRect = label.rectTransform;
-            labelRect.anchorMin = Vector2.zero;
-            labelRect.anchorMax = Vector2.one;
-            labelRect.offsetMin = Vector2.zero;
-            labelRect.offsetMax = Vector2.zero;
+            manaValue = CreateText("Mana Value", rect, 42, TextAnchor.MiddleCenter, Color.white);
+            manaValue.fontStyle = FontStyle.Bold;
+            manaValue.alignByGeometry = true;
+            manaValue.rectTransform.sizeDelta = new Vector2(96f, 80f);
+            Outline outline = manaValue.gameObject.AddComponent<Outline>();
+            outline.effectColor = new Color(0.015f, 0.04f, 0.2f, 0.95f);
+            outline.effectDistance = new Vector2(2f, -2f);
         }
 
         private static Text CreateText(string name, Transform parent, int fontSize, TextAnchor alignment, Color color)

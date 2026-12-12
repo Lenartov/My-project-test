@@ -25,6 +25,7 @@ namespace RealtimeCardPrototype
     {
         Vector3 TargetPoint { get; }
         void ReceiveEnemyAttack(int damage);
+        float ReceiveHeal(float amount);
     }
 
     public static class CombatTargetRegistry

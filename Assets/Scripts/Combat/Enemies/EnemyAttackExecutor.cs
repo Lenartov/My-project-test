@@ -9,16 +9,18 @@ namespace RealtimeCardPrototype
         private const float TurretTargetChance = 0.25f;
         private readonly Transform owner;
         private readonly Func<bool> isDying;
+        private readonly Func<Vector3> playerPoint;
 
         private readonly List<LineRenderer> telegraphLines = new List<LineRenderer>();
         private readonly List<TextMesh> telegraphDamageTexts = new List<TextMesh>();
         private readonly List<EnemyAttackTelegraphSegment> telegraphSegments = new List<EnemyAttackTelegraphSegment>();
         private int playerTargetCounter;
 
-        public EnemyAttackExecutor(Transform owner, Func<bool> isDying)
+        public EnemyAttackExecutor(Transform owner, Func<bool> isDying, Func<Vector3> playerPoint = null)
         {
             this.owner = owner;
             this.isDying = isDying;
+            this.playerPoint = playerPoint;
         }
 
         public EnemyAttackPlan CreatePlan(EnemyAttackTargetMode mode, bool canRetargetTurret = false)
@@ -124,7 +126,7 @@ namespace RealtimeCardPrototype
             if (plan.HasPlayerTarget)
             {
                 plan.PlayerTarget.ReceiveEnemyAttack(damage);
-                AttackProjectile.Spawn(source, targetPoint, damage);
+                AttackProjectile.Spawn(source, targetPoint, damage, playerPoint);
                 Debug.Log($"{owner.name} attacks player for {damage}");
             }
         }
@@ -171,11 +173,12 @@ namespace RealtimeCardPrototype
 
         private Vector3 GetAttackSource()
         {
-            return owner.position + Vector3.up * 0.58f;
+            return playerPoint != null ? owner.position : owner.position + Vector3.up * 0.58f;
         }
 
         private Vector3 CreatePlayerAttackPoint()
         {
+            if (playerPoint != null) return playerPoint();
             playerTargetCounter++;
             float spread = Mathf.Sin((owner.GetInstanceID() * 0.173f + playerTargetCounter * 1.917f) * 12.9898f) * 0.95f;
             return new Vector3(spread, 0.42f, -3.45f);
@@ -188,6 +191,7 @@ namespace RealtimeCardPrototype
                 return plan.StructureTarget.TargetPoint;
             }
 
+            if (plan.HasPlayerTarget && playerPoint != null) return playerPoint();
             return plan.TargetPoint;
         }
 

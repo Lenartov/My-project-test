@@ -22,9 +22,12 @@ namespace RealtimeCardPrototype
         public int EffectiveMaxMana => Mathf.Max(0, baseMaxMana + maxManaBonus);
         public float EffectiveRegenInterval => Mathf.Max(0.2f, baseRegenInterval - regenIntervalReduction);
 
+        public bool IsFull => CurrentMana >= EffectiveMaxMana;
+        public float RegenProgress => IsFull ? 1f : Mathf.Clamp01(regenTimer / EffectiveRegenInterval);
+
         public void Tick(float seconds)
         {
-            if (CurrentMana >= EffectiveMaxMana)
+            if (IsFull)
             {
                 regenTimer = 0f;
                 return;
@@ -37,7 +40,7 @@ namespace RealtimeCardPrototype
                 CurrentMana = Mathf.Min(EffectiveMaxMana, CurrentMana + 1);
             }
 
-            if (CurrentMana >= EffectiveMaxMana)
+            if (IsFull)
             {
                 regenTimer = 0f;
             }
@@ -57,6 +60,7 @@ namespace RealtimeCardPrototype
         public void Restore(int amount)
         {
             CurrentMana = Mathf.Min(EffectiveMaxMana, CurrentMana + Mathf.Max(0, amount));
+            if (IsFull) regenTimer = 0f;
         }
 
         public void AddRegenIntervalReduction(float seconds)
@@ -78,6 +82,7 @@ namespace RealtimeCardPrototype
         {
             maxManaBonus = Mathf.Max(0, maxManaBonus - amount);
             CurrentMana = Mathf.Min(CurrentMana, EffectiveMaxMana);
+            if (IsFull) regenTimer = 0f;
         }
     }
 
@@ -95,13 +100,14 @@ namespace RealtimeCardPrototype
         public bool ApplyDamage(int damage)
         {
             CurrentHealth = Mathf.Max(0f, CurrentHealth - Mathf.Max(0f, damage));
-            if (CurrentHealth > 0f)
-            {
-                return false;
-            }
+            return CurrentHealth <= 0f;
+        }
 
-            CurrentHealth = MaxHealth;
-            return true;
+        public float Restore(float amount)
+        {
+            float restored = Mathf.Clamp(amount, 0f, MaxHealth - CurrentHealth);
+            CurrentHealth += restored;
+            return restored;
         }
     }
 

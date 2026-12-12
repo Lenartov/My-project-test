@@ -12,14 +12,14 @@ namespace RealtimeCardPrototype
         private bool isInInitialDelay;
         private bool isInRecovery;
 
-        public EnemyActionController(Transform owner)
+        public EnemyActionController(Transform owner, Camera viewCamera = null)
         {
-            indicator = new EnemyActionIndicator(owner);
+            indicator = new EnemyActionIndicator(owner, viewCamera);
         }
 
         public bool IsInRecovery => isInRecovery;
 
-        public void Configure(EnemyDummyCard enemy, EnemyActionConfiguration configuration)
+        public void Configure(IEnemyActionOwner enemy, EnemyActionConfiguration configuration)
         {
             actionCycle = EnemyActionFactory.CreateCycle(configuration);
 
@@ -31,7 +31,7 @@ namespace RealtimeCardPrototype
             RefreshIndicator();
         }
 
-        public void Tick(EnemyDummyCard enemy, float deltaTime)
+        public void Tick(IEnemyActionOwner enemy, float deltaTime)
         {
             if (activeAction == null)
             {
@@ -64,7 +64,7 @@ namespace RealtimeCardPrototype
             BeginCurrentAction(enemy);
         }
 
-        public void InterruptForRecovery(EnemyDummyCard enemy, float recoverySeconds)
+        public void InterruptForRecovery(IEnemyActionOwner enemy, float recoverySeconds)
         {
             if (actionCycle != null && actionCycle.Length > 0)
             {
@@ -78,12 +78,17 @@ namespace RealtimeCardPrototype
             RefreshIndicator();
         }
 
+        public void SetBalance(float fraction)
+        {
+            indicator.SetBalance(fraction);
+        }
+
         public void Hide()
         {
             indicator.Hide();
         }
 
-        private void BeginCurrentAction(EnemyDummyCard enemy)
+        private void BeginCurrentAction(IEnemyActionOwner enemy)
         {
             if (actionCycle == null || actionCycle.Length == 0)
             {

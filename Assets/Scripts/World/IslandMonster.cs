@@ -1,10 +1,11 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace RealtimeCardPrototype
 {
     [DisallowMultipleComponent]
-    public sealed class IslandMonster : MonoBehaviour
+    public sealed class IslandMonster : MonoBehaviour, IEnemyActionOwner
     {
         [SerializeField, Min(1)] private int maxHealth = 8;
         [SerializeField, Min(0.01f)] private float hitFlashSeconds = 0.12f;
@@ -22,12 +23,17 @@ namespace RealtimeCardPrototype
         private float deathElapsed;
         private Vector3 baseScale;
         private bool dying;
+        private EnemyActionController actions;
+        private EnemyAttackExecutor attacks;
+        private EnemyBalanceState balance;
+        private const float RecoverySeconds = 3f;
 
         public event Action<IslandMonster> Died;
         public bool IsDead => dying;
         public int CurrentHealth => health;
 
-        public void Configure(int healthValue, Color healthy, Color nearDeath)
+        public void Configure(int healthValue, Color healthy, Color nearDeath,
+            Camera viewCamera, float handDistance, float sleepSeconds)
         {
             maxHealth = Mathf.Max(1, healthValue);
             health = maxHealth;
@@ -37,6 +43,24 @@ namespace RealtimeCardPrototype
             bodyCollider = GetComponent<Collider>();
             properties = new MaterialPropertyBlock();
             baseScale = transform.localScale;
+
+            EnemyBalanceConfiguration settings = new EnemyBalanceConfiguration();
+            balance = new EnemyBalanceState(new EnemyVitalsConfiguration().maxBalance, settings.damageFloor,
+                settings.breakTriggerDamage, settings.gainAtStrongHit, settings.gainExponent);
+            attacks = new EnemyAttackExecutor(transform, () => dying,
+                () => viewCamera.ViewportToWorldPoint(new Vector3(0.5f, 0.08f, handDistance * 0.9f)));
+            actions = new EnemyActionController(transform, viewCamera);
+            EnemyActionConfiguration configuration = new EnemyActionConfiguration
+            {
+                initialSleepSeconds = sleepSeconds,
+                attackChargeSeconds = 3f,
+                cycle = new List<EnemyActionStepConfiguration>
+                {
+                    new EnemyActionStepConfiguration(EnemyActionKind.Attack, EnemyAttackTargetMode.Player, 1f, 1f),
+                    new EnemyActionStepConfiguration(EnemyActionKind.Wait, EnemyAttackTargetMode.Player, 0.75f, 0f)
+                }
+            };
+            actions.Configure(this, configuration);
             ApplyColor();
         }
 
@@ -49,6 +73,7 @@ namespace RealtimeCardPrototype
             if (damage <= 0) return default;
 
             health = Mathf.Max(0, health - damage);
+            DamageWindowTracker.Record(damage);
             flashRemaining = hitFlashSeconds;
             ApplyColor();
             DamagePopup.Spawn(damage, contactPoint, new Color(1f, 0.32f, 0.18f));
@@ -56,11 +81,51 @@ namespace RealtimeCardPrototype
             if (health == 0)
             {
                 dying = true;
+                attacks.HideTelegraph();
+                actions.Hide();
                 if (bodyCollider != null) bodyCollider.enabled = false;
                 Died?.Invoke(this);
             }
+            else if (!actions.IsInRecovery && balance.AddDamage(damage, true))
+            {
+                balance.Reset();
+                actions.InterruptForRecovery(this, RecoverySeconds);
+            }
 
-            return new DamageResult(damage, 0f);
+            actions.SetBalance(balance.CurrentBalance / balance.MaxBalance);
+            return new DamageResult(damage, profile.postureDamage * multiplier);
+        }
+
+        EnemyAttackPlan IEnemyActionOwner.CreateEnemyAttackPlan(EnemyAttackTargetMode mode, int hitCount, float hitInterval, int damage)
+        {
+            if (hitCount != 1) throw new NotSupportedException("Island monsters use single shots.");
+            return attacks.CreatePlan(mode, true);
+        }
+
+        void IEnemyActionOwner.ShowEnemyAttackTelegraph(EnemyAttackPlan plan, int damage)
+        {
+            attacks.ShowTelegraph(plan, damage);
+        }
+
+        void IEnemyActionOwner.HideEnemyAttackTelegraph()
+        {
+            attacks.HideTelegraph();
+        }
+
+        void IEnemyActionOwner.ExecuteEnemyAttack(EnemyAttackPlan plan, int damage)
+        {
+            attacks.Execute(plan, damage);
+        }
+
+        void IEnemyActionOwner.ReceiveHeal(float amount)
+        {
+            health = Mathf.Min(maxHealth, health + CombatDamage.ToHitPoints(amount));
+            ApplyColor();
+        }
+
+        private void LateUpdate()
+        {
+            if (!dying) actions.Tick(this, Time.deltaTime);
         }
 
         private void Update()

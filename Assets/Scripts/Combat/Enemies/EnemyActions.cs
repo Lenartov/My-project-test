@@ -13,12 +13,21 @@ namespace RealtimeCardPrototype
         Recovery
     }
 
+    public interface IEnemyActionOwner
+    {
+        EnemyAttackPlan CreateEnemyAttackPlan(EnemyAttackTargetMode mode, int hitCount, float hitInterval, int damage);
+        void ShowEnemyAttackTelegraph(EnemyAttackPlan plan, int damage);
+        void HideEnemyAttackTelegraph();
+        void ExecuteEnemyAttack(EnemyAttackPlan plan, int damage);
+        void ReceiveHeal(float amount);
+    }
+
     public interface IEnemyAction
     {
         EnemyActionKind Kind { get; }
         float Progress01 { get; }
-        void Begin(EnemyDummyCard enemy);
-        bool Tick(EnemyDummyCard enemy, float deltaTime);
+        void Begin(IEnemyActionOwner enemy);
+        bool Tick(IEnemyActionOwner enemy, float deltaTime);
     }
 
     internal static class EnemyActionFactory
@@ -79,14 +88,14 @@ namespace RealtimeCardPrototype
             this.hitInterval = Mathf.Max(0.01f, hitInterval);
         }
 
-        public void Begin(EnemyDummyCard enemy)
+        public void Begin(IEnemyActionOwner enemy)
         {
             timer = 0f;
             attackPlan = enemy.CreateEnemyAttackPlan(targetMode, hitCount, hitInterval, damage);
             enemy.ShowEnemyAttackTelegraph(attackPlan, damage);
         }
 
-        public bool Tick(EnemyDummyCard enemy, float deltaTime)
+        public bool Tick(IEnemyActionOwner enemy, float deltaTime)
         {
             timer += deltaTime;
             if (timer < chargeSeconds)
@@ -114,12 +123,12 @@ namespace RealtimeCardPrototype
             this.waitSeconds = Mathf.Max(0.01f, waitSeconds);
         }
 
-        public void Begin(EnemyDummyCard enemy)
+        public void Begin(IEnemyActionOwner enemy)
         {
             timer = 0f;
         }
 
-        public bool Tick(EnemyDummyCard enemy, float deltaTime)
+        public bool Tick(IEnemyActionOwner enemy, float deltaTime)
         {
             timer += deltaTime;
             return timer >= waitSeconds;
@@ -141,13 +150,13 @@ namespace RealtimeCardPrototype
             this.amount = Mathf.Max(0f, amount);
         }
 
-        public void Begin(EnemyDummyCard enemy)
+        public void Begin(IEnemyActionOwner enemy)
         {
             timer = 0f;
             enemy.HideEnemyAttackTelegraph();
         }
 
-        public bool Tick(EnemyDummyCard enemy, float deltaTime)
+        public bool Tick(IEnemyActionOwner enemy, float deltaTime)
         {
             timer += deltaTime;
             if (timer < chargeSeconds)
@@ -173,12 +182,12 @@ namespace RealtimeCardPrototype
             this.sleepSeconds = Mathf.Max(0.01f, sleepSeconds);
         }
 
-        public void Begin(EnemyDummyCard enemy)
+        public void Begin(IEnemyActionOwner enemy)
         {
             timer = 0f;
         }
 
-        public bool Tick(EnemyDummyCard enemy, float deltaTime)
+        public bool Tick(IEnemyActionOwner enemy, float deltaTime)
         {
             timer += deltaTime;
             return timer >= sleepSeconds;
@@ -198,13 +207,13 @@ namespace RealtimeCardPrototype
             this.recoverySeconds = Mathf.Max(0.01f, recoverySeconds);
         }
 
-        public void Begin(EnemyDummyCard enemy)
+        public void Begin(IEnemyActionOwner enemy)
         {
             timer = 0f;
             enemy.HideEnemyAttackTelegraph();
         }
 
-        public bool Tick(EnemyDummyCard enemy, float deltaTime)
+        public bool Tick(IEnemyActionOwner enemy, float deltaTime)
         {
             timer += deltaTime;
             return timer >= recoverySeconds;

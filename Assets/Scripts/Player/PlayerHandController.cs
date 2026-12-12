@@ -25,8 +25,6 @@ namespace RealtimeCardPrototype
         [SerializeField] private int startingMana = 3;
         [SerializeField] private float maxPlayerHealth = 17f;
         [SerializeField] private float manaRegenInterval = 1.18f;
-        [SerializeField] private float drawButtonAdvanceSeconds = 0.3f;
-        [SerializeField] private float manaButtonAdvanceSeconds = 0.3f;
         [SerializeField] private float damageMeterWindowSeconds = 5f;
         [SerializeField] private float cardSpacing = 1.18f;
         [SerializeField] private Vector3 handCenter = new Vector3(0f, 0.18f, -4.15f);
@@ -93,6 +91,11 @@ namespace RealtimeCardPrototype
             startingHandCount = Mathf.Clamp(startingHand, 0, maxHandSize);
         }
 
+        internal void ConfigureHealth(int maximum)
+        {
+            healthState = new PlayerHealthState(maximum);
+        }
+
         public void ConfigureMana(int maximum, int starting)
         {
             maxMana = Mathf.Max(0, maximum);
@@ -140,7 +143,7 @@ namespace RealtimeCardPrototype
             CombatTargetRegistry.SetPlayer(this);
             deck = new CardDeckRuntime(CreateStartingDeck());
             CardCombatAudio.Initialize(gameObject, PlayBattleMusic);
-            hudView = new PlayerHudView(transform, HandleAdvanceButtonClicked);
+            hudView = new PlayerHudView(transform);
             hudView.Create();
             SpawnInitialHand();
         }
@@ -273,11 +276,6 @@ namespace RealtimeCardPrototype
             ReflowHand(true);
         }
 
-        private void AddManaProgress(float seconds)
-        {
-            manaState.Tick(seconds);
-        }
-
         private void AddDrawProgress(float seconds)
         {
             while (returningCards.Count > 0 && cards.Count < maxHandSize)
@@ -296,13 +294,6 @@ namespace RealtimeCardPrototype
             {
                 drawTimer = 0f;
             }
-        }
-
-        private void HandleAdvanceButtonClicked()
-        {
-            AddManaProgress(manaButtonAdvanceSeconds);
-            AddDrawProgress(drawButtonAdvanceSeconds);
-            RefreshHud();
         }
 
         private void AddManaRegenIntervalReduction(float seconds)
@@ -426,14 +417,26 @@ namespace RealtimeCardPrototype
             }
 
             bool defeated = healthState.ApplyDamage(damage);
-            hudView.ShowDamageFlash(defeated ? 0.82f : 0.28f);
+            hudView.ShowDamageFlash(defeated);
 
             if (defeated)
             {
+                ReceiveHeal(healthState.MaxHealth);
                 Debug.Log("Player defeated. Prototype health reset.");
             }
 
             RefreshHud();
+        }
+
+        public float ReceiveHeal(float amount)
+        {
+            float restored = healthState.Restore(amount);
+            if (restored > 0f)
+            {
+                hudView.ShowHealing(healthState);
+            }
+
+            return restored;
         }
 
         private void RefreshCardAvailability()

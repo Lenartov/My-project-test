@@ -5,7 +5,7 @@ using UnityEngine;
 namespace RealtimeCardPrototype
 {
     [RequireComponent(typeof(CardView))]
-    public sealed class EnemyDummyCard : MonoBehaviour
+    public sealed class EnemyDummyCard : MonoBehaviour, IEnemyActionOwner
     {
         [SerializeField] private EnemyConfiguration configuration = new EnemyConfiguration();
         [SerializeField] private TextMesh statusText;

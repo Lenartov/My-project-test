@@ -122,15 +122,18 @@ namespace RealtimeCardPrototype
     public sealed class EnemyActionIndicator
     {
         private readonly Transform root;
+        private readonly Camera viewCamera;
         private readonly ActionIcon currentIcon;
         private readonly ActionIcon nextIcon;
         private readonly LineRenderer ringBackground;
         private readonly LineRenderer ringProgress;
+        private LineRenderer balanceFill;
         private const int RingSegments = 48;
         private const float RingRadius = 0.28f;
 
-        public EnemyActionIndicator(Transform parent)
+        public EnemyActionIndicator(Transform parent, Camera viewCamera = null)
         {
+            this.viewCamera = viewCamera;
             GameObject rootObject = new GameObject("Enemy Action Indicator");
             rootObject.transform.SetParent(parent, false);
             rootObject.transform.localPosition = new Vector3(0f, 0.32f, 1.02f);
@@ -145,9 +148,32 @@ namespace RealtimeCardPrototype
 
         public void Set(EnemyActionKind current, float progress, EnemyActionKind next)
         {
+            if (viewCamera != null)
+            {
+                Transform cameraTransform = viewCamera.transform;
+                root.localPosition = cameraTransform.up * 0.94f;
+                root.rotation = cameraTransform.rotation * Quaternion.Euler(-90f, 0f, 0f);
+            }
+
             currentIcon.SetKind(current, false);
             nextIcon.SetKind(next, true);
             SetRingProgress(progress, EnemyActionIconLibrary.GetColor(current));
+        }
+
+        internal void SetBalance(float fraction)
+        {
+            if (balanceFill == null)
+            {
+                if (fraction <= 0f) return;
+                LineRenderer background = CreateLine("Break Background", root, new Color(0.08f, 0.03f, 0.01f), 0.09f);
+                background.SetPosition(0, new Vector3(-0.4f, 0f, -0.38f));
+                background.SetPosition(1, new Vector3(0.4f, 0f, -0.38f));
+                balanceFill = CreateLine("Break Fill", root, new Color(1f, 0.55f, 0.08f), 0.065f);
+                balanceFill.SetPosition(0, new Vector3(-0.4f, 0.01f, -0.38f));
+            }
+
+            balanceFill.enabled = fraction > 0f;
+            balanceFill.SetPosition(1, new Vector3(-0.4f + fraction * 0.8f, 0.01f, -0.38f));
         }
 
         public void Hide()
@@ -158,7 +184,7 @@ namespace RealtimeCardPrototype
             }
         }
 
-        private static LineRenderer CreateRing(string name, Transform parent, Color color, float width)
+        private static LineRenderer CreateLine(string name, Transform parent, Color color, float width)
         {
             GameObject ringObject = new GameObject(name);
             ringObject.transform.SetParent(parent, false);
@@ -167,14 +193,20 @@ namespace RealtimeCardPrototype
             LineRenderer line = ringObject.AddComponent<LineRenderer>();
             line.useWorldSpace = false;
             line.loop = false;
-            line.positionCount = RingSegments + 1;
+            line.positionCount = 2;
             line.startWidth = width;
             line.endWidth = width;
             line.numCapVertices = 4;
             line.material = CreateLineMaterial(color);
             line.startColor = color;
             line.endColor = color;
+            return line;
+        }
 
+        private static LineRenderer CreateRing(string name, Transform parent, Color color, float width)
+        {
+            LineRenderer line = CreateLine(name, parent, color, width);
+            line.positionCount = RingSegments + 1;
             for (int i = 0; i <= RingSegments; i++)
             {
                 float angle = Mathf.PI * 2f * i / RingSegments;
@@ -269,6 +301,7 @@ namespace RealtimeCardPrototype
                     return;
                 }
 
+                if (hasKind) Object.Destroy(renderer.sharedMaterial);
                 hasKind = true;
                 currentKind = kind;
                 currentMuted = muted;
@@ -308,15 +341,17 @@ namespace RealtimeCardPrototype
         private Transform projectile;
         private Vector3 start;
         private Vector3 end;
+        private System.Func<Vector3> movingTarget;
         private TextMesh damageText;
         private Material material;
         private Camera mainCamera;
         private float age;
         internal const float TravelTime = 0.3f;
 
-        public static void Spawn(Vector3 start, Vector3 end, int damage)
+        public static void Spawn(Vector3 start, Vector3 end, int damage, System.Func<Vector3> movingTarget = null)
         {
             AttackProjectile projectile = Create(start, end, new Color(1f, 0.02f, 0.01f));
+            projectile.movingTarget = movingTarget;
             projectile.damageText = CreateDamageText(projectile.transform, damage);
             projectile.UpdateProjectile(0f);
         }
@@ -372,6 +407,7 @@ namespace RealtimeCardPrototype
                 return;
             }
 
+            if (movingTarget != null) end = movingTarget();
             projectile.position = Vector3.Lerp(start, end, amount);
 
             if (damageText != null)
