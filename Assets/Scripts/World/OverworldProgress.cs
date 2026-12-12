@@ -4,6 +4,7 @@ namespace RealtimeCardPrototype
 {
     public static class OverworldProgress
     {
+        // Keep versioned preference keys stable to preserve saved overworld progress.
         private const string TrainingMissionCompleteKey = "RealtimeCardPrototype.Overworld.TrainingMissionComplete.v1";
         private const string StormMageUnlockedKey = "RealtimeCardPrototype.Overworld.StormMageUnlocked.v1";
 
