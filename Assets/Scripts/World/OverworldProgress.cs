@@ -13,6 +13,7 @@ namespace RealtimeCardPrototype
 
         public static void CompleteTrainingMission()
         {
+            // The training reward unlocks Storm Mage together with mission completion.
             PlayerPrefs.SetInt(TrainingMissionCompleteKey, 1);
             PlayerPrefs.SetInt(StormMageUnlockedKey, 1);
             PlayerPrefs.Save();
