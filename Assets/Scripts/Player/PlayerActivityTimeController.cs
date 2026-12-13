@@ -67,11 +67,8 @@ namespace RealtimeCardPrototype
 
         private void OnDisable()
         {
-            ResetGlobalTimeScale();
-        }
-
-        private void OnDestroy()
-        {
+            ActiveCardSources.Clear();
+            PauseSources.Clear();
             ResetGlobalTimeScale();
         }
 
@@ -135,7 +132,7 @@ namespace RealtimeCardPrototype
         {
             float clampedScale = Mathf.Clamp(scale, 0f, 1f);
             Time.timeScale = clampedScale;
-            Time.fixedDeltaTime = baseFixedDeltaTime * clampedScale;
+            Time.fixedDeltaTime = baseFixedDeltaTime * Mathf.Max(0.01f, clampedScale);
         }
 
         private void ResetGlobalTimeScale()

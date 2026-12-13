@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using SurfaceFragments;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 namespace RealtimeCardPrototype
 {
@@ -10,15 +11,18 @@ namespace RealtimeCardPrototype
     [DisallowMultipleComponent]
     public sealed class IslandExplorationBootstrap : MonoBehaviour
     {
-        private enum EncounterPhase { Exploring, Approaching, Fighting, Victory, Returning }
+        private const string BattleHint = "SWIPE TO STRIKE    /    BLOCK ATK    /    HOLD RMB TO SPEED UP    /    SPACE TO PAUSE";
+
+        private enum EncounterPhase
+        {
+            Initializing, Exploring, Revealing, Approaching, Fighting, Victory, Reward, Returning, Defeat, RunComplete, Restart
+        }
 
         [Header("Encounter")]
-        [SerializeField, Min(1)] private int minimumMonsters = 2;
-        [SerializeField, Min(1)] private int maximumMonsters = 4;
-        [SerializeField, Min(1)] private int monsterHealth = 8;
-        [SerializeField, Min(1)] private int monsterHealthMultiplier = 5;
-        [SerializeField] private Color monsterColor = new Color(0.38f, 1f, 0.3f);
-        [SerializeField] private Color monsterHurtColor = new Color(1f, 0.12f, 0.08f);
+        [SerializeField] private bool showRewardPreview = true;
+        [SerializeField] private IslandEnemySettings wanderer;
+        [SerializeField] private IslandEnemySettings bell;
+        [SerializeField] private IslandEnemySettings threader;
 
         [Header("Battle Camera")]
         [SerializeField, Min(1f)] private float battleDistance = 15f;
@@ -41,9 +45,13 @@ namespace RealtimeCardPrototype
         private OverworldCameraController battleCameraController;
         private Camera viewCamera;
         private Text prompt;
-        private readonly List<IslandMonster> activeMonsters = new List<IslandMonster>();
-        private readonly Queue<string> pendingEncounters = new Queue<string>();
-        private readonly System.Random random = new System.Random();
+        private Text goal;
+        private string mapPrompt;
+        private CampaignRewardChoiceView modal;
+        private IslandRun run;
+        private IslandBattle battle;
+        private string selectedId;
+        private bool paused;
         private PlayerHandController playerHand;
         private PlayerActivityTimeController activityTimeController;
         private EncounterPhase phase;
@@ -56,9 +64,11 @@ namespace RealtimeCardPrototype
         {
             generator = GetComponent<FragmentOrganicGenerator>();
             groundInteraction = GetComponent<FragmentGroundInteraction>();
-            strategicCameraController = FindFirstObjectByType<IsometricCameraController>();
-            viewCamera = strategicCameraController != null ? strategicCameraController.GetComponent<Camera>() : Camera.main;
+            strategicCameraController = groundInteraction.CameraControls;
+            viewCamera = strategicCameraController.GetComponent<Camera>();
             CreatePrompt();
+            modal = new CampaignRewardChoiceView(transform);
+            groundInteraction.enabled = false;
             StartCoroutine(WaitForMap());
         }
 
@@ -72,10 +82,24 @@ namespace RealtimeCardPrototype
             }
 
             map = generator.GeneratedMap;
+            if (map.Nodes.Count < 2)
+            {
+                prompt.text = "NO REACHABLE ENCOUNTERS";
+                Debug.LogError("Island exploration needs at least two connected regions.", this);
+                yield break;
+            }
             string startId = FindCameraSideStart();
+            if (map.GetConnectedIslandIds(startId).Count == 0)
+            {
+                prompt.text = "NO REACHABLE ENCOUNTERS";
+                Debug.LogError($"The starting tile {startId} is isolated.", this);
+                yield break;
+            }
+            run = new IslandRun(generator, startId, viewCamera.transform.forward);
             generator.OpenRegion(startId, true);
             map.IslandOpened += HandleIslandOpened;
-            prompt.text = IsMapComplete() ? "MAP CLEARED" : "CLICK A GLOWING NEIGHBORING TILE TO EXPLORE";
+            groundInteraction.Opening += HandleOpening;
+            Explore();
         }
 
         private string FindCameraSideStart()
@@ -103,32 +127,70 @@ namespace RealtimeCardPrototype
             return selected;
         }
 
-        private void HandleIslandOpened(string id)
+        private void Explore()
         {
-            if (phase == EncounterPhase.Exploring)
-            {
-                StartCoroutine(BeginBattle(id));
-                return;
-            }
-
-            pendingEncounters.Enqueue(id);
-        }
-
-        private IEnumerator BeginBattle(string id)
-        {
-            phase = EncounterPhase.Approaching;
-            if (groundInteraction != null) groundInteraction.enabled = false;
-            if (strategicCameraController != null) strategicCameraController.enabled = false;
+            phase = EncounterPhase.Exploring;
+            groundInteraction.enabled = true;
+            strategicCameraController.enabled = true;
+            selectedId = null;
             strategicCameraPosition = viewCamera.transform.position;
             strategicCameraRotation = viewCamera.transform.rotation;
-            prompt.text = "ENTERING BATTLE";
+            goal.enabled = true;
+            mapPrompt = $"DEFEAT THE FAR BELL    /    {run.Health.CurrentHealth:0} HP    /    {run.Deck.Count} CARDS";
+            prompt.text = mapPrompt;
+        }
 
-            int regionIndex = FindNodeIndex(id);
-            battleCenter = map.Nodes[regionIndex].island.transform.position;
-            battleCenter.y = generator.transform.TransformPoint(new Vector3(
-                generator.GeneratedLayout.regions[regionIndex].site.x,
-                generator.GeneratedLayout.regions[regionIndex].elevation,
-                generator.GeneratedLayout.regions[regionIndex].site.y)).y;
+        private void LateUpdate()
+        {
+            if (phase != EncounterPhase.Exploring) return;
+            Vector3 target = viewCamera.WorldToViewportPoint(run.Plan[run.Boss].Center);
+            Vector2 bearing = new Vector2(target.x - 0.5f, target.y - 0.5f);
+            if (target.z < 0f) bearing = -bearing;
+            float extent = Mathf.Max(Mathf.Abs(bearing.x) / 0.43f, Mathf.Abs(bearing.y) / 0.36f);
+            if (extent > 1f) bearing /= extent;
+            Vector2 anchor = new Vector2(0.5f, 0.5f) + bearing;
+            goal.rectTransform.anchorMin = goal.rectTransform.anchorMax = anchor;
+            goal.text = extent > 1f ? "FAR BELL" : "FINAL BATTLE";
+
+            string id = groundInteraction.HoveredId;
+            bool moving = strategicCameraPosition != viewCamera.transform.position ||
+                strategicCameraRotation != viewCamera.transform.rotation;
+            strategicCameraPosition = viewCamera.transform.position;
+            strategicCameraRotation = viewCamera.transform.rotation;
+            if (moving || id == null || !map.CanOpenIsland(id) ||
+                map.GetVisibility(id) != FragmentMapVisibility.Preview || !run.Plan.TryGetValue(id, out IslandEncounter encounter))
+            {
+                prompt.text = mapPrompt;
+                return;
+            }
+            if (id == run.Boss) prompt.text = "FINAL BATTLE    /    EMPOWERED BELL + TWO THREADERS";
+            else prompt.text = encounter.Summary + (showRewardPreview ? "    /    " + encounter.Rewards[0].Title : "");
+        }
+
+        private void HandleOpening(string id)
+        {
+            if (phase != EncounterPhase.Exploring || run.Cleared.Contains(id)) return;
+            selectedId = id;
+            phase = EncounterPhase.Revealing;
+            groundInteraction.enabled = false;
+            strategicCameraController.enabled = false;
+            strategicCameraPosition = viewCamera.transform.position;
+            strategicCameraRotation = viewCamera.transform.rotation;
+            goal.enabled = false;
+            prompt.text = "REVEALING";
+        }
+
+        private void HandleIslandOpened(string id)
+        {
+            if (phase == EncounterPhase.Revealing && id == selectedId) StartCoroutine(BeginBattle());
+        }
+
+        private IEnumerator BeginBattle()
+        {
+            phase = EncounterPhase.Approaching;
+            IslandEncounter encounter = run.Plan[selectedId];
+            prompt.text = selectedId == run.Boss ? "FINAL BATTLE" : encounter.Summary;
+            battleCenter = encounter.Center;
             if (battleCameraController == null)
                 battleCameraController = viewCamera.gameObject.AddComponent<OverworldCameraController>();
             battleCameraController.enabled = false;
@@ -136,108 +198,105 @@ namespace RealtimeCardPrototype
                 maximumBattleDistance, battleDistance, cameraRotationLimit, IsPointerOverCard);
             yield return MoveCameraTo(battleCameraPosition, strategicCameraRotation, cameraTransitionSeconds);
 
-            SetupHand();
-            SpawnMonsters();
+            playerHand = PrototypeSceneFactory.CreatePlayerHand("Island Battle Player Hand");
+            battle = new IslandBattle(encounter, viewCamera, playerHand, handCameraDistance);
+            playerHand.transform.SetParent(battle.Root, false);
+            playerHand.ConfigureRun(run, battle);
+            playerHand.PlayBattleMusic = playBattleMusic;
+            playerHand.ConfigureCameraHand(viewCamera, handCameraDistance, new Vector2(0.88f, 1.26f),
+                battleCenter.y + 0.18f, castCardShadowsOnField);
+            battle.Spawn(wanderer, bell, threader);
             activityTimeController = PrototypeSceneFactory.EnsureActivityTimeController();
             phase = EncounterPhase.Fighting;
             battleCameraController.enabled = true;
-            prompt.text = string.Empty;
-        }
-
-        private void SetupHand()
-        {
-            playerHand = PrototypeSceneFactory.CreatePlayerHand("Island Battle Player Hand");
-            int normal = OverworldDeckState.GetActiveCardCount("strike");
-            int heavy = OverworldDeckState.GetActiveCardCount("heavy");
-            if (normal + heavy == 0) { normal = 5; heavy = 3; }
-            playerHand.ConfigureMana(5, 5);
-            playerHand.ConfigureHealth(20);
-            playerHand.PlayBattleMusic = playBattleMusic;
-            playerHand.ConfigureDeckCounts(normal, heavy, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5);
-            playerHand.ConfigureCameraHand(
-                viewCamera,
-                handCameraDistance,
-                new Vector2(0.88f, 1.26f),
-                battleCenter.y + 0.18f,
-                castCardShadowsOnField);
-        }
-
-        private void SpawnMonsters()
-        {
-            int count = random.Next(minimumMonsters, maximumMonsters + 1);
-            Vector3 right = Vector3.ProjectOnPlane(viewCamera.transform.right, Vector3.up).normalized;
-            Vector3 forward = Vector3.Cross(right, Vector3.up);
-            const float diameter = 1.1f;
-            const float spacing = 1.55f;
-            for (int index = 0; index < count; index++)
-            {
-                float lateral = (index - (count - 1) * 0.5f) * spacing;
-                float depth = count == 1 ? 0f : (float)random.NextDouble() * 1.4f - 0.7f;
-                GameObject monsterObject = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-                monsterObject.name = $"Island Monster {index + 1}";
-                monsterObject.transform.position = battleCenter + right * lateral + forward * depth + Vector3.up * (diameter * 0.5f);
-                monsterObject.transform.localScale = Vector3.one * diameter;
-                Renderer renderer = monsterObject.GetComponent<Renderer>();
-                renderer.sharedMaterial = PrototypeMaterials.Create(monsterColor, 0.24f);
-                Rigidbody body = monsterObject.AddComponent<Rigidbody>();
-                body.isKinematic = true;
-                body.useGravity = false;
-                IslandMonster monster = monsterObject.AddComponent<IslandMonster>();
-                monster.Configure(monsterHealth * monsterHealthMultiplier, monsterColor, monsterHurtColor,
-                    viewCamera, handCameraDistance, 1.5f + index * 0.7f);
-                monster.Died += HandleMonsterDied;
-                activeMonsters.Add(monster);
-            }
-        }
-
-        private void HandleMonsterDied(IslandMonster monster)
-        {
-            if (monster != null) monster.Died -= HandleMonsterDied;
-            if (phase != EncounterPhase.Fighting) return;
-            for (int i = 0; i < activeMonsters.Count; i++)
-                if (activeMonsters[i] != null && !activeMonsters[i].IsDead) return;
-            phase = EncounterPhase.Victory;
-            finishTimer = Time.unscaledTimeAsDouble + 0.6;
-            prompt.text = "AREA CLEARED";
+            prompt.rectTransform.anchoredPosition = new Vector2(0f, -84f);
+            prompt.text = BattleHint;
         }
 
         private void Update()
         {
-            if (phase == EncounterPhase.Victory && Time.unscaledTimeAsDouble >= finishTimer)
-                StartCoroutine(FinishBattle());
+            if (phase == EncounterPhase.Victory)
+            {
+                foreach (IslandMonster enemy in battle.Enemies)
+                    if (enemy.gameObject.activeSelf) enemy.Fade(Time.unscaledDeltaTime);
+                if (Time.unscaledTimeAsDouble >= finishTimer) ShowResult();
+                return;
+            }
+            if (phase != EncounterPhase.Fighting) return;
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                paused = !paused;
+                if (paused) playerHand.CancelDrag();
+                PlayerActivityTimeController.ReportPause(this, paused);
+                battleCameraController.enabled = !paused;
+                prompt.text = paused ? "PAUSED    /    SPACE TO RESUME" : BattleHint;
+            }
+            if (paused || Time.timeScale == 0f) return;
+
+            battle.Tick(Time.deltaTime);
+            if (!run.Lost)
+            {
+                foreach (IslandMonster enemy in battle.Enemies)
+                    if (!enemy.IsDead) return;
+            }
+            battle.Stop();
+            battleCameraController.enabled = false;
+            PlayerActivityTimeController.ReportPause(this, true);
+            prompt.text = string.Empty;
+            prompt.rectTransform.anchoredPosition = new Vector2(0f, -28f);
+            if (run.Lost)
+            {
+                phase = EncounterPhase.Defeat;
+                ShowResult();
+                return;
+            }
+            run.Cleared.Add(selectedId);
+            phase = EncounterPhase.Victory;
+            finishTimer = Time.unscaledTimeAsDouble + 0.5;
+        }
+
+        private void ShowResult()
+        {
+            if (run.Lost || run.Won)
+            {
+                phase = run.Lost ? EncounterPhase.Defeat : EncounterPhase.RunComplete;
+                string title = run.Lost ? "DEFEAT" : "THE BELL FALLS";
+                ReleaseBattle();
+                modal.ShowRun($"{title}\n{run.Cleared.Count - 1} AREAS CLEARED", new List<CardDefinition>(),
+                    null, "NEW RUN", Restart);
+                return;
+            }
+            phase = EncounterPhase.Reward;
+            modal.ShowRun($"AREA CLEARED    /    {run.Health.CurrentHealth:0} HP\nCHOOSE ONE CARD",
+                run.Plan[selectedId].Rewards, card => Choose(card), "SKIP", () => Choose(null));
+        }
+
+        private void Choose(CardDefinition? reward)
+        {
+            if (phase != EncounterPhase.Reward) return;
+            phase = EncounterPhase.Returning;
+            if (reward.HasValue) run.Deck.Add(reward.Value);
+            modal.Hide();
+            ReleaseBattle();
+            StartCoroutine(ReturnToMap());
+        }
+
+        private IEnumerator ReturnToMap()
+        {
+            yield return MoveCameraTo(strategicCameraPosition, strategicCameraRotation, cameraReturnSeconds);
+            Explore();
+        }
+
+        private void Restart()
+        {
+            if (phase != EncounterPhase.Defeat && phase != EncounterPhase.RunComplete) return;
+            phase = EncounterPhase.Restart;
+            SceneManager.LoadScene(gameObject.scene.buildIndex);
         }
 
         private bool IsPointerOverCard(Vector2 screenPosition)
         {
             return playerHand != null && playerHand.IsPointerOverCameraHand(screenPosition);
-        }
-
-        private IEnumerator FinishBattle()
-        {
-            phase = EncounterPhase.Returning;
-            battleCameraController.enabled = false;
-            ReleaseActivityTimeController();
-            foreach (IslandMonster monster in activeMonsters)
-                if (monster != null) monster.Died -= HandleMonsterDied;
-            activeMonsters.Clear();
-            if (playerHand != null)
-            {
-                playerHand.ClearHand();
-                Destroy(playerHand.gameObject);
-            }
-            playerHand = null;
-
-            yield return MoveCameraTo(strategicCameraPosition, strategicCameraRotation, cameraReturnSeconds);
-            if (pendingEncounters.Count > 0)
-            {
-                yield return BeginBattle(pendingEncounters.Dequeue());
-                yield break;
-            }
-
-            phase = EncounterPhase.Exploring;
-            if (strategicCameraController != null) strategicCameraController.enabled = true;
-            if (groundInteraction != null) groundInteraction.enabled = true;
-            prompt.text = IsMapComplete() ? "MAP CLEARED" : "CHOOSE A GLOWING NEIGHBORING TILE";
         }
 
         private IEnumerator MoveCameraTo(Vector3 targetPosition, Quaternion targetRotation, float duration)
@@ -257,20 +316,6 @@ namespace RealtimeCardPrototype
             viewCamera.transform.SetPositionAndRotation(targetPosition, targetRotation);
         }
 
-        private int FindNodeIndex(string id)
-        {
-            for (int i = 0; i < map.Nodes.Count; i++) if (map.Nodes[i].id == id) return i;
-            return 0;
-        }
-
-        private bool IsMapComplete()
-        {
-            if (map == null || map.Nodes.Count == 0) return false;
-            for (int i = 0; i < map.Nodes.Count; i++)
-                if (map.GetVisibility(map.Nodes[i].id) != FragmentMapVisibility.Revealed) return false;
-            return true;
-        }
-
         private void CreatePrompt()
         {
             CampaignUiFactory.EnsureEventSystem();
@@ -281,33 +326,48 @@ namespace RealtimeCardPrototype
             CanvasScaler scaler = canvasObject.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.matchWidthOrHeight = 0.5f;
             canvasObject.AddComponent<GraphicRaycaster>();
+
+            goal = CampaignUiFactory.CreateText("Boss Direction", canvasObject.transform, 22,
+                TextAnchor.MiddleCenter, new Color(1f, 0.82f, 0.4f));
+            goal.fontStyle = FontStyle.Bold;
+            goal.rectTransform.sizeDelta = new Vector2(210f, 44f);
+            goal.gameObject.AddComponent<Outline>().effectColor = Color.black;
+            goal.enabled = false;
 
             prompt = CampaignUiFactory.CreateText("Exploration Prompt", canvasObject.transform, 24,
                 TextAnchor.UpperCenter, Color.white);
             prompt.fontStyle = FontStyle.Bold;
+            prompt.gameObject.AddComponent<Outline>().effectColor = Color.black;
             RectTransform rect = prompt.rectTransform;
             rect.anchorMin = new Vector2(0.5f, 1f);
             rect.anchorMax = new Vector2(0.5f, 1f);
             rect.pivot = new Vector2(0.5f, 1f);
             rect.anchoredPosition = new Vector2(0f, -28f);
-            rect.sizeDelta = new Vector2(760f, 42f);
+            rect.sizeDelta = new Vector2(1500f, 64f);
         }
 
         private void OnDestroy()
         {
             if (map != null) map.IslandOpened -= HandleIslandOpened;
+            if (groundInteraction != null) groundInteraction.Opening -= HandleOpening;
+            if (prompt != null) Destroy(prompt.canvas.gameObject);
             if (battleCameraController != null)
             {
                 battleCameraController.enabled = false;
                 Destroy(battleCameraController);
             }
-            if (playerHand != null) Destroy(playerHand.gameObject);
-            ReleaseActivityTimeController();
+            ReleaseBattle();
         }
 
-        private void ReleaseActivityTimeController()
+        private void ReleaseBattle()
         {
+            if (battle == null) return;
+            PlayerActivityTimeController.ReportPause(this, false);
+            if (battle.Root != null) battle.Dispose();
+            battle = null;
+            playerHand = null;
             if (activityTimeController == null) return;
             activityTimeController.enabled = false;
             Destroy(activityTimeController.gameObject);

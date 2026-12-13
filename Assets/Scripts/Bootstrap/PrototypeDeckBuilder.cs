@@ -121,7 +121,7 @@ namespace RealtimeCardPrototype
             return definitions;
         }
 
-        private static CardHitProfile CreateHeavyProfile()
+        internal static CardHitProfile CreateHeavyProfile()
         {
             CardHitProfile profile = CardHitProfile.BasicAttack();
             profile.damage *= 2f;
@@ -130,7 +130,7 @@ namespace RealtimeCardPrototype
             return profile;
         }
 
-        private static CardHitProfile CreateSplashProfile()
+        internal static CardHitProfile CreateSplashProfile()
         {
             CardHitProfile profile = CardHitProfile.BasicAttack();
             profile.damage *= 1.2f;

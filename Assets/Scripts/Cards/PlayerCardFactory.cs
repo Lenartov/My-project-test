@@ -33,6 +33,20 @@ namespace RealtimeCardPrototype
             this.removeMaxManaBonus = removeMaxManaBonus;
         }
 
+        internal IslandCard CreateIslandCard(CardDefinition definition, IslandBattle battle, float height, bool shadows)
+        {
+            CardView view = UnityEngine.Object.Instantiate(catalog.IslandCard, battle.Root);
+            if (definition.Kind != CardKind.Strike && definition.Kind != CardKind.Expose)
+                view.UseFace(catalog.GetPrefab(definition.Kind));
+            view.name = definition.Title;
+            view.ConfigurePlayer(definition, cardSize);
+            IslandCard card = view.GetComponent<IslandCard>();
+            card.Configure(battle, view, definition.HitProfile, height, shadows);
+            card.ConfigureManaCost(definition.ManaCost);
+            card.TryPayMana = trySpendMana;
+            return card;
+        }
+
         public IHandCard Create(CardDefinition definition)
         {
             CardView prefab = catalog.GetPrefab(definition.Kind);

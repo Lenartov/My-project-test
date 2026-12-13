@@ -37,3 +37,6 @@ MonoBehaviour:
     prefab: {fileID: 1004, guid: 932bf8cb0cad437fbd5635c2bb31112e, type: 3}
   - kind: 11
     prefab: {fileID: 1004, guid: f810b24d0cd647dab8ad100094ed9b0e, type: 3}
+  - kind: 12
+    prefab: {fileID: 1004, guid: ad24bbd4c70f4455967706327fd3de94, type: 3}
+  islandCard: {fileID: 1004, guid: ad24bbd4c70f4455967706327fd3de94, type: 3}

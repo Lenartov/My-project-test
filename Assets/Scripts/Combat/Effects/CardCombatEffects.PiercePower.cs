@@ -10,9 +10,9 @@ namespace RealtimeCardPrototype
         private Vector2 cardHalfSize;
         private Color powerTint;
 
-        internal static void PiercePass(Vector3 contact, Vector3 velocity)
+        internal static void PiercePass(Vector3 contact, Vector3 velocity, Transform owner = null)
         {
-            CardCombatEffects pass = Create(contact + Vector3.up * 0.23f, Effect.PiercePass, 0.31f);
+            CardCombatEffects pass = Create(contact + Vector3.up * 0.23f, Effect.PiercePass, 0.31f, owner);
             pass.heading = Mathf.Atan2(velocity.x, velocity.z) * Mathf.Rad2Deg;
             pass.Render();
             CardCombatAudio.PlayPierce();

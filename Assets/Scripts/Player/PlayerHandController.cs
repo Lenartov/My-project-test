@@ -53,8 +53,8 @@ namespace RealtimeCardPrototype
         private PlayerCardFactory cardFactory;
         private float cardDragPlaneHeight = 0.18f;
         private bool castCardShadowsOnField;
-        private AttackCard hoveredCard;
-        private AttackCard draggedCameraCard;
+        private IslandCard hoveredCard;
+        private IslandCard draggedCameraCard;
 
         public Vector3 TargetPoint => handLayout.TargetPoint;
         internal bool PlayBattleMusic { get; set; } = true;
@@ -91,9 +91,19 @@ namespace RealtimeCardPrototype
             startingHandCount = Mathf.Clamp(startingHand, 0, maxHandSize);
         }
 
-        internal void ConfigureHealth(int maximum)
+        private IslandBattle battle;
+        internal bool Defeated => healthState.CurrentHealth <= 0f;
+
+        internal void ConfigureRun(IslandRun run, IslandBattle encounter)
         {
-            healthState = new PlayerHealthState(maximum);
+            battle = encounter;
+            healthState = run.Health;
+            deck = new CardDeckRuntime(run.Deck);
+            manaRegenInterval = IslandBalance.ManaSeconds;
+            ConfigureMana(IslandBalance.ManaLimit, IslandBalance.InitialMana);
+            startingHandCount = IslandBalance.InitialHand;
+            maxHandSize = IslandBalance.HandLimit;
+            drawInterval = IslandBalance.DrawSeconds;
         }
 
         public void ConfigureMana(int maximum, int starting)
@@ -141,7 +151,7 @@ namespace RealtimeCardPrototype
         private void Start()
         {
             CombatTargetRegistry.SetPlayer(this);
-            deck = new CardDeckRuntime(CreateStartingDeck());
+            deck ??= new CardDeckRuntime(CreateStartingDeck());
             CardCombatAudio.Initialize(gameObject, PlayBattleMusic);
             hudView = new PlayerHudView(transform);
             hudView.Create();
@@ -160,7 +170,7 @@ namespace RealtimeCardPrototype
 
         private void LateUpdate()
         {
-            if (!handLayout.IsCameraAligned || cards.Count == 0) return;
+            if (!handLayout.IsCameraAligned || Time.timeScale == 0f) return;
             UpdateCameraHandPointer();
             handLayout.ApplyCameraSlots(cards, hoveredCard);
             Physics.SyncTransforms();
@@ -171,13 +181,20 @@ namespace RealtimeCardPrototype
             return handLayout.IsCameraAligned && handLayout.PickCameraCard(cards, pointer, hoveredCard) != null;
         }
 
+        internal void CancelDrag()
+        {
+            if (draggedCameraCard != null) draggedCameraCard.EndCameraDrag(false);
+            draggedCameraCard = null;
+            hoveredCard = null;
+        }
+
         private void UpdateCameraHandPointer()
         {
             bool leftHeld = Input.GetMouseButton(0);
             if (draggedCameraCard != null)
             {
                 if (leftHeld && Application.isFocused && draggedCameraCard.IsDragging) return;
-                draggedCameraCard.EndCameraDrag();
+                draggedCameraCard.EndCameraDrag(Application.isFocused && Input.GetMouseButtonUp(0));
                 draggedCameraCard = null;
             }
 
@@ -202,7 +219,7 @@ namespace RealtimeCardPrototype
 
         public void ClearHand()
         {
-            foreach (IHandCard card in cards)
+            foreach (IHandCard card in cardDefinitions.Keys)
             {
                 if (card is not Component component || component == null) continue;
                 card.LeftHand -= HandleCardLeftHand;
@@ -283,6 +300,11 @@ namespace RealtimeCardPrototype
                 AddCardToHand(returningCards.Dequeue(), true);
             }
 
+            if (cards.Count >= maxHandSize)
+            {
+                drawTimer = 0f;
+                return;
+            }
             drawTimer += seconds;
 
             if (drawTimer < drawInterval)
@@ -376,11 +398,9 @@ namespace RealtimeCardPrototype
 
         private IHandCard CreateHandCard(CardDefinition definition)
         {
-            IHandCard card = cardFactory.Create(definition);
-            if (handLayout.IsCameraAligned && card is AttackCard attackCard)
-            {
-                attackCard.ConfigureCameraHand(cardDragPlaneHeight, castCardShadowsOnField);
-            }
+            IHandCard card = handLayout.IsCameraAligned
+                ? cardFactory.CreateIslandCard(definition, battle, cardDragPlaneHeight, castCardShadowsOnField)
+                : cardFactory.Create(definition);
             if (card is FieldStructureCard fieldCard)
             {
                 fieldCard.RefundMana = RefundMana;
@@ -411,7 +431,7 @@ namespace RealtimeCardPrototype
 
         public void ReceiveEnemyAttack(int damage)
         {
-            if (damage <= 0)
+            if (damage <= 0 || battle != null && (battle.Finished || Defeated))
             {
                 return;
             }
@@ -419,7 +439,7 @@ namespace RealtimeCardPrototype
             bool defeated = healthState.ApplyDamage(damage);
             hudView.ShowDamageFlash(defeated);
 
-            if (defeated)
+            if (defeated && battle == null)
             {
                 ReceiveHeal(healthState.MaxHealth);
                 Debug.Log("Player defeated. Prototype health reset.");

@@ -15,6 +15,9 @@ namespace RealtimeCardPrototype
         }
 
         [SerializeField] private Entry[] cards;
+        [SerializeField] private CardView islandCard;
+
+        internal CardView IslandCard => islandCard;
 
         public static PlayerCardCatalog Load()
         {

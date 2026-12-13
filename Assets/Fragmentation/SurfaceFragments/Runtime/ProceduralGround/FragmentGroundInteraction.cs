@@ -67,6 +67,10 @@ namespace SurfaceFragments
             return filter;
         }
 
+        internal IsometricCameraController CameraControls => cameraControls;
+        public event Action<string> Opening;
+        public string HoveredId { get; private set; }
+
         private void LateUpdate()
         {
             if (!ReferenceEquals(cachedMap, generator.GeneratedMap)) RebuildSurfaces();
@@ -104,10 +108,14 @@ namespace SurfaceFragments
                 {
                     string id = surfaces[region].id;
                     if (cachedMap.GetVisibility(id) == FragmentMapVisibility.Preview && cachedMap.CanOpenIsland(id))
-                        generator.OpenRegion(id);
+                    {
+                        if (cachedMap.OpenIsland(id)) Opening?.Invoke(id);
+                        if (!isActiveAndEnabled) return;
+                    }
                 }
             }
 
+            HoveredId = !navigating && region >= 0 ? surfaces[region].id : null;
             bool show = region >= 0;
             if (show)
             {
@@ -413,6 +421,7 @@ namespace SurfaceFragments
 
         private void CancelPointer()
         {
+            HoveredId = null;
             pressedRegion = -1;
             hoveredRegion = -1;
             if (highlightRoot != null) highlightRoot.SetActive(false);

@@ -81,17 +81,17 @@ namespace RealtimeCardPrototype
             }
         }
 
-        internal static void Strike(Vector3 point, Vector3 velocity, bool heavy)
+        internal static void Strike(Vector3 point, Vector3 velocity, bool heavy, Transform owner = null)
         {
-            CardCombatEffects impact = Create(point, heavy ? Effect.Heavy : Effect.Strike, heavy ? 0.55f : 0.37f);
+            CardCombatEffects impact = Create(point, heavy ? Effect.Heavy : Effect.Strike, heavy ? 0.55f : 0.37f, owner);
             impact.heading = Mathf.Atan2(velocity.x, velocity.z) * Mathf.Rad2Deg;
             impact.Render();
             CardCombatAudio.PlayAttack(heavy);
         }
 
-        internal static void Blast(Vector3 point, float splashRadius)
+        internal static void Blast(Vector3 point, float splashRadius, Transform owner = null)
         {
-            CardCombatEffects blast = Create(point, Effect.Blast, 0.66f);
+            CardCombatEffects blast = Create(point, Effect.Blast, 0.66f, owner);
             blast.radius = splashRadius;
             blast.Render();
             CardCombatAudio.PlayBlast();
@@ -111,16 +111,17 @@ namespace RealtimeCardPrototype
             duration = age + seconds;
         }
 
-        internal static void BlockImpact(Vector3 point, Vector3 incoming, float travelTime)
+        internal static void BlockImpact(Vector3 point, Vector3 incoming, float travelTime, Transform owner = null)
         {
-            CardCombatEffects impact = Create(point, Effect.BlockImpact, 0.52f);
+            CardCombatEffects impact = Create(point, Effect.BlockImpact, 0.52f, owner);
             impact.delay = travelTime;
             impact.heading = Mathf.Atan2(incoming.x, incoming.z) * Mathf.Rad2Deg;
         }
 
-        private static CardCombatEffects Create(Vector3 point, Effect effect, float duration)
+        private static CardCombatEffects Create(Vector3 point, Effect effect, float duration, Transform owner = null)
         {
             GameObject root = new GameObject(effect + " VFX");
+            root.transform.SetParent(owner, false);
             root.transform.position = point;
             CardCombatEffects instance = root.AddComponent<CardCombatEffects>();
             instance.effect = effect;

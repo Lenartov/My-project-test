@@ -46,11 +46,11 @@ namespace RealtimeCardPrototype
             }
         }
 
-        public static void Spawn(int damage, Vector3 position, Color color)
+        public static void Spawn(int damage, Vector3 position, Color color, Transform owner = null)
         {
             if (damage > 0)
             {
-                Spawn($"-{damage}", position, color);
+                Spawn($"-{damage}", position, color, owner);
             }
         }
 
@@ -59,9 +59,10 @@ namespace RealtimeCardPrototype
             Spawn($"+{CombatDamage.ToHitPoints(amount)}", position, color);
         }
 
-        private static void Spawn(string textValue, Vector3 position, Color color)
+        private static void Spawn(string textValue, Vector3 position, Color color, Transform owner = null)
         {
             GameObject popup = new GameObject("Damage Popup");
+            popup.transform.SetParent(owner, false);
             Vector3 offset = new Vector3(
                 (float)SpawnRandom.NextDouble() * 0.44f - 0.22f,
                 0.60f + (float)SpawnRandom.NextDouble() * 0.10f,
@@ -105,6 +106,8 @@ namespace RealtimeCardPrototype
         }
 
         private static readonly Queue<DamageSample> samples = new Queue<DamageSample>();
+
+        internal static void Clear() => samples.Clear();
 
         public static void Record(int amount)
         {

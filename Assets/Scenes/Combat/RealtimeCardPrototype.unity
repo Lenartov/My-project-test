@@ -608,8 +608,8 @@ MonoBehaviour:
     apronWidth: 2
     smoothing: 30
     useCatalogIslandCount: 0
-    minimumIslands: 2
-    maximumIslands: 3
+    minimumIslands: 0
+    maximumIslands: 0
 --- !u!4 &1342860267
 Transform:
   m_ObjectHideFlags: 0
@@ -638,11 +638,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d311d768e7f6497281b7d5d59c34b0ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RealtimeCardPrototype.IslandExplorationBootstrap
-  minimumMonsters: 2
-  maximumMonsters: 4
-  monsterHealth: 8
-  monsterColor: {r: 0.38, g: 1, b: 0.3, a: 1}
-  monsterHurtColor: {r: 1, g: 0.12, b: 0.08, a: 1}
+  showRewardPreview: 1
+  wanderer:
+    health: 22
+    damage: 2
+    rest: 4
+    windup: 2
+    clipSeconds: 1.5
+    model: {fileID: 919132149155446097, guid: d8e8d0e0a88461c408983cd74cf27c65, type: 3}
+    idle: {fileID: -3100369314251171874, guid: d8e8d0e0a88461c408983cd74cf27c65, type: 3}
+    move: {fileID: 1358262452650834379, guid: d8e8d0e0a88461c408983cd74cf27c65, type: 3}
+    attack: {fileID: 6720303635017113406, guid: d8e8d0e0a88461c408983cd74cf27c65, type: 3}
+    hit: {fileID: -1304387373167265313, guid: d8e8d0e0a88461c408983cd74cf27c65, type: 3}
+  bell:
+    health: 50
+    damage: 5
+    rest: 5
+    windup: 2.5
+    clipSeconds: 1.5
+    model: {fileID: 919132149155446097, guid: b928cfa223b8a114b954ce87c87797b7, type: 3}
+    idle: {fileID: -3100369314251171874, guid: b928cfa223b8a114b954ce87c87797b7, type: 3}
+    move: {fileID: 1358262452650834379, guid: b928cfa223b8a114b954ce87c87797b7, type: 3}
+    attack: {fileID: 6720303635017113406, guid: b928cfa223b8a114b954ce87c87797b7, type: 3}
+    hit: {fileID: -1304387373167265313, guid: b928cfa223b8a114b954ce87c87797b7, type: 3}
+  threader:
+    health: 29
+    damage: 1
+    rest: 4.5
+    windup: 1.6
+    clipSeconds: 1.5
+    model: {fileID: 919132149155446097, guid: 09f8e8f51f21a564589f5f83d3aa0318, type: 3}
+    idle: {fileID: -3100369314251171874, guid: 09f8e8f51f21a564589f5f83d3aa0318, type: 3}
+    move: {fileID: 1358262452650834379, guid: 09f8e8f51f21a564589f5f83d3aa0318, type: 3}
+    attack: {fileID: 6720303635017113406, guid: 09f8e8f51f21a564589f5f83d3aa0318, type: 3}
+    hit: {fileID: -1304387373167265313, guid: 09f8e8f51f21a564589f5f83d3aa0318, type: 3}
   battleDistance: 15
   minimumBattleDistance: 11
   maximumBattleDistance: 19

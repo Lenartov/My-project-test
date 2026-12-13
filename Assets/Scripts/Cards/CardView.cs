@@ -97,6 +97,14 @@ namespace RealtimeCardPrototype
             }
         }
 
+        internal void UseFace(CardView source)
+        {
+            // Clone only the authored artwork. The source prefab owns its legacy input behaviour.
+            model.gameObject.SetActive(false);
+            Destroy(model.gameObject);
+            model = Instantiate(source.model, transform, false);
+        }
+
         public void ConfigurePlayer(CardDefinition definition, Vector2 size)
         {
             Kind = definition.Kind;
@@ -120,6 +128,8 @@ namespace RealtimeCardPrototype
             CreatePowerOutline(size);
             switch (Kind)
             {
+                case CardKind.Expose:
+                case CardKind.Grav:
                 case CardKind.Strike:
                 case CardKind.Heavy:
                 case CardKind.Blast:

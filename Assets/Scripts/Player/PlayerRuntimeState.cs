@@ -171,12 +171,12 @@ namespace RealtimeCardPrototype
             }
         }
 
-        public void ApplyCameraSlots(IList<IHandCard> cards, AttackCard hoveredCard)
+        public void ApplyCameraSlots(IList<IHandCard> cards, IslandCard hoveredCard)
         {
             float spacing = GetCameraSpacing(cards.Count);
             for (int i = 0; i < cards.Count; i++)
             {
-                if (cards[i] is not AttackCard card || card == null || card.IsDragging) continue;
+                if (cards[i] is not IslandCard card || card == null || card.IsDragging) continue;
 
                 float hover = card.UpdateHandHover(card == hoveredCard);
                 GetCameraSlot(i, cards.Count, spacing, hover, out Vector3 position, out Quaternion rotation);
@@ -184,19 +184,19 @@ namespace RealtimeCardPrototype
             }
         }
 
-        public AttackCard PickCameraCard(IList<IHandCard> cards, Vector2 pointer, AttackCard hoveredCard)
+        public IslandCard PickCameraCard(IList<IHandCard> cards, Vector2 pointer, IslandCard hoveredCard)
         {
             if (!handCamera.pixelRect.Contains(pointer)) return null;
 
             Ray ray = handCamera.ScreenPointToRay(pointer);
             float spacing = GetCameraSpacing(cards.Count);
-            AttackCard visibleCard = null;
-            AttackCard slotCard = null;
+            IslandCard visibleCard = null;
+            IslandCard slotCard = null;
             float visibleDistance = float.PositiveInfinity;
             float slotDistance = float.PositiveInfinity;
             for (int i = 0; i < cards.Count; i++)
             {
-                if (cards[i] is not AttackCard card || card == null || !card.CanPickFromHand) continue;
+                if (cards[i] is not IslandCard card || card == null || !card.CanPickFromHand) continue;
 
                 if (card.HandCollider.Raycast(ray, out RaycastHit hit, visibleDistance))
                 {

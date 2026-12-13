@@ -37,7 +37,8 @@ namespace RealtimeCardPrototype
         Power = 8,
         Focus = 9,
         Well = 10,
-        Turret = 11
+        Turret = 11,
+        Expose = 12
     }
 
     public sealed class CardDeckRuntime
